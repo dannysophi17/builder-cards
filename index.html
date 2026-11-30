@@ -105,7 +105,7 @@ p{margin:0}
 .mc.fly{animation:fly .6s var(--e2) both}
 @keyframes fly{from{opacity:0;transform:translateY(-40px) scale(.55) rotate(-10deg)}}
 .mrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
-.pile{display:grid;place-items:center;gap:6px;font-weight:700;font-size:14px;color:#e4dbff;border:2px dashed #8f6bff;border-radius:12px;padding:8px 12px}
+.pile{display:grid;place-items:center;justify-items:center;gap:6px;box-sizing:border-box;font-weight:700;font-size:14px;color:#e4dbff;border:2px dashed #8f6bff;border-radius:12px;padding:8px 12px}
 .pile i{width:48px;aspect-ratio:5/7;border-radius:7px;background:repeating-linear-gradient(45deg,var(--or) 0 6px,var(--or2) 6px 12px);box-shadow:4px 4px 0 #12043a,8px 8px 0 #5a2fd6}
 .ban{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .ban:empty{display:none}
@@ -346,7 +346,7 @@ body.cm .top,body.cm .deck,body.cm .bar,body.cm .addt,body.cm #cz{display:none!i
 @media(max-width:600px){
 .top{padding:8px 14px}.top button{min-height:38px;font-size:14px;padding:0 14px}.brand{font-size:15px}
 .bar{padding:8px 12px max(8px,env(safe-area-inset-bottom))}.bar>button{min-height:42px;font-size:15px;padding:0 16px}
-.fan{height:230px}.fan .sc{width:104px}.fan .fw:nth-child(2),.fan .fw:nth-child(6){display:none}.hwf .sc{width:73px;aspect-ratio:auto;padding-bottom:9px}.hwf .sc .si{margin:12% auto 7%;width:46%}.hwf .flowx{gap:4px}.hwf .arrow{width:12px}.hwf .user{width:60px;height:76px;aspect-ratio:auto;font-size:11px;padding:0 3px;text-align:center}
+.fan{height:clamp(150px,28vh,230px)}.fan .sc{width:min(25vw,98px)}.cover .chips span{font-size:12px;padding:3px 8px}.cover .lead{font-size:15px}.cover .txt{gap:10px}.fan .fw:nth-child(2),.fan .fw:nth-child(6){display:none}.hwf .sc{width:73px;aspect-ratio:auto;padding-bottom:9px}.hwf .sc .si{margin:12% auto 7%;width:46%}.hwf .flowx{gap:4px}.hwf .arrow{width:12px}.hwf .user{width:60px;height:76px;aspect-ratio:auto;font-size:11px;padding:0 3px;text-align:center}
 .slide{padding:14px}
 h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
 .steps{gap:8px}.steps li{grid-template-columns:30px minmax(0,1fr);gap:10px}.steps li::before{width:30px;height:30px;font-size:15px;border-radius:99px}.steps b{font-size:15.5px}.steps span{font-size:13px}
@@ -369,7 +369,7 @@ h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
 .hint{gap:5px}.hint span{font-size:12.5px;padding:3px 9px}.slot{min-width:0;padding:5px 8px;font-size:12.5px;min-height:32px}.back b{font-size:60px}.back span{font-size:14px}
 .ctl{gap:8px}.ctl h2{display:none}.ring{width:118px}.ring .tm{font-size:27px}.ring .tm small{font-size:10.5px;margin-top:2px}.ring .tm .lg{display:none}.ring .tm .sm{display:inline}
 .ctl .btns{gap:6px;padding:0 4px}.ctl .btns button{min-height:38px;padding:0 11px;font-size:13.5px}.round{font-size:13px}
-.play .score,.play .round{display:none}.pile{padding:5px 6px}.pile i{width:28px}.mrow{gap:6px}
+.play .score,.play .round{display:none}.pile{padding:5px 6px;min-width:max-content;font-size:11px}.pile i{width:28px}.mrow{gap:6px}
 .score{gap:8px}.score .team{flex:1 1 104px;max-width:150px;padding:6px 6px 8px;gap:2px}.team .n{font-size:24px}.team input{font-size:14px}.team .btns{gap:4px}.team .btns button{min-height:34px;padding:0 9px;font-size:13px}.mem{font-size:11.5px}
 .tcount button{min-height:40px}.groups.big{gap:10px}.groups.big .grp{padding:12px 14px}.groups.big .pc{font-size:15px;padding:6px 12px}
 .prizes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.prize{padding:12px 10px;gap:6px}.prize h3{font-size:17px}.prize svg{width:56px;height:44px}.prize small{font-size:12px}.reel{font-size:18px}.prize button{min-height:40px;font-size:14px;padding:0 12px}
@@ -383,7 +383,7 @@ h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
 h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{gap:8px}.tag{font-size:12px;padding:4px 10px}
 .in,.play{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:22px;align-content:center}
 .cover #cats{display:none}.hud span{font-size:10.5px;padding:3px 9px}.start{min-height:40px;font-size:15px;padding:0 20px}
-.fan{height:64vh}.fan .sc{width:90px}
+.fan{height:62vh}.fan .sc{width:min(12.5vw,102px)}.fan .fw:nth-child(2),.fan .fw:nth-child(6){display:none}
 .fan .sc .sh span,.hwf .sc .sh span{display:none}.fan .sc .sh,.hwf .sc .sh{justify-content:flex-end;padding:5px;min-height:24px}.fan .sc .sh em,.hwf .sc .sh em{font-size:11px}
 .fan .sc small,.fan .sc .sf,.hwf .sc small,.hwf .sc .sf{display:none}
 .fan .sc .si,.hwf .sc .si{margin:16% auto 8%;width:52%}
@@ -403,6 +403,7 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 .center{gap:8px}.rank{gap:6px}.rk b{font-size:15px}.rk span{font-size:16px}.rk .tr{height:20px}.rkm{font-size:12px}#party{min-height:36px;font-size:14px}
 .prizes{gap:10px}.prize{padding:8px 10px;gap:3px}.prize svg{width:44px;height:34px}.prize h3{font-size:16px}.prize small{font-size:11px;margin:0}.reel{font-size:16px;min-height:1.2em}.prize button{min-height:32px;font-size:13px;padding:0 12px}.center .note{font-size:11.5px}
 }
+@media(max-width:600px) and (max-height:700px){.hwf .note{display:none}.rung span{display:none}.rung{padding:8px 12px}.ladder{gap:6px}.steps.row4{gap:6px}.steps.row4 li{padding:8px 12px}.zone .row{min-height:56px}.mat{gap:6px}.cap{min-height:2.4em}}
 </style>
 </head>
 <body><div class="bgfx" aria-hidden="true"></div>
@@ -618,7 +619,7 @@ $('cats').innerHTML=Object.values(C).slice(0,8).map(c=>`<span><i class="dot" sty
 const F=[['S3','Guarda archivos','storage'],['Lambda','Corre código','compute'],['Bedrock','IA generativa','ai'],['CloudFront','Entrega rápido','net'],['DynamoDB','Guarda datos','db']];
 $('fan').insertAdjacentHTML('beforeend',F.map((f,i)=>`<div class="fw" style="--k:${i}"><div class="fl">${sc(...f)}</div></div>`).join(''));
 const fanC=[...$('fan').querySelectorAll('.fw')];
-const fan=open=>fanC.forEach((el,i)=>{const k=i-2,st=innerWidth<600?110:80;el.style.zIndex=i;el.style.transform=open?`translateX(calc(-50% + ${k*st}%)) translateY(calc(-50% + ${k*k*7}px)) rotate(${k*5}deg)`:'translateX(-50%) translateY(calc(-50% + 60px)) rotate(0deg)'});
+const fan=open=>fanC.forEach((el,i)=>{const k=i-2,st=innerWidth<600||innerHeight<520?100:80;el.style.zIndex=i;el.style.transform=open?`translateX(calc(-50% + ${k*st}%)) translateY(calc(-50% + ${k*k*7}px)) rotate(${k*5}deg)`:'translateX(-50%) translateY(calc(-50% + 60px)) rotate(0deg)'});
 let liftT=null;const liftLoop=on=>{clearInterval(liftT);if(!on)return;let last=-1;liftT=setInterval(()=>{let n;do{n=Math.floor(Math.random()*fanC.length)}while(n===last);last=n;const el=fanC[n];el.classList.add('lift');setTimeout(()=>el.classList.remove('lift'),1700)},3200)};
 {const cv=document.querySelector('.cover');cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('fan').style.setProperty('--ry',(x*16).toFixed(2)+'deg');$('fan').style.setProperty('--rx',(-y*12).toFixed(2)+'deg')});cv.addEventListener('pointerleave',()=>{$('fan').style.setProperty('--ry','0deg');$('fan').style.setProperty('--rx','0deg')})}
 fan(false);
@@ -803,13 +804,12 @@ const goTo=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:sli
 function mark(){if(!deck.clientWidth)return;const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===idx)return;const old=slides[idx];if(old&&old.dataset.demo)demos[old.dataset.demo].stop();idx=i;const s=slides[i];if(s.scrollTop)s.scrollTo({top:0});slides.forEach((x,k)=>x.classList.toggle('on',k===i));[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('prev').disabled=i===0;$('next').textContent=i===slides.length-1?'Al inicio':'Siguiente';fan(i===0);liftLoop(i===0);if(!document.body.classList.contains('cm'))setLive({slide:i});if(s.dataset.demo){demos[s.dataset.demo].reset();demos[s.dataset.demo].run()}if(s.dataset.rank){drawRank();setTimeout(()=>{snd.win();burst(160)},700)}if(i>0)snd.card()}
 const zMemo={};function fit(i){const sl=slides[i];if(!sl||!deck.clientWidth)return;const c=sl.firstElementChild;if(!c)return;c.style.zoom='';const cs=getComputedStyle(sl),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),avail=sl.clientHeight-pad;
 c.style.minHeight='0px';const nat=c.getBoundingClientRect().height;c.style.minHeight='';
-const small=innerWidth<600||innerHeight<520,minZ=small?1:.5;
+const small=innerWidth<600||innerHeight<520,minZ=small?.74:.5;
 let z=1;if(!small&&nat>0&&nat<avail*.92&&sl.clientWidth>=900)z=Math.min(sl.classList.contains('cover')?1.06:1.32,avail/nat*.95);if(z!==1)c.style.zoom=z;
 if(zMemo[i]&&zMemo[i]<z){z=zMemo[i];c.style.zoom=z}
-if(small){c.style.zoom='';zMemo[i]=1;return}
 for(let k=0;k<6;k++){const need=sl.scrollHeight-pad;if(need<=avail+1)break;z=Math.max(minZ,z*avail/need*0.98);c.style.zoom=z;if(z<=minZ)break}
 zMemo[i]=z}
-setInterval(()=>{const i=Math.max(idx,0),sl=slides[i];if(!sl||!deck.clientWidth||document.body.classList.contains('cm')||innerWidth<600||innerHeight<520)return;if(sl.scrollHeight>sl.clientHeight+2)fit(i)},600);
+setInterval(()=>{const i=Math.max(idx,0),sl=slides[i];if(!sl||!deck.clientWidth||document.body.classList.contains('cm'))return;if(sl.scrollHeight>sl.clientHeight+2)fit(i)},600);
 let fitT=null;const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,120)};
 const fitAll=()=>slides.forEach((s,i)=>fit(i));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
