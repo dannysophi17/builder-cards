@@ -341,6 +341,47 @@ body.cm .top,body.cm .deck,body.cm .bar,body.cm .addt,body.cm #cz{display:none!i
 @media(max-width:860px){.fan{transform:none}.in,.play{grid-template-columns:minmax(0,1fr);align-content:start;gap:20px}.rung:nth-child(n){margin:0}.fan{height:240px}.flip{min-height:280px}}
 @media(max-width:560px){.dots{flex-wrap:nowrap;gap:5px}.bar{gap:8px}.top .brand span{display:none}.bar .nx{min-width:0}.dots button{width:9px;height:9px;min-height:9px}.dots button.on{width:20px}.prizes{grid-template-columns:minmax(0,1fr)}.rk{grid-template-columns:1.6em minmax(0,6em) minmax(0,1fr) 2.4em}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+@media(max-width:600px){
+.top{padding:8px 14px}.top button{min-height:38px;font-size:14px;padding:0 14px}.brand{font-size:15px}
+.bar{padding:8px 12px max(8px,env(safe-area-inset-bottom))}.bar>button{min-height:42px;font-size:15px;padding:0 16px}
+.fan{height:230px}.fan .sc{width:86px}.fan .sc b{font-size:12px}.fan .sc small{font-size:9.5px}.fan .sc .sh{font-size:7.5px}
+.slide{padding:14px}
+h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
+.steps{gap:8px}.steps li{grid-template-columns:30px minmax(0,1fr);gap:10px}.steps li::before{width:30px;height:30px;font-size:15px;border-radius:99px}.steps b{font-size:15.5px}.steps span{font-size:13px}
+.steps.live li span{display:none}.steps.live li.act span{display:block}
+.steps.row4 li{padding:10px 12px;grid-template-columns:30px minmax(0,1fr);gap:10px}.steps.row4 li span{display:none}
+.hwf{padding:12px}.hwf .sc{width:74px}.hwf .user{width:50px;font-size:12px}.hwf .sc b{font-size:11px}.hwf .sc small,.hwf .sc .sf{display:none}
+.rung{padding:10px 14px}.rung b{font-size:17px}.rung span{font-size:13px}.rung em{font-size:13px}
+.chips{gap:6px}.chips span{font-size:13px;padding:4px 9px}
+[data-demo="d2"] .chips{display:none}
+.mc{width:46px}.mat{padding:10px;gap:8px}.zone{padding:6px 8px;gap:5px}.zone>b{font-size:12px}.zone .row{min-height:64px;gap:5px}.pile{padding:6px 8px;font-size:12px}.pile i{width:34px}
+.cap{font-size:14px;min-height:2.7em;padding:8px 12px}.rep{min-height:40px;font-size:14px}
+.mch{max-width:240px;padding:10px 12px}.mch b{font-size:16px}.ban b.dp{font-size:28px;padding:6px 16px}
+.play{gap:10px;align-content:start}
+.flip{height:min(42vh,360px)}.front .bd{padding:12px 14px;gap:8px}.front .bandt{padding:8px 14px;font-size:13px}.front h3{font-size:20px}.front p{font-size:14.5px}
+.hint{gap:5px}.hint span{font-size:12.5px;padding:3px 9px}.slot{min-width:0;padding:5px 8px;font-size:12.5px;min-height:32px}.back b{font-size:60px}.back span{font-size:14px}
+.ctl{gap:8px}.ctl h2{display:none}.ring{width:104px}.ring .tm{font-size:26px}.ring .tm small{font-size:10px;margin-top:2px}
+.ctl .btns{gap:6px}.ctl .btns button{min-height:38px;padding:0 12px;font-size:14px}.round{font-size:13px}
+.score{gap:8px}.score .team{flex:1 1 104px;max-width:150px;padding:6px 6px 8px;gap:2px}.team .n{font-size:24px}.team input{font-size:14px}.team .btns{gap:4px}.team .btns button{min-height:34px;padding:0 9px;font-size:13px}.mem{font-size:11.5px}
+.tcount button{min-height:40px}.groups.big{gap:10px}.groups.big .grp{padding:12px 14px}.groups.big .pc{font-size:15px;padding:6px 12px}
+.prizes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.prize{padding:12px 10px;gap:6px}.prize h3{font-size:17px}.prize svg{width:56px;height:44px}.prize small{font-size:12px}.reel{font-size:18px}.prize button{min-height:40px;font-size:14px;padding:0 12px}
+.center{gap:12px}.rkm{font-size:14px;padding-left:calc(1.6em + 12px)}.rk span{font-size:18px}
+.hud span{font-size:11px;padding:5px 10px}.start{min-height:50px;font-size:17px;padding:0 24px}
+}
+@media(max-height:520px) and (orientation:landscape){
+.top{padding:6px 16px}.top button{min-height:34px;font-size:13px}.bar{padding:6px 16px}.bar>button{min-height:36px;font-size:14px}.top .brand span{display:none}
+.play .score{display:none}.play .round{display:none}
+.slide{padding:10px 18px}
+.in,.play{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-content:center;gap:18px}
+.hwb{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.steps.row4{grid-template-columns:repeat(4,minmax(0,1fr))}
+h1{font-size:28px}h2{font-size:21px}.lead{font-size:14px}
+.steps li span,.steps.row4 li span{display:none}.steps.live li.act span{display:block}.steps b{font-size:14.5px}.steps li{grid-template-columns:28px minmax(0,1fr)}.steps li::before{width:28px;height:28px;font-size:14px}
+.chips span{font-size:12px;padding:3px 8px}[data-demo="d2"] .chips{display:none}
+.flip{height:55vh}.ctl h2{display:none}.ctl .tag{display:none}.ring{width:96px}.ring .tm{font-size:24px}.ring .tm small{display:none}.ctl{gap:6px}.ctl .btns button{min-height:34px;font-size:13px;padding:0 10px}
+.team .n{font-size:20px}.team .btns button{min-height:30px;padding:0 8px;font-size:12px}.mem{display:none}
+.fan{height:56vh}.fan .sc{width:96px}
+}
 </style>
 </head>
 <body><div class="bgfx" aria-hidden="true"></div>
