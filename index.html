@@ -278,7 +278,6 @@ body.cm .top,body.cm .deck,body.cm .bar,body.cm .addt,body.cm #cz{display:none!i
 <header class="top">
 <div class="brand">Builder Cards <span>AWS re:Invent Watch &amp; Build Party</span></div>
 <button id="ppb">Participantes · 0</button>
-<button id="snd" aria-pressed="true">Sonido: sí</button>
 </header>
 <main class="deck" id="deck">
 
@@ -410,7 +409,7 @@ body.cm .top,body.cm .deck,body.cm .bar,body.cm .addt,body.cm #cz{display:none!i
 <div class="cbox"><h2>Participantes y equipos</h2><div class="panelHost"></div></div>
 <div class="cbox"><h2>Puntos</h2><p class="note">Los puntos que le das a un equipo se le suman a cada persona de ese equipo.</p><div class="score" id="cscore"></div><button data-zero="1">Reiniciar puntos</button></div>
 </div>
-<div class="cbox" style="margin-top:18px"><h2>Reiniciar</h2><p class="note">Úsalo después del ensayo o para empezar de cero. Toca dos veces para confirmar.</p><div class="btns" style="justify-content:flex-start"><button data-reset="game" data-label="Reiniciar juego">Reiniciar juego</button><button data-reset="all" data-label="Borrar todo, también los nombres">Borrar todo, también los nombres</button></div><p class="note">«Reiniciar juego» borra equipos, puntos, el reto en vivo y los ganadores de la rifa, y mantiene los nombres.</p></div>
+<div class="cbox" style="margin-top:18px"><h2>Reiniciar</h2><p class="note">Úsalo después del ensayo o para empezar de cero. Toca dos veces para confirmar.</p><div class="btns" style="justify-content:flex-start"><button data-reset="game" data-label="Reiniciar juego">Reiniciar juego</button><button data-reset="all" data-label="Borrar todo y eliminar la sala">Borrar todo y eliminar la sala</button></div><p class="note">«Reiniciar juego» borra equipos, puntos, el reto en vivo y los ganadores de la rifa, y mantiene los nombres. «Borrar todo y eliminar la sala» borra también los nombres y la sala: después creas una sala nueva y vuelves a copiar los enlaces.</p></div>
 </div>
 <div class="tabp" data-p="live" hidden>
 <div class="cw" style="gap:16px">
@@ -476,14 +475,11 @@ const X=['¡Se cayó una zona de disponibilidad!','Todo el mundo entró al mismo
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('bcp-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bcp-'+k,JSON.stringify(v))}catch(e){}}};
-let ac=null,muted=store.get('mute',false);
+let ac=null;
 const au=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac};
 document.addEventListener('pointerdown',au);
-function tone(f,d,type,v,t0,f2){const a=au();if(!a||muted)return;const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function tone(f,d,type,v,t0,f2){const a=au();if(!a)return;const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
 const snd={flip:()=>tone(420,.18,'triangle',.14,0,1500),card:()=>tone(1300,.06,'triangle',.07,0,700),tick:()=>tone(1050,.06,'square',.05),start:()=>{tone(660,.12,'sine',.16);tone(990,.2,'sine',.16,.14)},buzz:()=>{tone(150,.8,'sawtooth',.16);tone(156,.8,'sawtooth',.12)},deploy:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.16,i*.1)),alarm:()=>{for(let i=0;i<6;i++)tone(i%2?620:880,.17,'sawtooth',.09,i*.19)},up:()=>tone(900,.14,'sine',.16,0,1500),down:()=>tone(420,.22,'sine',.14,0,180),win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.32,'triangle',.15,i*.12)),roll:()=>tone(200+Math.random()*120,.04,'square',.05)};
-const drawSnd=()=>{$('snd').textContent='Sonido: '+(muted?'no':'sí');$('snd').setAttribute('aria-pressed',!muted)};
-$('snd').onclick=()=>{muted=!muted;store.set('mute',muted);drawSnd();if(!muted)snd.up()};
-drawSnd();
 const sc=(n,d,c)=>`<div class="sc"><div class="h" style="background:${C[c][1]}"><i></i></div><b>${n}</b><small>${d}</small></div>`;
 $('cats').innerHTML=Object.values(C).slice(0,8).map(c=>`<span><i class="dot" style="background:${c[1]}"></i>${c[0]}</span>`).join('');
 const F=[['Amazon S3','Guarda archivos','storage'],['AWS Lambda','Código sin servidores','compute'],['Amazon Bedrock','IA generativa','ai'],['Amazon CloudFront','Entrega rápido','net'],['Amazon DynamoDB','Base de datos rápida','db']];
@@ -635,8 +631,10 @@ const cx=live.chaos?GX.find(x=>x[0]===live.chaos):null;$('lvChaos').innerHTML=cx
 if(key!==lastSeen&&lastSeen!==''&&document.body.classList.contains('cm')){const t=document.querySelector('[data-tab=live]');if(!t.classList.contains('sel'))t.classList.add('new');snd.card()}lastSeen=key}
 drawLive();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.gl!=null){gl=+b.dataset.gl;drawAll()}if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('sel',x===b);if(x===b)x.classList.remove('new')});document.querySelectorAll('.tabp').forEach(p=>p.hidden=p.dataset.p!==b.dataset.tab)}});
-function resetGame(all){game={teams:[{n:'Equipo 1',p:0,m:[]},{n:'Equipo 2',p:0,m:[]}],pts:{}};want=2;wins=[null,null];live={};
-if(all){const ids=people.map(p=>p.id);people=[];store.set('people2',people);if(DB)ids.forEach(id=>DB.doc('people/'+id).delete().catch(()=>{}))}
+async function resetGame(all){game={teams:[{n:'Equipo 1',p:0,m:[]},{n:'Equipo 2',p:0,m:[]}],pts:{}};want=2;wins=[null,null];live={};
+if(all){const ids=people.map(p=>p.id);people=[];['people2','game','wins','live'].forEach(k=>{try{localStorage.removeItem('bcp-'+k)}catch(e){}});renderAll();drawWins();drawLive();snd.down();
+if(DB){const ops=ids.map(id=>DB.doc('people/'+id).delete()).concat(['state/game','state/raffle','state/live'].map(d=>DB.doc(d).delete()));await Promise.race([Promise.allSettled(ops),new Promise(r=>setTimeout(r,6000))])}
+if(window.BC&&BC.forget){BC.forget();return}return}
 commit();saveRaffle();drawWins();saveLive();drawLive();snd.down()}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-reset]');if(!b)return;if(b.dataset.arm){delete b.dataset.arm;b.textContent=b.dataset.label;resetGame(b.dataset.reset==='all')}else{b.dataset.arm='1';b.textContent='¿Segura? Toca otra vez';setTimeout(()=>{delete b.dataset.arm;b.textContent=b.dataset.label},3000)}});
 function saveRaffle(){store.set('wins',wins);if(DB)DB.doc('state/raffle').set({wins}).catch(()=>{})}

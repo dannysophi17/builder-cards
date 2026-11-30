@@ -36,6 +36,12 @@
       crypto.getRandomValues(a);
       return this.go(Array.prototype.map.call(a, function (b) { return ALPHA[b % 32]; }).join(''));
     },
+    forget: function () {
+      try { localStorage.removeItem('bc-sala'); } catch (e) {}
+      q.delete('sala');
+      var rest = q.toString();
+      location.href = location.pathname + (rest ? '?' + rest : '') + location.hash;
+    },
     links: function () {
       var base = location.origin + location.pathname.replace(/index\.html$/, '') + '?sala=' + sala;
       return { presentacion: base, panel: base + '#control' };

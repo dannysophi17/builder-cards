@@ -25,7 +25,7 @@ Una página web, sin instalar nada, que convierte la zona de juegos en un show:
 - **Ranking por equipos:** lo que gana un equipo se le suma a cada integrante, y al final se muestran los equipos campeones con su gente.
 - **Rifa integrada:** tómbola en pantalla. Un premio siempre es para alguien del equipo campeón y el otro se sortea entre todos.
 - **Panel admin en el iPad:** nombres, equipos y puntos desde la tablet, y una pestaña de **solución en vivo** que muestra la respuesta del reto que está en pantalla.
-- **Reiniciar con un toque** después del ensayo, con o sin borrar los nombres.
+- **Reiniciar con un toque** después del ensayo: solo el juego, o todo junto con la sala.
 - **Sonidos y confeti** para que la mesa no sea silenciosa.
 
 ## 🎮 Cómo se juega
@@ -78,7 +78,7 @@ Si un equipo termina antes del tiempo, toca **«¡Deploy!»**. Al final de cada 
 1. En el **computador** abre el enlace de la presentación de tu sala y ponla en pantalla completa (en Mac: `Ctrl` + `Cmd` + `F`).
 2. En el **iPad** abre el enlace del panel admin de la misma sala.
 3. Pasa las diapositivas con los botones o con las flechas del teclado.
-4. Sube el volumen: hay sonidos al voltear retos, al acabar el tiempo, en el caos y en la rifa (se apagan con el botón de arriba).
+4. Sube el volumen: hay sonidos al voltear retos, al acabar el tiempo, en el caos y en la rifa.
 
 El panel admin tiene las soluciones de todos los retos, y la [guía](https://dannysophi17.github.io/builder-cards/guia.html) el paso a paso de cada diapositiva con horarios.
 
