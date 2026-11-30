@@ -101,6 +101,7 @@ ol.plain li{margin:6px 0}
 <h2>Paso a paso de la presentación</h2>
 <ol class="tl" id="tl"></ol>
 <div class="tip">Cada ronda tiene un tiempo máximo, no fijo. Si un equipo termina antes, toca «¡Deploy!»: el reloj se detiene y muestra cuánto se demoraron. Si vas atrasada, juega una sola ronda en ese nivel y pasa al siguiente.</div>
+<div class="tip">En el panel admin, la pestaña «Solución en vivo» muestra sola la solución del reto que está en pantalla, y la del caos cuando sale. Después del ensayo usa «Reiniciar juego».</div>
 <div class="tip">Sonido: sube el volumen del computador (y de los parlantes si los conectas). Arriba en la presentación hay un botón para apagarlo si molesta durante otra actividad.</div>
 </div></section>
 
@@ -123,17 +124,17 @@ ol.plain li{margin:6px 0}
 <h2>La rifa</h2>
 <div class="prz"><div><b>Pad mouse</b><span>Primer sorteo</span></div><div><b>Diadema</b><span>Segundo sorteo</span></div></div>
 <ol class="plain">
-<li><b>Quién participa:</b> todos los que den su nombre y jueguen, con la misma oportunidad de ganar.</li>
+<li><b>Quién participa:</b> todos los que den su nombre y jueguen.</li>
 <li><b>Cómo anotar:</b> abre tu panel (botón de arriba) en tu iPad y escribe cada nombre. Aparece al instante en la presentación.</li>
 <li><b>Equipos:</b> elige cuántos equipos y toca «Armar equipos al azar». Quien llegue después entra solo al equipo más pequeño.</li>
 <li><b>Puntos:</b> lo que le sumas a un equipo se le suma a cada integrante. Así se arma el ranking de mejores builders.</li>
-<li><b>Sorteo:</b> en la última diapositiva toca «Sortear» en el Pad mouse y luego en la diadema. Quien ya ganó no entra al segundo. Si no está, «Sortear otra vez».</li>
+<li><b>Sorteo:</b> el Pad mouse se sortea entre los integrantes del equipo campeón (si hay empate, entre los equipos empatados) y la diadema entre todos. Quien ya ganó no entra al segundo. Si no está, «Sortear otra vez».</li>
 </ol>
 <p class="note" style="margin-top:10px">Abre la presentación y el panel con los enlaces de la misma sala para que se sincronicen.</p>
 </div>
 <div>
 <h2>Qué decir</h2>
-<div class="say">Al abrir: «Díganme su nombre: todos los que jueguen entran a la rifa de un Pad mouse y una diadema, con la misma oportunidad.»</div>
+<div class="say">Al abrir: «Díganme su nombre: todos los que jueguen entran a la rifa. El Pad mouse es para alguien del equipo campeón y la diadema se sortea entre todos.»</div>
 <div class="say">Al sortear: «¡Llegó la rifa de los builders! Primero, el Pad mouse…» Toca Sortear y deja que suene la tómbola.</div>
 <div class="say">Al cerrar: «¡Gracias por construir con nosotros!» Luego recoge y cuenta las cartas.</div>
 </div>
@@ -198,8 +199,8 @@ const TL=[
 ['8:27–8:41','Nivel 2 · ¡Duelo!',1,['Reparte 5 cartas a cada equipo y 5 al mercado. «Sacar reto» → «Iniciar» (máx. 7 min).','Turnos en orden entre todos los equipos. El primero en hacer Deploy toca el botón verde; revisa y suma puntos.','Al terminar, «Ver solución». Alcanzan unos 2 duelos.']],
 ['8:41','Nivel 3 · explicación',0,['La animación muestra el Deploy, la carta de caos, los 30 segundos y el +2.']],
 ['8:42–8:52','Nivel 3 · ¡Duelo con caos!',1,['Igual que el nivel 2 (máx. 5 min). Al tocar «¡Deploy!» la carta de caos sale sola con su cuenta y alarma.','Revisa con la tabla de caos: +2 si lo arreglan, −1 si no. Alcanzan unas 2 rondas.']],
-['8:52','Campeones',0,['El ranking de mejores builders se arma solo con los puntos personales y suena la celebración.']],
-['8:54–9:00','Rifa',1,['Sortea primero el Pad mouse y luego la diadema. Todos con la misma oportunidad.','Mientras tanto, recoge y cuenta las cartas.']]
+['8:52','Campeones',0,['El ranking por equipos se arma solo, con sus integrantes debajo, y suena la celebración.']],
+['8:54–9:00','Rifa',1,['Sortea primero el Pad mouse (entre el equipo campeón) y luego la diadema (entre todos).','Mientras tanto, recoge y cuenta las cartas.']]
 ];
 const $=id=>document.getElementById(id);
 const chip=(k,cl)=>{const s=S[k];return `<span class="chip${cl?' '+cl:''}" style="border-left-color:${C[s[1]]}">${s[0]}<small>${s[2]}</small></span>`};

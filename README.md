@@ -22,9 +22,10 @@ Una página web, sin instalar nada, que convierte la zona de juegos en un show:
 
 - **La pantalla explica y juega a la vez:** cada nivel tiene una animación paso a paso y, enseguida, la ronda con reto, temporizador y marcador.
 - **Equipos al azar:** cada persona da su nombre y los equipos se arman solos, con una animación.
-- **Puntos por persona:** lo que gana un equipo se le suma a cada integrante, y al final hay un ranking de mejores builders.
-- **Rifa integrada:** sorteo de premios con tómbola en pantalla. Todos tienen la misma oportunidad.
-- **Panel en el iPad:** el admin anota nombres y puntos desde su tablet, y todo aparece al instante en la pantalla grande.
+- **Ranking por equipos:** lo que gana un equipo se le suma a cada integrante, y al final se muestran los equipos campeones con su gente.
+- **Rifa integrada:** tómbola en pantalla. Un premio siempre es para alguien del equipo campeón y el otro se sortea entre todos.
+- **Panel admin en el iPad:** nombres, equipos y puntos desde la tablet, y una pestaña de **solución en vivo** que muestra la respuesta del reto que está en pantalla.
+- **Reiniciar con un toque** después del ensayo, con o sin borrar los nombres.
 - **Sonidos y confeti** para que la mesa no sea silenciosa.
 
 ## 🎮 Cómo se juega
@@ -67,7 +68,7 @@ Si un equipo termina antes del tiempo, toca **«¡Deploy!»**. Al final de cada 
 <td width="50%"><img src="docs/duelo.png" alt="Duelo con reto, temporizador, marcador y solución"></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/campeones.png" alt="Ranking de mejores builders"></td>
+<td width="50%"><img src="docs/campeones.png" alt="Ranking de equipos campeones"></td>
 <td width="50%"><img src="docs/rifa.png" alt="Rifa de premios"></td>
 </tr>
 </table>
@@ -79,7 +80,7 @@ Si un equipo termina antes del tiempo, toca **«¡Deploy!»**. Al final de cada 
 3. Pasa las diapositivas con los botones o con las flechas del teclado.
 4. Sube el volumen: hay sonidos al voltear retos, al acabar el tiempo, en el caos y en la rifa (se apagan con el botón de arriba).
 
-La [guía](https://dannysophi17.github.io/builder-cards/guia.html) tiene el paso a paso de cada diapositiva, con horarios, soluciones y cartas trampa.
+El panel admin tiene las soluciones de todos los retos, y la [guía](https://dannysophi17.github.io/builder-cards/guia.html) el paso a paso de cada diapositiva con horarios.
 
 <div align="center"><img src="docs/panel.png" alt="Panel admin con participantes, equipos y puntos" width="700"></div>
 
