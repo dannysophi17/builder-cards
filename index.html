@@ -96,7 +96,7 @@ p{margin:0}
 .zone>b{font-size:14px;color:#e4dbff}
 .zone .row{display:flex;gap:8px;flex-wrap:wrap;min-height:clamp(66px,8.6vw,90px);align-items:flex-start}
 .ph{color:#8f6bff;font-size:14px;align-self:center}
-.mc{--cc:#8c4fff;width:clamp(50px,6.2vw,66px);aspect-ratio:5/7;border-radius:7px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--cc);font-size:10px;font-weight:700;line-height:1.1;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.mc{--cc:#8c4fff;width:clamp(56px,6.4vw,68px);aspect-ratio:5/7;border-radius:7px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--cc);font-size:10px;font-weight:700;line-height:1.1;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
 .mc i{display:grid;place-items:center;height:42%;background:var(--cc)}
 .mc i svg{width:46%;height:auto}
 .mc span{padding:4px 3px 0;text-align:center;font-size:9px;letter-spacing:-.01em}
@@ -305,7 +305,7 @@ body.cm .top,body.cm .deck,body.cm .bar,body.cm .addt,body.cm #cz{display:none!i
 @media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button,.tabs a{flex:none}.score .team{flex:1 1 130px;max-width:170px}.cbox{padding:18px}}
 .slide>.in,.slide>.center,.slide>.play{position:relative;z-index:1}
 @media(max-width:860px){.fan{transform:none}.in,.play{grid-template-columns:minmax(0,1fr);align-content:start;gap:20px}.rung:nth-child(n){margin:0}.fan{height:240px}.flip{min-height:280px}}
-@media(max-width:560px){.top .brand span{display:none}.bar .nx{min-width:0}.dots button{width:9px;height:9px;min-height:9px}.dots button.on{width:20px}.prizes{grid-template-columns:minmax(0,1fr)}.rk{grid-template-columns:1.6em minmax(0,6em) minmax(0,1fr) 2.4em}}
+@media(max-width:560px){.dots{flex-wrap:nowrap;gap:5px}.bar{gap:8px}.top .brand span{display:none}.bar .nx{min-width:0}.dots button{width:9px;height:9px;min-height:9px}.dots button.on{width:20px}.prizes{grid-template-columns:minmax(0,1fr)}.rk{grid-template-columns:1.6em minmax(0,6em) minmax(0,1fr) 2.4em}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -705,14 +705,21 @@ const deck=$('deck'),slides=[...deck.children];let idx=-1;
 $('dots').innerHTML=slides.map((s,i)=>`<button data-i="${i}" class="${s.classList.contains('g')?'g':''}" aria-label="Diapositiva ${i+1}"></button>`).join('');
 const goTo=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:slides[i].offsetLeft})};
 function mark(){if(!deck.clientWidth)return;const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===idx)return;const old=slides[idx];if(old&&old.dataset.demo)demos[old.dataset.demo].stop();idx=i;const s=slides[i];slides.forEach((x,k)=>x.classList.toggle('on',k===i));[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('prev').disabled=i===0;$('next').textContent=i===slides.length-1?'Al inicio':'Siguiente';fan(i===0);liftLoop(i===0);if(!document.body.classList.contains('cm'))setLive({slide:i});if(s.dataset.demo){demos[s.dataset.demo].reset();demos[s.dataset.demo].run()}if(s.dataset.rank){drawRank();setTimeout(()=>{snd.win();burst(160)},700)}if(i>0)snd.card()}
+function fit(i){const sl=slides[i];if(!sl||!deck.clientWidth)return;const c=sl.firstElementChild;if(!c)return;c.style.zoom='';const cs=getComputedStyle(sl),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),avail=sl.clientHeight-pad;let z=1;
+for(let k=0;k<5;k++){const need=sl.scrollHeight-pad;if(need<=avail+1)break;z=Math.max(.5,z*avail/need*0.99);c.style.zoom=z;if(z<=.5)break}}
+let fitT=null;const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(()=>fit(Math.max(idx,0)),60)};
+const fitAll=()=>slides.forEach((s,i)=>fit(i));
+const mo=new MutationObserver(fitSoon);mo.observe(deck,{childList:true,subtree:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,150)});
 deck.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
 $('dots').onclick=e=>{const b=e.target.closest('[data-i]');if(b)goTo(+b.dataset.i)};
 $('prev').onclick=()=>goTo(idx-1);
 $('next').onclick=()=>goTo(idx===slides.length-1?0:idx+1);
 addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')goTo(idx+1);if(e.key==='ArrowLeft')goTo(idx-1)});
-const ro=new ResizeObserver(()=>{if(deck.clientWidth)goTo(Math.max(idx,0))});ro.observe(deck);
+const ro=new ResizeObserver(()=>{if(deck.clientWidth){goTo(Math.max(idx,0));fitSoon()}});ro.observe(deck);
 renderAll();drawWins();
-function view(){const c=location.hash==='#control';document.body.classList.toggle('cm',c);$('ctrl').hidden=!c;if(!c)requestAnimationFrame(()=>{if(deck.clientWidth)goTo(Math.max(idx,0));mark()})}
+function view(){const c=location.hash==='#control';document.body.classList.toggle('cm',c);$('ctrl').hidden=!c;if(!c)requestAnimationFrame(()=>{if(deck.clientWidth)goTo(Math.max(idx,0));mark();fitAll()})}
 addEventListener('hashchange',view);view();
 const setSync=(t,ok)=>{const e=$('sync');e.textContent=t;e.className='sync'+(ok===true?' ok':ok===false?' bad':'')};
 const offline=!window.BC||!BC.configured?'Modo sin conexión: lo que anotes queda solo en este dispositivo':!BC.sala?'Sin sala: crea o abre una sala para conectar el iPad y el computador':'Sin conexión: lo que anotes queda solo en este dispositivo';
