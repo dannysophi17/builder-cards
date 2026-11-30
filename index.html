@@ -55,16 +55,18 @@ p{margin:0}
 .sc small{padding:0 8px;color:#5b6575;font-size:clamp(10px,1vw,12px);line-height:1.25;text-align:center}
 .sc .sf{margin-top:auto;display:flex;justify-content:center;align-items:flex-end;padding:4px 6px 4px 7px;border-top:1px dashed #d6dbe3}
 .sc .tco{font-size:clamp(8.5px,.85vw,10.5px);font-weight:800;color:var(--cc)}
-.fan{position:relative;height:clamp(260px,38vw,400px);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
-.fan .fw{position:absolute;left:50%;bottom:6%;transform-origin:50% 130%;transition:transform .7s var(--e2)}
+.fan{position:relative;height:clamp(280px,34vw,420px);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.fan .fw{position:absolute;left:50%;top:50%;transform-origin:50% 130%;transition:transform .7s var(--e2)}
 .on .fan .sc{animation:bob 3.4s ease-in-out infinite;animation-delay:calc(var(--k)*-.7s)}
 .fan .fw.lift,.fan .fw:hover{z-index:9!important}
-.fan .sc{width:clamp(100px,10.4vw,138px)}
+.fan .sc{width:clamp(104px,10.6vw,150px)}
+.fan .sc b{font-size:clamp(14px,1.45vw,17px)}
+.sc .sh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fan .fw.lift .sc{animation:lift 1.3s var(--e2)}
 .fan .fw:hover .sc{animation:lift 1.3s var(--e2)}
 @keyframes bob{50%{transform:translateY(-12px)}}
 @keyframes lift{40%{transform:translateY(-54px) rotate(-5deg) scale(1.06);box-shadow:0 0 0 4px #fff,0 0 50px 10px rgba(229,0,154,.7)}}
-.spark{position:absolute;left:50%;bottom:18%;width:70%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,91,208,.45),rgba(143,107,255,.15) 45%,transparent 70%);filter:blur(6px)}
+.spark{position:absolute;left:50%;top:50%;margin-top:-35%;width:70%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,91,208,.45),rgba(143,107,255,.15) 45%,transparent 70%);filter:blur(6px)}
 .on .spark{animation:glowp 3s ease-in-out infinite}
 @keyframes glowp{50%{opacity:.55;transform:translateX(-50%) scale(1.08)}}
 .cover{overflow:hidden}
@@ -537,13 +539,13 @@ document.addEventListener('pointerdown',au);
 function tone(f,d,type,v,t0,f2){const a=au();if(!a)return;const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
 const snd={flip:()=>tone(420,.18,'triangle',.14,0,1500),card:()=>tone(1300,.06,'triangle',.07,0,700),tick:()=>tone(1050,.06,'square',.05),start:()=>{tone(660,.12,'sine',.16);tone(990,.2,'sine',.16,.14)},buzz:()=>{tone(150,.8,'sawtooth',.16);tone(156,.8,'sawtooth',.12)},deploy:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.16,i*.1)),alarm:()=>{for(let i=0;i<6;i++)tone(i%2?620:880,.17,'sawtooth',.09,i*.19)},up:()=>tone(900,.14,'sine',.16,0,1500),down:()=>tone(420,.22,'sine',.14,0,180),win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.32,'triangle',.15,i*.12)),roll:()=>tone(200+Math.random()*120,.04,'square',.05)};
 const ICON={compute:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>',storage:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 6h16l-2 14H6L4 6z"/><ellipse cx="12" cy="6" rx="8" ry="2.5"/></svg>',db:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>',net:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg>',sec:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg>',integ:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',ai:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2 5.5L19.5 10.5 14 12.5 12 18l-2-5.5L4.5 10.5 10 8.5z"/><path d="M18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',analytics:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>',mgmt:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4" fill="#fff"/></svg>',media:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="#fff"/></svg>'};
-let tcoN=0;
-const sc=(n,d,c)=>{const t=(tcoN++%3)+1;return `<div class="sc" style="--cc:${C[c][1]}"><div class="sh"><span>${C[c][0]}</span><em>${t}</em></div><div class="si">${ICON[c]}</div><b>${n}</b><small>${d}</small><div class="sf"><span class="tco">TCO +${t}</span></div></div>`};
+let tcoN=0;const CS={compute:'Cómputo',storage:'Archivos',db:'Datos',net:'Redes',sec:'Seguridad',integ:'Integración',ai:'IA',analytics:'Analítica',mgmt:'Monitoreo',media:'Medios'};
+const sc=(n,d,c)=>{const t=(tcoN++%3)+1;return `<div class="sc" style="--cc:${C[c][1]}"><div class="sh"><span>${CS[c]}</span><em>${t}</em></div><div class="si">${ICON[c]}</div><b>${n}</b><small>${d}</small><div class="sf"><span class="tco">TCO +${t}</span></div></div>`};
 $('cats').innerHTML=Object.values(C).slice(0,8).map(c=>`<span><i class="dot" style="background:${c[1]}"></i>${c[0]}</span>`).join('');
-const F=[['Amazon S3','Guarda archivos','storage'],['AWS Lambda','Código sin servidores','compute'],['Amazon Bedrock','IA generativa','ai'],['Amazon CloudFront','Entrega rápido','net'],['Amazon DynamoDB','Base de datos rápida','db']];
+const F=[['S3','Guarda archivos','storage'],['Lambda','Corre código','compute'],['Bedrock','IA generativa','ai'],['CloudFront','Entrega rápido','net'],['DynamoDB','Guarda datos','db']];
 $('fan').insertAdjacentHTML('beforeend',F.map((f,i)=>`<div class="fw" style="--k:${i}">${sc(...f)}</div>`).join(''));
 const fanC=[...$('fan').querySelectorAll('.fw')];
-const fan=open=>fanC.forEach((el,i)=>{const k=i-2;el.style.zIndex=i;el.style.transform=open?`translateX(calc(-50% + ${k*86}%)) translateY(${Math.abs(k)*12}px) rotate(${k*5}deg)`:'translateX(-50%) translateY(60px) rotate(0deg)'});
+const fan=open=>fanC.forEach((el,i)=>{const k=i-2;el.style.zIndex=i;el.style.transform=open?`translateX(calc(-50% + ${k*80}%)) translateY(calc(-50% + ${k*k*7}px)) rotate(${k*5}deg)`:'translateX(-50%) translateY(calc(-50% + 60px)) rotate(0deg)'});
 let liftT=null;const liftLoop=on=>{clearInterval(liftT);if(!on)return;liftT=setInterval(()=>{const el=fanC[Math.floor(Math.random()*fanC.length)];el.classList.remove('lift');void el.offsetWidth;el.classList.add('lift');setTimeout(()=>el.classList.remove('lift'),1400)},2600)};
 {const cv=document.querySelector('.cover');cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('fan').style.setProperty('--ry',(x*16).toFixed(2)+'deg');$('fan').style.setProperty('--rx',(-y*12).toFixed(2)+'deg')});cv.addEventListener('pointerleave',()=>{$('fan').style.setProperty('--ry','0deg');$('fan').style.setProperty('--rx','0deg')})}
 fan(false);
