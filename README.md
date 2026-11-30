@@ -10,7 +10,7 @@
 
 <img src="docs/portada.png" alt="Portada de la presentación: Arma la nube con cartas" width="860">
 
-**[▶ Abrir la presentación](https://dannysophi17.github.io/builder-cards/)** · **[Panel de control](https://dannysophi17.github.io/builder-cards/panel/)** · **[Guía con soluciones](https://dannysophi17.github.io/builder-cards/guia.html)**
+**[▶ Abrir la presentación](https://dannysophi17.github.io/builder-cards/)** · **[Panel admin](https://dannysophi17.github.io/builder-cards/panel/)** · **[Guía admin](https://dannysophi17.github.io/builder-cards/guia.html)**
 
 </div>
 
@@ -24,7 +24,7 @@ Una página web, sin instalar nada, que convierte la zona de juegos en un show:
 - **Equipos al azar:** cada persona da su nombre y los equipos se arman solos, con una animación.
 - **Puntos por persona:** lo que gana un equipo se le suma a cada integrante, y al final hay un ranking de mejores builders.
 - **Rifa integrada:** sorteo de premios con tómbola en pantalla. Todos tienen la misma oportunidad.
-- **Panel en el iPad:** quien dirige el juego anota nombres y puntos desde su tablet, y todo aparece al instante en la pantalla grande.
+- **Panel en el iPad:** el admin anota nombres y puntos desde su tablet, y todo aparece al instante en la pantalla grande.
 - **Sonidos y confeti** para que la mesa no sea silenciosa.
 
 ## 🎮 Cómo se juega
@@ -75,33 +75,33 @@ Si un equipo termina antes del tiempo, toca **«¡Deploy!»**. Al final de cada 
 ## 📅 El día del evento
 
 1. En el **computador** abre el enlace de la presentación de tu sala y ponla en pantalla completa (en Mac: `Ctrl` + `Cmd` + `F`).
-2. En el **iPad** abre el enlace del panel de la misma sala.
+2. En el **iPad** abre el enlace del panel admin de la misma sala.
 3. Pasa las diapositivas con los botones o con las flechas del teclado.
 4. Sube el volumen: hay sonidos al voltear retos, al acabar el tiempo, en el caos y en la rifa (se apagan con el botón de arriba).
 
 La [guía](https://dannysophi17.github.io/builder-cards/guia.html) tiene el paso a paso de cada diapositiva, con horarios, soluciones y cartas trampa.
 
-<div align="center"><img src="docs/panel.png" alt="Panel de control con participantes, equipos y puntos" width="700"></div>
+<div align="center"><img src="docs/panel.png" alt="Panel admin con participantes, equipos y puntos" width="700"></div>
 
 ## 🔄 Sincronizar el iPad y el computador
 
-Sin configurar nada, todo funciona en un solo dispositivo. Para que el panel del iPad y la presentación se hablen en vivo se usa **Cloud Firestore** (gratis para un evento así):
+Sin configurar nada, todo funciona en un solo dispositivo. Para que el panel admin del iPad y la presentación se hablen en vivo se usa **Cloud Firestore** (gratis para un evento así):
 
 1. Entra a [console.firebase.google.com](https://console.firebase.google.com) y crea un proyecto (sin Google Analytics).
 2. Ve a **Build → Firestore Database → Create database**, en modo producción, región `southamerica-east1`.
 3. En la pestaña **Rules**, pega el contenido de [`firestore.rules`](firestore.rules) y publica.
 4. En **Configuración del proyecto → Tus apps**, agrega una app **Web** (`</>`) y copia el objeto `firebaseConfig`.
 5. Pégalo en [`js/firebase-config.js`](js/firebase-config.js) y haz commit.
-6. Abre el [panel](https://dannysophi17.github.io/builder-cards/panel/) y toca **«Crear sala»**. Copia los dos enlaces: uno es para el computador y el otro para el iPad.
+6. Abre el [panel admin](https://dannysophi17.github.io/builder-cards/panel/) y toca **«Crear sala»**. Copia los dos enlaces: uno es para el computador y el otro para el iPad.
 
 > Cada sala tiene un código aleatorio que va en el enlace. Solo quien tiene el enlace puede ver y cambiar los datos de esa sala.
 
 ## 🗂️ Estructura
 
 ```
-├── index.html            Presentación y panel (#control)
-├── guia.html             Guía de la facilitadora con soluciones
-├── panel/                Atajo al panel
+├── index.html            Presentación y panel admin (#control)
+├── guia.html             Guía admin con soluciones
+├── panel/                Atajo al panel admin
 ├── js/
 │   ├── firebase-config.js  Tus datos de Firebase
 │   ├── sync.js             Salas y sincronización en vivo
