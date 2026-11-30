@@ -457,9 +457,9 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 <h2 class="rv" style="--i:1">Encuentren las cartas correctas</h2>
 <ol class="steps live" id="st1">
 <li><div><b>Lean el reto</b><span>Sale en la pantalla.</span></div></li>
-<li><div><b>Busquen en sus cartas</b><span>Cada equipo arma la suya. Algunas cartas sirven y otras son trampa.</span></div></li>
-<li><div><b>Ordénenlas</b><span>Del usuario a los datos. ¿Atascados? Pidan la pista de colores.</span></div></li>
-<li><div><b>«¡Deploy!»</b><span>Cuando estén seguros, antes de los 5 minutos.</span></div></li>
+<li><div><b>Miren las cartas de la mesa</b><span>Están boca arriba para todos. Algunas sirven y otras son trampa.</span></div></li>
+<li><div><b>Escríbanla en su papel</b><span>En orden, del usuario a los datos. ¿Atascados? Pidan la pista de colores.</span></div></li>
+<li><div><b>«¡Deploy!»</b><span>El primer equipo la arma con las cartas de la mesa. Suman todos los que acierten.</span></div></li>
 </ol>
 </div>
 <div class="demo" id="d1"></div>
@@ -626,14 +626,14 @@ fan(false);
 $('flowx').innerHTML=`<div class="user rv" style="--i:2">Usuario</div><span class="arrow"></span>${sc('Route 53','El dominio','net')}<span class="arrow"></span>${sc('CloudFront','Entrega rápido','net')}<span class="arrow"></span>${sc('S3','Guarda la página','storage')}`;
 const K={r53:['Route 53','net'],cf:['CloudFront','net'],s3:['S3','storage'],ec2:['EC2','compute'],ddb:['DynamoDB','db'],waf:['WAF','sec'],ath:['Athena','analytics'],bed:['Bedrock','ai'],apigw:['API Gateway','net'],lam:['Lambda','compute'],rds:['RDS','db'],cog:['Cognito','sec'],sqs:['SQS','integ'],ecs:['ECS','compute'],cw:['CloudWatch','mgmt'],sns:['SNS','integ'],eb:['EventBridge','integ'],bk:['Backup','mgmt']};
 const DEM={
-d1:{st:'st1',zones:[['mesa','Cartas del equipo'],['arq','Su arquitectura']],fr:[
+d1:{st:'st1',zones:[['mesa','La mesa, para todos'],['arq','Su respuesta en el papel']],fr:[
 {z:{mesa:['cf','ddb','s3','ec2','r53','waf','ath','bed'],arq:[]},s:0,m:'Reto de ejemplo: «La página de la Watch Party».'},
-{z:{mesa:['cf','ddb','s3','ec2','r53','waf','ath','bed'],arq:[]},ok:['r53','cf','s3'],s:1,m:'Busquen las que sirven… ¡ojo con las trampas!'},
+{z:{mesa:['cf','ddb','s3','ec2','r53','waf','ath','bed'],arq:[]},ok:['r53','cf','s3'],s:1,m:'Miren la mesa y busquen las que sirven… ¡ojo con las trampas!'},
 {z:{mesa:['cf','ddb','s3','ec2','waf','ath','bed'],arq:['r53']},s:2,m:'«Route 53 conecta el dominio»'},
 {z:{mesa:['ddb','s3','ec2','waf','ath','bed'],arq:['r53','cf']},s:2,m:'«CloudFront la entrega rápido»'},
 {z:{mesa:['ddb','ec2','waf','ath','bed'],arq:['r53','cf','s3']},s:2,m:'«S3 guarda la página»'},
-{z:{mesa:['ddb','ec2','waf','ath','bed'],arq:['r53','cf','s3']},s:3,ban:'¡Deploy!',m:'¡Listos! Se toca Deploy antes de que acabe el tiempo.'},
-{z:{mesa:['ddb','ec2','waf','ath','bed'],arq:['r53','cf','s3']},s:3,ban:'¡Deploy!',m:'¡Listos! Se toca Deploy antes de que acabe el tiempo.'}]},
+{z:{mesa:['ddb','ec2','waf','ath','bed'],arq:['r53','cf','s3']},s:3,ban:'¡Deploy!',m:'¡Listos! Gritan «¡Deploy!» y el primero la arma en la mesa.'},
+{z:{mesa:['ddb','ec2','waf','ath','bed'],arq:['r53','cf','s3']},s:3,ban:'¡Deploy!',m:'¡Listos! Gritan «¡Deploy!» y el primero la arma en la mesa.'}]},
 d2:{st:'st2',zones:[['mk','Mercado',1],['zd','Zona de despliegue de tu equipo'],['mn','Mano de tu equipo']],fr:[
 {z:{mk:[],zd:[],mn:[]},s:0,m:'Reto de ejemplo: «Guardar los puntajes del juego».'},
 {z:{mk:['rds','lam','cf','cog','sqs'],zd:[],mn:['apigw','s3','ecs','cw','sns']},s:0,m:'Cada equipo recibe 5 cartas. En el centro, 5 boca arriba: el mercado.'},
