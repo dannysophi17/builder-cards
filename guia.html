@@ -128,13 +128,13 @@ ol.plain li{margin:6px 0}
 <li><b>Cómo anotar:</b> abre el panel admin (botón de arriba) y escribe cada nombre. Aparece al instante en la presentación. Si son dos admins, los dos pueden tener el panel abierto a la vez, en iPad o celular.</li>
 <li><b>Equipos:</b> elige cuántos equipos y toca «Armar equipos al azar». Quien llegue después entra solo al equipo más pequeño.</li>
 <li><b>Puntos:</b> lo que le sumas a un equipo se le suma a cada integrante. Así se arma el ranking de mejores builders.</li>
-<li><b>Sorteo:</b> el Pad mouse se sortea entre los integrantes del equipo campeón (si hay empate, entre los equipos empatados) y la diadema entre todos. Quien ya ganó no entra al segundo. Si no está, «Sortear otra vez».</li>
+<li><b>Sorteo:</b> el Pad mouse se sortea entre todos y la diadema entre los integrantes del equipo campeón (si hay empate, entre los equipos empatados). Quien ya ganó no entra al segundo. Si no está, «Sortear otra vez».</li>
 </ol>
 <p class="note" style="margin-top:10px">Abre la presentación y el panel con los enlaces de la misma sala para que se sincronicen.</p>
 </div>
 <div>
 <h2>Qué decir</h2>
-<div class="say">Al abrir: «Díganme su nombre: todos los que jueguen entran a la rifa. El Pad mouse es para alguien del equipo campeón y la diadema se sortea entre todos.»</div>
+<div class="say">Al abrir: «Díganme su nombre: todos los que jueguen entran a la rifa. El Pad mouse se sortea entre todos y la diadema es para alguien del equipo campeón.»</div>
 <div class="say">Al sortear: «¡Llegó la rifa de los builders! Primero, el Pad mouse…» Toca Sortear y deja que suene la tómbola.</div>
 <div class="say">Al cerrar: «¡Gracias por construir con nosotros!» Luego recoge y cuenta las cartas.</div>
 </div>
@@ -200,7 +200,7 @@ const TL=[
 ['8:41','Nivel 3 · explicación',0,['La animación muestra el Deploy, la carta de caos, los 30 segundos y el +2.']],
 ['8:42–8:52','Nivel 3 · ¡Duelo con caos!',1,['Igual que el nivel 2 (máx. 5 min). Al tocar «¡Deploy!» la carta de caos sale sola con su cuenta y alarma.','Revisa con la tabla de caos: +2 si lo arreglan, −1 si no. Alcanzan unas 2 rondas.']],
 ['8:52','Campeones',0,['El ranking por equipos se arma solo, con sus integrantes debajo, y suena la celebración.']],
-['8:54–9:00','Rifa',1,['Sortea primero el Pad mouse (entre el equipo campeón) y luego la diadema (entre todos).','Mientras tanto, recoge y cuenta las cartas.']]
+['8:54–9:00','Rifa',1,['Sortea primero el Pad mouse (entre todos) y luego la diadema (entre el equipo campeón).','Mientras tanto, recoge y cuenta las cartas.']]
 ];
 const $=id=>document.getElementById(id);
 const chip=(k,cl)=>{const s=S[k];return `<span class="chip${cl?' '+cl:''}" style="border-left-color:${C[s[1]]}">${s[0]}<small>${s[2]}</small></span>`};

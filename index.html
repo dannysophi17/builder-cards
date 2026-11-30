@@ -345,7 +345,7 @@ body.cm .top,body.cm .deck,body.cm .bar,body.cm .addt,body.cm #cz{display:none!i
 @media(max-width:600px){
 .top{padding:8px 14px}.top button{min-height:38px;font-size:14px;padding:0 14px}.brand{font-size:15px}
 .bar{padding:8px 12px max(8px,env(safe-area-inset-bottom))}.bar>button{min-height:42px;font-size:15px;padding:0 16px}
-.fan{height:230px}.fan .sc{width:86px}.fan .sc b{font-size:12px}.fan .sc small{font-size:9.5px}.fan .sc .sh{font-size:7.5px}
+.fan{height:230px}.fan .sc{width:104px}.fan .fw:nth-child(2),.fan .fw:nth-child(6){display:none}.hwf .sc{width:82px}.hwf .flowx{gap:4px}.hwf .arrow{width:8px}.hwf .user{width:44px;font-size:10.5px}
 .slide{padding:14px}
 h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
 .steps{gap:8px}.steps li{grid-template-columns:30px minmax(0,1fr);gap:10px}.steps li::before{width:30px;height:30px;font-size:15px;border-radius:99px}.steps b{font-size:15.5px}.steps span{font-size:13px}
@@ -355,6 +355,11 @@ h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
 .rung{padding:10px 14px}.rung b{font-size:17px}.rung span{font-size:13px}.rung em{font-size:13px}
 .chips{gap:6px}.chips span{font-size:13px;padding:4px 9px}
 [data-demo="d2"] .chips{display:none}
+.fan .sc .sh span,.hwf .sc .sh span{display:none}.fan .sc .sh,.hwf .sc .sh{justify-content:flex-end;padding:5px;min-height:24px}.fan .sc .sh em,.hwf .sc .sh em{font-size:11px}
+.fan .sc small,.fan .sc .sf,.hwf .sc small,.hwf .sc .sf{display:none}
+.fan .sc .si,.hwf .sc .si{margin:16% auto 8%;width:52%}
+.fan .sc b,.hwf .sc b{font-size:13.5px;line-height:1.1;padding:4px 5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.hwf .sc b{font-size:10.5px;text-overflow:clip}
 .mc{width:46px}.mat{padding:10px;gap:8px}.zone{padding:6px 8px;gap:5px}.zone>b{font-size:12px}.zone .row{min-height:64px;gap:5px}.pile{padding:6px 8px;font-size:12px}.pile i{width:34px}
 .cap{font-size:14px;min-height:2.7em;padding:8px 12px}.rep{min-height:40px;font-size:14px}
 .mch{max-width:240px;padding:10px 12px}.mch b{font-size:16px}.ban b.dp{font-size:28px;padding:6px 16px}
@@ -381,6 +386,11 @@ h1{font-size:28px}h2{font-size:21px}.lead{font-size:14px}
 .flip{height:55vh}.ctl h2{display:none}.ctl .tag{display:none}.ring{width:96px}.ring .tm{font-size:24px}.ring .tm small{display:none}.ctl{gap:6px}.ctl .btns button{min-height:34px;font-size:13px;padding:0 10px}
 .team .n{font-size:20px}.team .btns button{min-height:30px;padding:0 8px;font-size:12px}.mem{display:none}
 .fan{height:56vh}.fan .sc{width:96px}
+.fan .sc .sh span,.hwf .sc .sh span{display:none}.fan .sc .sh,.hwf .sc .sh{justify-content:flex-end;padding:5px;min-height:24px}.fan .sc .sh em,.hwf .sc .sh em{font-size:11px}
+.fan .sc small,.fan .sc .sf,.hwf .sc small,.hwf .sc .sf{display:none}
+.fan .sc .si,.hwf .sc .si{margin:16% auto 8%;width:52%}
+.fan .sc b,.hwf .sc b{font-size:13.5px;line-height:1.1;padding:4px 5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.hwf .sc b{font-size:10.5px;text-overflow:clip}
 }
 </style>
 </head>
@@ -489,10 +499,10 @@ h1{font-size:28px}h2{font-size:21px}.lead{font-size:14px}
 <h2 class="rv">La rifa de los builders</h2>
 <p class="lead rv" style="--i:1" id="rl">Participan todos los que jugaron.</p>
 <div class="prizes">
-<div class="prize rv" style="--i:3" id="pz0"><svg viewBox="0 0 90 70"><rect x="4" y="14" width="82" height="50" rx="10" fill="#33435a"/><rect x="4" y="10" width="82" height="50" rx="10" fill="#ff9900"/><ellipse cx="62" cy="35" rx="11" ry="15" fill="#fff"/><path d="M62 20v9" stroke="#16191f" stroke-width="2.5"/></svg><h3>Pad mouse</h3><small>Entre el equipo campeón</small><div class="reel">?</div><button class="pri" data-pz="0">Sortear</button></div>
-<div class="prize rv" style="--i:4" id="pz1"><svg viewBox="0 0 90 70"><path d="M14 46a31 31 0 0 1 62 0" fill="none" stroke="#ff9900" stroke-width="7" stroke-linecap="round"/><rect x="6" y="40" width="18" height="26" rx="7" fill="#fff"/><rect x="66" y="40" width="18" height="26" rx="7" fill="#fff"/><rect x="10" y="44" width="10" height="18" rx="4" fill="#33435a"/><rect x="70" y="44" width="10" height="18" rx="4" fill="#33435a"/></svg><h3>Diadema</h3><small>Entre todos</small><div class="reel">?</div><button class="pri" data-pz="1">Sortear</button></div>
+<div class="prize rv" style="--i:3" id="pz0"><svg viewBox="0 0 90 70"><rect x="4" y="14" width="82" height="50" rx="10" fill="#33435a"/><rect x="4" y="10" width="82" height="50" rx="10" fill="#ff9900"/><ellipse cx="62" cy="35" rx="11" ry="15" fill="#fff"/><path d="M62 20v9" stroke="#16191f" stroke-width="2.5"/></svg><h3>Pad mouse</h3><small>Entre todos</small><div class="reel">?</div><button class="pri" data-pz="0">Sortear</button></div>
+<div class="prize rv" style="--i:4" id="pz1"><svg viewBox="0 0 90 70"><path d="M14 46a31 31 0 0 1 62 0" fill="none" stroke="#ff9900" stroke-width="7" stroke-linecap="round"/><rect x="6" y="40" width="18" height="26" rx="7" fill="#fff"/><rect x="66" y="40" width="18" height="26" rx="7" fill="#fff"/><rect x="10" y="44" width="10" height="18" rx="4" fill="#33435a"/><rect x="70" y="44" width="10" height="18" rx="4" fill="#33435a"/></svg><h3>Diadema</h3><small>Entre el equipo campeón</small><div class="reel">?</div><button class="pri" data-pz="1">Sortear</button></div>
 </div>
-<p class="note rv" style="--i:5">El Pad mouse lo gana alguien del equipo campeón. Nadie gana dos premios. Si la persona no está, se sortea otra vez.</p>
+<p class="note rv" style="--i:5">La diadema la gana alguien del equipo campeón. Nadie gana dos premios. Si la persona no está, se sortea otra vez.</p>
 </div></section>
 
 </main>
@@ -597,11 +607,11 @@ $('cats').innerHTML=Object.values(C).slice(0,8).map(c=>`<span><i class="dot" sty
 const F=[['S3','Guarda archivos','storage'],['Lambda','Corre código','compute'],['Bedrock','IA generativa','ai'],['CloudFront','Entrega rápido','net'],['DynamoDB','Guarda datos','db']];
 $('fan').insertAdjacentHTML('beforeend',F.map((f,i)=>`<div class="fw" style="--k:${i}"><div class="fl">${sc(...f)}</div></div>`).join(''));
 const fanC=[...$('fan').querySelectorAll('.fw')];
-const fan=open=>fanC.forEach((el,i)=>{const k=i-2;el.style.zIndex=i;el.style.transform=open?`translateX(calc(-50% + ${k*80}%)) translateY(calc(-50% + ${k*k*7}px)) rotate(${k*5}deg)`:'translateX(-50%) translateY(calc(-50% + 60px)) rotate(0deg)'});
+const fan=open=>fanC.forEach((el,i)=>{const k=i-2,st=innerWidth<600?110:80;el.style.zIndex=i;el.style.transform=open?`translateX(calc(-50% + ${k*st}%)) translateY(calc(-50% + ${k*k*7}px)) rotate(${k*5}deg)`:'translateX(-50%) translateY(calc(-50% + 60px)) rotate(0deg)'});
 let liftT=null;const liftLoop=on=>{clearInterval(liftT);if(!on)return;let last=-1;liftT=setInterval(()=>{let n;do{n=Math.floor(Math.random()*fanC.length)}while(n===last);last=n;const el=fanC[n];el.classList.add('lift');setTimeout(()=>el.classList.remove('lift'),1700)},3200)};
 {const cv=document.querySelector('.cover');cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('fan').style.setProperty('--ry',(x*16).toFixed(2)+'deg');$('fan').style.setProperty('--rx',(-y*12).toFixed(2)+'deg')});cv.addEventListener('pointerleave',()=>{$('fan').style.setProperty('--ry','0deg');$('fan').style.setProperty('--rx','0deg')})}
 fan(false);
-$('flowx').innerHTML=`<div class="user rv" style="--i:2">Usuario</div><span class="arrow"></span>${sc('Route 53','El dominio','net')}<span class="arrow"></span>${sc('CloudFront','Entrega rápido','net')}<span class="arrow"></span>${sc('Amazon S3','Guarda la página','storage')}`;
+$('flowx').innerHTML=`<div class="user rv" style="--i:2">Usuario</div><span class="arrow"></span>${sc('Route 53','El dominio','net')}<span class="arrow"></span>${sc('CloudFront','Entrega rápido','net')}<span class="arrow"></span>${sc('S3','Guarda la página','storage')}`;
 const K={r53:['Route 53','net'],cf:['CloudFront','net'],s3:['S3','storage'],ec2:['EC2','compute'],ddb:['DynamoDB','db'],waf:['WAF','sec'],ath:['Athena','analytics'],bed:['Bedrock','ai'],apigw:['API Gateway','net'],lam:['Lambda','compute'],rds:['RDS','db'],cog:['Cognito','sec'],sqs:['SQS','integ'],ecs:['ECS','compute'],cw:['CloudWatch','mgmt'],sns:['SNS','integ'],eb:['EventBridge','integ'],bk:['Backup','mgmt']};
 const DEM={
 d1:{st:'st1',zones:[['mesa','Cartas del equipo'],['arq','Su arquitectura']],fr:[
@@ -769,8 +779,8 @@ if(DB){DB.batch(people.map(p=>({p:'people/'+p.id,d:{t:-1}})).concat([{p:'state/p
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-reset]');if(!b)return;if(b.dataset.arm){delete b.dataset.arm;b.textContent=b.dataset.label;resetGame(b.dataset.reset==='all')}else{b.dataset.arm='1';b.textContent='¿Segura? Toca otra vez';setTimeout(()=>{delete b.dataset.arm;b.textContent=b.dataset.label},3000)}});
 function saveRaffle(){store.set('wins',wins);if(DB)DB.doc('state/raffle').set({wins}).catch(()=>{})}
 function drawWins(){[0,1].forEach(i=>{const p=$('pz'+i);p.classList.toggle('won',!!wins[i]);p.querySelector('.reel').textContent=wins[i]||'?';p.querySelector('button').textContent=wins[i]?'Sortear otra vez':'Sortear'})}
-document.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pz,other=wins[1-i];let pool=people.filter(p=>p.n!==other);if(i===0){const ids=new Set(champs().flatMap(t=>t.m));const cp=pool.filter(p=>ids.has(p.id));if(cp.length)pool=cp}if(!pool.length){$('rl').textContent='Agrega los nombres en «Participantes», arriba.';return}
-const win=pool[Math.floor(Math.random()*pool.length)].n,card=$('pz'+i),reel=card.querySelector('.reel');card.classList.remove('won');document.querySelectorAll('[data-pz]').forEach(x=>x.disabled=true);let d=60,tot=0;
+document.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pz,other=wins[1-i];let pool=people.filter(p=>p.n!==other);if(i===1){const ids=new Set(champs().flatMap(t=>t.m));const cp=pool.filter(p=>ids.has(p.id));if(cp.length)pool=cp}if(!pool.length){$('rl').textContent='Agrega los nombres en «Participantes», arriba.';return}
+const wt=pool.map(p=>i===0?1+Math.max(0,ptsP[p.id]||0):1);let r=Math.random()*wt.reduce((a,b)=>a+b,0),wi=0;while(wi<pool.length-1&&(r-=wt[wi])>0)wi++;const win=pool[wi].n,card=$('pz'+i),reel=card.querySelector('.reel');card.classList.remove('won');document.querySelectorAll('[data-pz]').forEach(x=>x.disabled=true);let d=60,tot=0;
 const spin=()=>{reel.textContent=pool[Math.floor(Math.random()*pool.length)].n;snd.roll();tot+=d;d*=1.08;if(tot<3200)setTimeout(spin,d);else{wins[i]=win;saveRaffle();drawWins();snd.win();burst(180);document.querySelectorAll('[data-pz]').forEach(x=>x.disabled=false)}};spin()});
 const cv=$('cf'),cx=cv.getContext('2d');let parts=[],raf=0,t0=0;
 function burst(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#ff9900','#01a88d','#a166ff','#e7157b','#7aa116','#ffffff'];for(let k=0;k<n;k++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.28,s:6+Math.random()*7,c:cols[k%cols.length]});t0=performance.now();if(!raf)raf=requestAnimationFrame(step)}

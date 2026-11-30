@@ -23,7 +23,7 @@ Una página web, sin instalar nada, que convierte la zona de juegos en un show:
 - **La pantalla explica y juega a la vez:** cada nivel tiene una animación paso a paso y, enseguida, la ronda con reto, temporizador y marcador.
 - **Equipos al azar:** cada persona da su nombre y los equipos se arman solos, con una animación.
 - **Ranking por equipos:** lo que gana un equipo se le suma a cada integrante, y al final se muestran los equipos campeones con su gente.
-- **Rifa integrada:** tómbola en pantalla. Un premio siempre es para alguien del equipo campeón y el otro se sortea entre todos.
+- **Rifa integrada:** tómbola en pantalla. Un premio se sortea entre todos y el otro siempre es para alguien del equipo campeón.
 - **Panel admin en el iPad:** nombres, equipos y puntos desde la tablet, y una pestaña de **solución en vivo** que muestra la respuesta del reto que está en pantalla.
 - **Reiniciar con un toque** después del ensayo: solo el juego, o todo junto con la sala.
 - **Sonidos y confeti** para que la mesa no sea silenciosa.
