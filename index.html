@@ -146,6 +146,7 @@ p{margin:0}
 .ring .bgc{stroke:var(--line)}
 .ring .fg{stroke:var(--or);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
 .ring .tm{position:absolute;inset:0;display:grid;place-content:center;font-family:Unbounded,sans-serif;font-size:clamp(32px,4.2vw,46px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.ring .tm .sm{display:none}
 .ring .tm small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:6px}
 .ring.warn .fg{stroke:var(--red)}
 .ring.warn .tm{color:var(--red);animation:beat 1s infinite}
@@ -360,14 +361,14 @@ h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
 .fan .sc .si,.hwf .sc .si{margin:16% auto 8%;width:52%}
 .fan .sc b,.hwf .sc b{font-size:13.5px;line-height:1.1;padding:4px 5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
 .hwf .sc b{font-size:10.5px;text-overflow:clip}
-.mc{width:46px}.mat{padding:10px;gap:8px}.zone{padding:6px 8px;gap:5px}.zone>b{font-size:12px}.zone .row{min-height:64px;gap:5px}.pile{padding:6px 8px;font-size:12px}.pile i{width:34px}
+.mc{width:48px}.mc span{font-size:8.5px;line-height:1.15;padding:3px 2px 0}.mat{padding:10px;gap:8px}.zone{padding:6px 8px;gap:5px}.zone>b{font-size:12px}.zone .row{min-height:64px;gap:5px}.pile{padding:6px 8px;font-size:12px}.pile i{width:34px}
 .cap{font-size:14px;min-height:2.7em;padding:8px 12px}.rep{min-height:40px;font-size:14px}
 .mch{max-width:240px;padding:10px 12px}.mch b{font-size:16px}.ban b.dp{font-size:28px;padding:6px 16px}
 .play{gap:10px;align-content:start}
 .flip{height:min(42vh,360px)}.front .bd{padding:12px 14px;gap:8px}.front .bandt{padding:8px 14px;font-size:13px}.front h3{font-size:20px}.front p{font-size:14.5px}
 .hint{gap:5px}.hint span{font-size:12.5px;padding:3px 9px}.slot{min-width:0;padding:5px 8px;font-size:12.5px;min-height:32px}.back b{font-size:60px}.back span{font-size:14px}
-.ctl{gap:8px}.ctl h2{display:none}.ring{width:104px}.ring .tm{font-size:26px}.ring .tm small{font-size:10px;margin-top:2px}
-.ctl .btns{gap:6px}.ctl .btns button{min-height:38px;padding:0 12px;font-size:14px}.round{font-size:13px}
+.ctl{gap:8px}.ctl h2{display:none}.ring{width:118px}.ring .tm{font-size:27px}.ring .tm small{font-size:10.5px;margin-top:2px}.ring .tm .lg{display:none}.ring .tm .sm{display:inline}
+.ctl .btns{gap:6px;padding:0 4px}.ctl .btns button{min-height:38px;padding:0 11px;font-size:13.5px}.round{font-size:13px}
 .score{gap:8px}.score .team{flex:1 1 104px;max-width:150px;padding:6px 6px 8px;gap:2px}.team .n{font-size:24px}.team input{font-size:14px}.team .btns{gap:4px}.team .btns button{min-height:34px;padding:0 9px;font-size:13px}.mem{font-size:11.5px}
 .tcount button{min-height:40px}.groups.big{gap:10px}.groups.big .grp{padding:12px 14px}.groups.big .pc{font-size:15px;padding:6px 12px}
 .prizes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.prize{padding:12px 10px;gap:6px}.prize h3{font-size:17px}.prize svg{width:56px;height:44px}.prize small{font-size:12px}.reel{font-size:18px}.prize button{min-height:40px;font-size:14px;padding:0 12px}
@@ -646,7 +647,7 @@ root.innerHTML=`<div class="mat">${cfg.zones.map(z=>{const zone=`<div class="zon
 const ban=root.querySelector('.ban'),cap=root.querySelector('.cap'),lis=[...$(cfg.st).children];
 let i=0,t=null,prev={},pb='',loops=0;
 function show(k){const f=cfg.fr[k];let moved=false;
-cfg.zones.forEach(z=>{const ids=f.z[z[0]]||[],was=prev[z[0]]||[];root.querySelector(`[data-z="${z[0]}"]`).innerHTML=ids.length?ids.map(c=>{const n=!was.includes(c);if(n&&k)moved=true;return `<div class="mc${n?' fly':''}${(f.ok||[]).includes(c)?' ok':''}" style="--cc:${C[K[c][1]][1]}"><i>${ICON[K[c][1]]}</i><span>${K[c][0]}</span></div>`}).join(''):'<span class="ph">Vacío</span>';prev[z[0]]=ids.slice()});
+cfg.zones.forEach(z=>{const ids=f.z[z[0]]||[],was=prev[z[0]]||[];root.querySelector(`[data-z="${z[0]}"]`).innerHTML=ids.length?ids.map(c=>{const n=!was.includes(c);if(n&&k)moved=true;return `<div class="mc${n?' fly':''}${(f.ok||[]).includes(c)?' ok':''}" style="--cc:${C[K[c][1]][1]}"><i>${ICON[K[c][1]]}</i><span>${K[c][0].replace(/([a-z])([A-Z])/g,'$1<wbr>$2')}</span></div>`}).join(''):'<span class="ph">Vacío</span>';prev[z[0]]=ids.slice()});
 const b=f.ch?`<div class="mch"><span>Carta de caos</span><b>${f.ch}</b>${f.cd?'<i class="b30"><i></i></i>':''}</div>`:f.ban?`<div><b class="dp">${f.ban}</b>${f.pts?`<small>${f.pts}</small>`:''}</div>`:'';
 if(b!==pb){ban.innerHTML=b;if(!loops){if(f.ch&&!pb.includes('mch'))snd.alarm();else if(f.ban)snd.deploy()}pb=b}
 if(cap.textContent!==f.m){cap.textContent=f.m;cap.classList.remove('ch');void cap.offsetWidth;cap.classList.add('ch')}
@@ -727,7 +728,7 @@ const l=+el.dataset.l,sec=+el.dataset.sec,pool=R.filter(r=>r.l===l);
 let cur=-1,round=0,left=sec,tk=null,done=false,used=[];
 el.innerHTML=`<div style="position:relative"><div class="flip"><div class="inner"><div class="face back"><div><b>?</b><span>Toca «Sacar reto»</span></div></div><div class="face front"></div></div></div><div class="over"><div><b>¡Tiempo!</b><p class="lead">Manos arriba. A revisar.</p></div></div></div>
 <div class="ctl"><span class="tag" style="background:${LV[l][1]}">${LV[l][0]}</span><h2>${l===1?'¡A jugar!':l===2?'¡Duelo!':'¡Duelo con caos!'}</h2>
-<div class="ring"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="90"/><circle class="fg" cx="100" cy="100" r="90" stroke-dasharray="${CIRC}" stroke-dashoffset="0"/></svg><div class="tm"><span>${fmt(sec)}</span><small>tiempo máximo</small></div></div>
+<div class="ring"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="90"/><circle class="fg" cx="100" cy="100" r="90" stroke-dasharray="${CIRC}" stroke-dashoffset="0"/></svg><div class="tm"><span>${fmt(sec)}</span><small><span class="lg">tiempo máximo</span><span class="sm">máximo</span></small></div></div>
 <div class="btns"><button class="pri" data-a="draw">Sacar reto</button><button data-a="go" disabled>Iniciar</button><button data-a="hint" disabled>${l===1?'Pista':'Pista: arquitectura'}</button><button class="dep" data-a="dep" disabled>¡Deploy!</button><button data-a="sol" disabled>Ver solución</button></div>
 <span class="round">Toca «Sacar reto» para empezar</span>${el.dataset.score?'<div class="score"></div>':''}</div>`;
 const q=s=>el.querySelector(s),flip=q('.flip'),front=q('.front'),ring=q('.ring'),fg=q('.fg'),tm=q('.tm span'),go=q('[data-a=go]'),hb=q('[data-a=hint]'),dep=q('[data-a=dep]'),sb=q('[data-a=sol]'),over=q('.over'),rd=q('.round');
