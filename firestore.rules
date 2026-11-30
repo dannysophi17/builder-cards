@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Reglas para Builder Cards.
+// Solo se puede leer y escribir dentro de una sala, y solo conociendo su código.
+// Nadie puede listar las salas que existen.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /salas/{sala}/{coll}/{id} {
+      function valida() {
+        return sala.size() >= 12 && sala.size() <= 40 && coll in ['people', 'state'];
+      }
+      allow get, list: if valida();
+      allow create, update: if valida()
+        && request.resource.data.keys().size() <= 10
+        && (!('n' in request.resource.data) || request.resource.data.n.size() <= 60);
+      allow delete: if valida();
+    }
+  }
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Daniela Builder Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a facilitator's cue sheet in the Bogotá Watch & Build Party look
+   IDEA a run-of-show: what each slide shows and what Daniela does, then the answer key and the raffle plan
+   PICTURE the timeline of slides with hanging times; solutions drawn as ordered service cards
+   COLOUR purple night #3a10a8 to #1e0757, magenta #e5009a, category colours from the AWS icon set
+   TYPE Unbounded 800 + DM Sans
+   LAYOUT sticky section links, one-column timeline, solutions in a card grid; stacks on iPad portrait and phone */
+:root{color-scheme:dark;--pan:rgba(255,255,255,.09);--line:rgba(255,255,255,.2);--tx:#fff;--mut:#d6c8ff;--mg:#e5009a;--red:#ff4d6d;--ink:#16191f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:#2a0b75 linear-gradient(180deg,#3a10a8 0,#2a0b75 600px,#1e0757 100%);color:var(--tx);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"DM Sans",sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0;font-weight:800}
+h1{font-size:clamp(28px,4.6vw,44px);text-transform:uppercase}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:16px}
+h3{font-size:18px}
+p{margin:0}
+header{padding:clamp(24px,3.6vw,44px) max(4vw,16px) 22px}
+header p{color:var(--mut);margin-top:12px;max-width:70ch}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;background:var(--mg);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px -8px rgba(229,0,154,.8)}
+.go.alt{background:transparent;border:1px solid var(--line);box-shadow:none;margin-left:8px}
+.go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:rgba(30,7,87,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line);padding:0 max(4vw,16px)}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--mut);text-decoration:none;font-weight:700;padding:14px 12px 11px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{color:#fff;border-color:var(--mg);outline:0}
+.w{max-width:1140px;margin:0 auto}
+section{padding:clamp(26px,4vw,48px) max(4vw,16px);border-bottom:1px solid var(--line)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.tl time{font-family:Unbounded,sans-serif;font-weight:800;font-size:17px;white-space:nowrap;color:#ff8fe0}
+.tl .k{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tl .k b{font-size:19px}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--pan);color:var(--mut);white-space:nowrap}
+.pill.g{background:var(--mg);color:#fff}
+.tl ul{margin:0;padding-left:20px;color:#efe9ff}
+.tl li li{margin:3px 0}
+.tip{background:var(--pan);border-left:4px solid var(--mg);border-radius:12px;padding:14px 16px;margin-top:18px;color:#efe9ff}
+.tip+.tip{margin-top:10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+button{font:700 16px "DM Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--pan);color:var(--tx);cursor:pointer}
+button.sel{background:var(--mg);border-color:var(--mg)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=search],input[inputmode]{font:16px "DM Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--pan);color:var(--tx)}
+input[type=search]{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:16px}
+.sol{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.sol .t{padding:10px 18px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;gap:8px;color:var(--ink)}
+.sol .b{padding:16px 18px 18px;display:grid;gap:10px}
+.sol h3{font-size:19px}
+.lbl{font-size:13px;font-weight:700;color:#5b6575}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;flex-direction:column;padding:6px 10px 6px 11px;border-radius:8px;background:#f4f6f9;border-left:6px solid;font-weight:700;font-size:14.5px;line-height:1.2}
+.chip small{font-weight:500;color:#5b6575;font-size:12.5px}
+.chip.bn{background:#fff;border:1px dashed #9aa5b5;border-left:6px solid}
+.chip.tr{background:#fff;border:1px solid #d6dbe3;border-left:6px solid;opacity:.75}
+.arr{color:#8a94a5;font-weight:800}
+.why{font-size:15.5px;color:#313844}
+.empty{color:var(--mut);display:none}
+.cz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.cz div{background:#fff;color:var(--ink);border:3px solid var(--red);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.cz b{font-size:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td{padding:9px 6px;border-bottom:1px solid var(--line)}
+td.p{text-align:right;font-weight:800;white-space:nowrap;color:#ff8fe0}
+td.p.neg{color:var(--red)}
+.prz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.prz div{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:16px}
+.prz b{font-family:Unbounded,sans-serif;font-size:18px;display:block}
+.prz span{color:var(--mut);font-size:15px}
+ol.plain{margin:0;padding-left:22px}
+ol.plain li{margin:6px 0}
+.say{background:var(--pan);border-radius:14px;padding:16px 18px;font-size:17px;margin-top:14px}
+.cnt{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.cnt label{display:grid;gap:4px;font-size:15px;color:var(--mut)}
+.cnt input{width:7em}
+.st{font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
+.ok{color:#4be3c4}.bad{color:var(--red)}
+.note{color:var(--mut);font-size:15px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:480px){.prz{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Guía de Daniela · Builder Cards</h1>
+<p>Solo para ti. Qué hacer en cada diapositiva, las soluciones de todos los retos y cómo organizar la rifa. Los retos tienen el mismo nombre en la presentación: cuando salga uno, búscalo aquí.</p>
+</div></header>
+<p style="padding:0 max(4vw,16px) 22px;margin:0"><a class="go" href="./#control">Abrir mi panel de participantes y puntos</a> <a class="go alt" href="./">Abrir la presentación</a></p>
+<nav><div class="w"><a href="#paso">Paso a paso</a><a href="#soluciones">Soluciones</a><a href="#caos">Caos</a><a href="#rifa">Rifa</a><a href="#puntos">Puntos y cartas</a></div></nav>
+
+<section id="paso"><div class="w">
+<h2>Paso a paso de la presentación</h2>
+<ol class="tl" id="tl"></ol>
+<div class="tip">Cada ronda tiene un tiempo máximo, no fijo. Si un equipo termina antes, toca «¡Deploy!»: el reloj se detiene y muestra cuánto se demoraron. Si vas atrasada, juega una sola ronda en ese nivel y pasa al siguiente.</div>
+<div class="tip">Sonido: sube el volumen del computador (y de los parlantes si los conectas). Arriba en la presentación hay un botón para apagarlo si molesta durante otra actividad.</div>
+</div></section>
+
+<section id="soluciones"><div class="w">
+<h2>Soluciones de los retos</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty">Ningún reto coincide con la búsqueda.</p>
+<p class="note" style="margin-top:14px">Las cartas van en orden, del usuario a los datos. Las punteadas son bonus. En el nivel 1, las trampa son las que mezclas en la mesa. Si al mazo le falta un servicio, escríbelo en una carta en blanco.</p>
+</div></section>
+
+<section id="caos"><div class="w">
+<h2>Cartas de caos y cómo se arreglan</h2>
+<p class="note" style="margin:-6px 0 14px">En el nivel 3, al tocar «¡Deploy!» sale una al azar con su cuenta de 30 segundos. Cuenta cualquiera de estas cartas si el equipo explica por qué lo resuelve.</p>
+<div class="cz" id="czl"></div>
+</div></section>
+
+<section id="rifa"><div class="w two">
+<div>
+<h2>La rifa</h2>
+<div class="prz"><div><b>Pad mouse</b><span>Primer sorteo</span></div><div><b>Diadema</b><span>Segundo sorteo</span></div></div>
+<ol class="plain">
+<li><b>Quién participa:</b> todos los que den su nombre y jueguen, con la misma oportunidad de ganar.</li>
+<li><b>Cómo anotar:</b> abre tu panel (botón de arriba) en tu iPad y escribe cada nombre. Aparece al instante en la presentación.</li>
+<li><b>Equipos:</b> elige cuántos equipos y toca «Armar equipos al azar». Quien llegue después entra solo al equipo más pequeño.</li>
+<li><b>Puntos:</b> lo que le sumas a un equipo se le suma a cada integrante. Así se arma el ranking de mejores builders.</li>
+<li><b>Sorteo:</b> en la última diapositiva toca «Sortear» en el Pad mouse y luego en la diadema. Quien ya ganó no entra al segundo. Si no está, «Sortear otra vez».</li>
+</ol>
+<p class="note" style="margin-top:10px">Abre la presentación y el panel con los enlaces de la misma sala para que se sincronicen.</p>
+</div>
+<div>
+<h2>Qué decir</h2>
+<div class="say">Al abrir: «Díganme su nombre: todos los que jueguen entran a la rifa de un Pad mouse y una diadema, con la misma oportunidad.»</div>
+<div class="say">Al sortear: «¡Llegó la rifa de los builders! Primero, el Pad mouse…» Toca Sortear y deja que suene la tómbola.</div>
+<div class="say">Al cerrar: «¡Gracias por construir con nosotros!» Luego recoge y cuenta las cartas.</div>
+</div>
+</div></section>
+
+<section id="puntos"><div class="w two">
+<div>
+<h2>Puntos (niveles 2 y 3)</h2>
+<table><tbody>
+<tr><td>Cada carta correcta en la zona de despliegue</td><td class="p">+1</td></tr>
+<tr><td>Arquitectura completa</td><td class="p">+2</td></tr>
+<tr><td>Primer equipo en hacer «¡Deploy!» y estar completo</td><td class="p">+1</td></tr>
+<tr><td>Carta bonus (seguridad, monitoreo, copias)</td><td class="p">+1</td></tr>
+<tr><td>Caos arreglado en 30 segundos</td><td class="p">+2</td></tr>
+<tr><td>Carta que no saben explicar</td><td class="p neg">−1</td></tr>
+<tr><td>Caos sin arreglar</td><td class="p neg">−1</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:10px">Los puntos se dan desde tu panel o desde la pantalla: cada punto del equipo se suma a cada integrante. La diapositiva de campeones arma el ranking de personas sola.</p>
+</div>
+<div>
+<h2>Que no se pierdan cartas</h2>
+<div class="cnt">
+<label for="ca">Al abrir<input id="ca" inputmode="numeric"></label>
+<label for="cb">Al cerrar<input id="cb" inputmode="numeric"></label>
+<span class="st" id="cst"></span>
+</div>
+<ul style="padding-left:20px;margin:14px 0 0">
+<li>Después de cada ronda, todas las cartas vuelven al mazo.</li>
+<li>Recoge y cuenta antes de entregar, mientras suena la rifa.</li>
+</ul>
+</div>
+</div></section>
+
+<script>
+{
+const C={compute:'#ed7100',storage:'#7aa116',db:'#c925d1',net:'#8c4fff',sec:'#dd344c',integ:'#e7157b',ai:'#01a88d',analytics:'#3f48cc',mgmt:'#b0084d',media:'#2e73b8'};
+const S={s3:['Amazon S3','storage','guarda archivos'],cf:['Amazon CloudFront','net','entrega rápido'],r53:['Amazon Route 53','net','el dominio'],apigw:['Amazon API Gateway','net','puerta de la API'],elb:['Elastic Load Balancing','net','reparte el tráfico'],lambda:['AWS Lambda','compute','código sin servidores'],ec2:['Amazon EC2','compute','servidores'],asg:['EC2 Auto Scaling','compute','sube y baja servidores'],dynamo:['Amazon DynamoDB','db','base NoSQL'],rds:['Amazon RDS','db','base relacional'],aurora:['Amazon Aurora','db','relacional global'],cache:['Amazon ElastiCache','db','caché en memoria'],iam:['AWS IAM','sec','permisos'],cognito:['Amazon Cognito','sec','login'],waf:['AWS WAF','sec','firewall web'],shield:['AWS Shield','sec','anti DDoS'],kms:['AWS KMS','sec','llaves de cifrado'],sqs:['Amazon SQS','integ','cola de mensajes'],sns:['Amazon SNS','integ','notificaciones'],eb:['Amazon EventBridge','integ','bus de eventos'],sfn:['AWS Step Functions','integ','flujos paso a paso'],bedrock:['Amazon Bedrock','ai','IA generativa'],rek:['Amazon Rekognition','ai','analiza imágenes'],transcribe:['Amazon Transcribe','ai','voz a texto'],translate:['Amazon Translate','ai','traduce'],kinesis:['Amazon Kinesis','analytics','datos en tiempo real'],athena:['Amazon Athena','analytics','SQL sobre S3'],qs:['Amazon QuickSight','analytics','dashboards'],os:['Amazon OpenSearch','analytics','búsqueda vectorial'],cw:['Amazon CloudWatch','mgmt','métricas y alarmas'],backup:['AWS Backup','mgmt','copias de seguridad'],ml:['AWS Elemental MediaLive','media','codifica el video'],mp:['AWS Elemental MediaPackage','media','empaqueta el stream']};
+const LV={1:['Nivel 1 · Despegue','#2bd4a8'],2:['Nivel 2 · Constructor','#ffa31a'],3:['Nivel 3 · Arquitecto','#ff5bd0']};
+const R=[
+{l:1,t:'Photobooth con IA',r:['s3','lambda','rek','dynamo'],b:['cf'],x:['ec2','rds','sqs','athena'],w:'La foto llega a S3, eso dispara una Lambda que le pide a Rekognition detectar caras y sonrisas, y DynamoDB guarda los datos del álbum.'},
+{l:1,t:'Subtítulos en español del keynote',r:['transcribe','lambda','translate','s3'],b:['cf'],x:['rek','ec2','rds','kinesis'],w:'Transcribe convierte la voz del keynote en texto, Lambda toma cada frase, Translate la pasa al español y S3 guarda los subtítulos.'},
+{l:1,t:'Check-in con el QR del badge',r:['apigw','lambda','dynamo'],b:['cognito'],x:['ec2','s3','sns','qs'],w:'Patrón serverless clásico: API Gateway recibe el QR, Lambda busca a la persona y DynamoDB responde en milisegundos. Cognito deja usar el lector solo al staff.'},
+{l:1,t:'Votación: ¿el mejor lanzamiento?',r:['s3','apigw','lambda','dynamo'],b:['waf'],x:['ec2','rds','sqs','rek'],w:'La página de votación vive en S3, cada voto pasa por API Gateway a una Lambda y DynamoDB cuenta los votos. WAF evita que alguien vote mil veces con un bot.'},
+{l:2,t:'Primer día de re:Invent',r:['r53','cf','elb','asg','rds','cache'],b:['waf','shield'],w:'CloudFront absorbe lo estático, el balanceador reparte entre servidores que Auto Scaling agrega según la demanda, ElastiCache evita golpear la base y RDS Multi-AZ resiste fallos.'},
+{l:2,t:'Generador de stickers con IA',r:['apigw','lambda','bedrock','s3','cf'],b:['cognito','waf'],w:'Lambda envía la idea a un modelo de imágenes en Bedrock, guarda el sticker en S3 y CloudFront lo entrega para descargar al instante.'},
+{l:2,t:'¿A qué charla voy?',r:['apigw','lambda','bedrock','os','s3'],b:['cognito','cw'],w:'El catálogo de sesiones está en S3 y se indexa en OpenSearch; Lambda busca las sesiones parecidas a tus gustos y Bedrock te explica por qué ir.'},
+{l:2,t:'Leaderboard del GameDay',r:['cf','apigw','lambda','dynamo','cache'],b:['cw'],w:'Cada respuesta pasa por API Gateway y Lambda, DynamoDB guarda los puntajes y ElastiCache mantiene la tabla ordenada en tiempo real.'},
+{l:2,t:'Pedidos de comida en la Expo',r:['apigw','sqs','lambda','dynamo','sns'],b:['eb','cw'],w:'SQS hace fila con los pedidos para que nada se pierda en el pico, Lambda los procesa a su ritmo, DynamoDB los guarda y SNS envía la confirmación.'},
+{l:3,t:'El keynote en vivo para todo el mundo',r:['ml','mp','cf','s3','r53'],b:['transcribe','waf','cw'],w:'MediaLive codifica la señal, MediaPackage la prepara para cada dispositivo, CloudFront la entrega a millones a la vez y S3 guarda la grabación.'},
+{l:3,t:'Agente de IA que arma tu re:Invent',r:['cognito','apigw','lambda','bedrock','os','dynamo'],b:['kms','cw'],w:'Cognito valida al asistente, un agente en Bedrock busca sesiones en OpenSearch, Lambda hace las reservas y DynamoDB guarda la agenda.'},
+{l:3,t:'Fábrica de videos del evento',r:['s3','eb','sfn','transcribe','bedrock','cf'],b:['cw'],w:'Cuando un video llega a S3, EventBridge arranca un flujo de Step Functions: Transcribe saca los subtítulos, Bedrock escribe el resumen y CloudFront publica el resultado.'},
+{l:3,t:'Las Vegas se queda sin luz',r:['r53','elb','asg','aurora','backup','cw'],b:['kms','shield'],w:'Route 53 hace failover a otra región, cada región tiene balanceador y Auto Scaling, Aurora Global replica la base, Backup guarda copias y CloudWatch dispara las alarmas.'}
+];
+const X=[['¡Se cayó una zona de disponibilidad!',['elb','asg','rds']],['Todo el mundo entró al mismo tiempo',['cf','asg','cache','sqs']],['Ataque DDoS a la página',['shield','waf','cf']],['Alguien borró la base de datos',['backup']],['Algo falla y nadie sabe qué',['cw']],['Se filtró una clave de acceso',['iam','kms']],['Alguien intenta entrar sin login',['cognito','waf']]];
+const TL=[
+['8:10','Portada',0,['Invita a la mesa mientras las cartas se abren en abanico. Cuenta que cada carta es un servicio de AWS y el color es la categoría.','Mientras la gente llega, pídeles su nombre y escríbelo en tu panel. Anuncia la rifa del Pad mouse y la diadema: todos los que jueguen participan.']],
+['8:12','Así se juega',0,['Explica los 4 pasos con el ejemplo animado: Usuario → Route 53 → CloudFront → S3.','Cuenta que hay tiempo máximo pero pueden hacer «¡Deploy!» antes.']],
+['8:13','¡Armemos los equipos!',1,['Elige cuántos equipos y toca «Armar equipos al azar» (en tu panel o en la pantalla). Los nombres aparecen grandes en la presentación.','Los equipos quedan para los tres niveles. Quien llegue tarde entra solo al equipo más pequeño.']],
+['8:15','Nivel 1 · explicación',0,['La animación se reproduce sola y marca cada paso. Tú narras; «Ver otra vez» la repite.']],
+['8:16–8:25','Nivel 1 · ¡A jugar!',1,['«Sacar reto» → busca la solución aquí → reparte a cada equipo las cartas de la solución y las trampa → «Iniciar» (máx. 5 min).','«Pista» muestra solo los colores. Cuando terminen, «¡Deploy!» y luego «Ver solución» para mostrar la respuesta y el porqué.','Suma puntos a los equipos que acierten. Alcanzan unas 2 rondas.']],
+['8:25','Nivel 2 · explicación',0,['La animación muestra un turno completo: reparto, tomar del mercado, bajar y explicar, Deploy y puntos.','Los equipos siguen iguales. Si quieres mezclarlos, vuelve a «Armar equipos al azar»: el puntaje del equipo vuelve a cero, pero el personal se mantiene.']],
+['8:27–8:41','Nivel 2 · ¡Duelo!',1,['Reparte 5 cartas a cada equipo y 5 al mercado. «Sacar reto» → «Iniciar» (máx. 7 min).','Turnos en orden entre todos los equipos. El primero en hacer Deploy toca el botón verde; revisa y suma puntos.','Al terminar, «Ver solución». Alcanzan unos 2 duelos.']],
+['8:41','Nivel 3 · explicación',0,['La animación muestra el Deploy, la carta de caos, los 30 segundos y el +2.']],
+['8:42–8:52','Nivel 3 · ¡Duelo con caos!',1,['Igual que el nivel 2 (máx. 5 min). Al tocar «¡Deploy!» la carta de caos sale sola con su cuenta y alarma.','Revisa con la tabla de caos: +2 si lo arreglan, −1 si no. Alcanzan unas 2 rondas.']],
+['8:52','Campeones',0,['El ranking de mejores builders se arma solo con los puntos personales y suena la celebración.']],
+['8:54–9:00','Rifa',1,['Sortea primero el Pad mouse y luego la diadema. Todos con la misma oportunidad.','Mientras tanto, recoge y cuenta las cartas.']]
+];
+const $=id=>document.getElementById(id);
+const chip=(k,cl)=>{const s=S[k];return `<span class="chip${cl?' '+cl:''}" style="border-left-color:${C[s[1]]}">${s[0]}<small>${s[2]}</small></span>`};
+$('tl').innerHTML=TL.map(t=>`<li><time>${t[0]}</time><div><div class="k"><b>${t[1]}</b><span class="pill${t[2]?' g':''}">${t[2]?'Se juega':'Explicas'}</span></div><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></li>`).join('');
+let lv=0,qs='';
+$('filters').innerHTML=[0,1,2,3].map(n=>`<button data-f="${n}" class="${n===0?'sel':''}">${n?'Nivel '+n:'Todos'}</button>`).join('')+'<input type="search" id="q" placeholder="Buscar reto por nombre" aria-label="Buscar reto">';
+function draw(){const list=R.filter(r=>(!lv||r.l===lv)&&r.t.toLowerCase().includes(qs));
+$('grid').innerHTML=list.map(r=>`<article class="sol"><div class="t" style="background:${LV[r.l][1]}"><span>${LV[r.l][0]}</span><span>${r.r.length} cartas</span></div><div class="b"><h3>${r.t}</h3>
+<div class="flow">${r.r.map(k=>chip(k)).join('<span class="arr">→</span>')}</div>
+<p class="lbl">Bonus</p><div class="flow">${r.b.map(k=>chip(k,'bn')).join('')}</div>
+${r.x?`<p class="lbl">Cartas trampa para la mesa</p><div class="flow">${r.x.map(k=>chip(k,'tr')).join('')}</div>`:''}
+<p class="why">${r.w}</p></div></article>`).join('');
+$('empty').style.display=list.length?'none':'block'}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;lv=+b.dataset.f;[...$('filters').querySelectorAll('button')].forEach(x=>x.classList.toggle('sel',x===b));draw()});
+$('q').addEventListener('input',e=>{qs=e.target.value.trim().toLowerCase();draw()});
+$('czl').innerHTML=X.map(x=>`<div><b>${x[0]}</b><div class="flow">${x[1].map(k=>chip(k)).join('')}</div></div>`).join('');
+const st={get(k){try{return localStorage.getItem('bcd-'+k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem('bcd-'+k,v)}catch(e){}}};
+$('ca').value=st.get('a');$('cb').value=st.get('b');
+function cnt(){const a=$('ca').value,b=$('cb').value,o=$('cst');o.className='st';if(a===''||b===''){o.textContent='';return}if(+a===+b){o.textContent='Completo';o.classList.add('ok')}else{o.textContent=(+a>+b?'Faltan ':'Sobran ')+Math.abs(a-b);o.classList.add('bad')}}
+['ca','cb'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');st.set(id.slice(1),e.target.value);cnt()}));
+draw();cnt();
+}
+</script>
+</body>
+</html>
