@@ -76,7 +76,7 @@ Si un equipo termina antes del tiempo, toca **«¡Deploy!»**. Al final de cada 
 ## 📅 El día del evento
 
 1. En el **computador** abre el enlace de la presentación de tu sala y ponla en pantalla completa (en Mac: `Ctrl` + `Cmd` + `F`).
-2. En el **iPad** abre el enlace del panel admin de la misma sala.
+2. En el **iPad** o en el celular abre el enlace del panel admin de la misma sala. Pueden ser dos admins a la vez (por ejemplo un iPad y un celular): todo se actualiza en los dos.
 3. Pasa las diapositivas con los botones o con las flechas del teclado.
 4. Sube el volumen: hay sonidos al voltear retos, al acabar el tiempo, en el caos y en la rifa.
 

@@ -10,9 +10,10 @@ service cloud.firestore {
         return sala.size() >= 12 && sala.size() <= 40 && coll in ['people', 'state'];
       }
       allow get, list: if valida();
-      allow create, update: if valida()
-        && request.resource.data.keys().size() <= 10
-        && (!('n' in request.resource.data) || request.resource.data.n.size() <= 60);
+      allow create, update: if valida() && (
+        (coll == 'people' && request.resource.data.keys().size() <= 10
+          && request.resource.data.n is string && request.resource.data.n.size() <= 60)
+        || (coll == 'state' && request.resource.data.keys().size() <= 400));
       allow delete: if valida();
     }
   }

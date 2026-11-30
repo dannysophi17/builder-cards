@@ -60,11 +60,17 @@
     var ref = function (p) { return fs.doc(db, base + p); };
     var opts = { includeMetadataChanges: true };
     return {
+      batch: function (ops) {
+        var b = fs.writeBatch(db);
+        ops.slice(0, 450).forEach(function (o) { if (o.del) b.delete(ref(o.p)); else b.set(ref(o.p), o.d, { merge: true }); });
+        return b.commit();
+      },
       doc: function (p) {
         return {
           set: function (d) { return fs.setDoc(ref(p), d); },
           update: function (d) { return fs.updateDoc(ref(p), d); },
           delete: function () { return fs.deleteDoc(ref(p)); },
+          inc: function (o) { var d = {}; Object.keys(o).forEach(function (k) { d[k] = fs.increment(o[k]); }); return fs.setDoc(ref(p), d, { merge: true }); },
           onSnapshot: function (next, err) { return fs.onSnapshot(ref(p), opts, function (s) { next(wrap(s)); }, err); }
         };
       },
