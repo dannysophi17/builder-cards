@@ -29,7 +29,7 @@ p{margin:0}
 .top button{min-height:42px;font-size:15px}
 .deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(16px,3vw,40px) max(4vw,16px)}
+.slide{position:relative;flex:0 0 100%;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-snap-align:start;overflow-y:auto;padding:clamp(16px,3vw,40px) max(4vw,16px)}
 .in{max-width:1280px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3.6vw,48px);align-items:center}
 .txt{display:grid;gap:14px;align-content:center}
 .tag{justify-self:start;font-weight:800;font-size:15px;padding:6px 14px;border-radius:8px;color:var(--ink)}
@@ -361,14 +361,15 @@ h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
 .fan .sc .si,.hwf .sc .si{margin:16% auto 8%;width:52%}
 .fan .sc b,.hwf .sc b{font-size:13.5px;line-height:1.1;padding:4px 5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
 .hwf .sc b{font-size:10.5px;text-overflow:clip}
-.mc{width:48px}.mc span{font-size:8.5px;line-height:1.15;padding:3px 2px 0}.mat{padding:10px;gap:8px}.zone{padding:6px 8px;gap:5px}.zone>b{font-size:12px}.zone .row{min-height:64px;gap:5px}.pile{padding:6px 8px;font-size:12px}.pile i{width:34px}
+.mc{width:44px}.mc span{font-size:8px;line-height:1.15;padding:3px 2px 0}.mat{padding:10px;gap:8px}.zone{padding:6px 8px;gap:5px}.zone>b{font-size:12px}.zone .row{min-height:64px;gap:5px}.pile{padding:6px 8px;font-size:12px}.pile i{width:34px}
 .cap{font-size:14px;min-height:2.7em;padding:8px 12px}.rep{min-height:40px;font-size:14px}
 .mch{max-width:240px;padding:10px 12px}.mch b{font-size:16px}.ban b.dp{font-size:28px;padding:6px 16px}
 .play{gap:10px;align-content:start}
-.flip{height:min(42vh,360px)}.front .bd{padding:12px 14px;gap:8px}.front .bandt{padding:8px 14px;font-size:13px}.front h3{font-size:20px}.front p{font-size:14.5px}
+.flip{height:auto;min-height:200px}.front .bd{padding:12px 14px;gap:8px}.front .bandt{padding:8px 14px;font-size:13px}.front h3{font-size:20px}.front p{font-size:14.5px}
 .hint{gap:5px}.hint span{font-size:12.5px;padding:3px 9px}.slot{min-width:0;padding:5px 8px;font-size:12.5px;min-height:32px}.back b{font-size:60px}.back span{font-size:14px}
 .ctl{gap:8px}.ctl h2{display:none}.ring{width:118px}.ring .tm{font-size:27px}.ring .tm small{font-size:10.5px;margin-top:2px}.ring .tm .lg{display:none}.ring .tm .sm{display:inline}
 .ctl .btns{gap:6px;padding:0 4px}.ctl .btns button{min-height:38px;padding:0 11px;font-size:13.5px}.round{font-size:13px}
+.play .score,.play .round{display:none}.pile{padding:5px 6px}.pile i{width:28px}.mrow{gap:6px}
 .score{gap:8px}.score .team{flex:1 1 104px;max-width:150px;padding:6px 6px 8px;gap:2px}.team .n{font-size:24px}.team input{font-size:14px}.team .btns{gap:4px}.team .btns button{min-height:34px;padding:0 9px;font-size:13px}.mem{font-size:11.5px}
 .tcount button{min-height:40px}.groups.big{gap:10px}.groups.big .grp{padding:12px 14px}.groups.big .pc{font-size:15px;padding:6px 12px}
 .prizes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.prize{padding:12px 10px;gap:6px}.prize h3{font-size:17px}.prize svg{width:56px;height:44px}.prize small{font-size:12px}.reel{font-size:18px}.prize button{min-height:40px;font-size:14px;padding:0 12px}
@@ -376,22 +377,31 @@ h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
 .hud span{font-size:11px;padding:5px 10px}.start{min-height:50px;font-size:17px;padding:0 24px}
 }
 @media(max-height:520px) and (orientation:landscape){
-.top{padding:6px 16px}.top button{min-height:34px;font-size:13px}.bar{padding:6px 16px}.bar>button{min-height:36px;font-size:14px}.top .brand span{display:none}
-.play .score{display:none}.play .round{display:none}
-.slide{padding:10px 18px}
-.in,.play{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-content:center;gap:18px}
-.hwb{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.steps.row4{grid-template-columns:repeat(4,minmax(0,1fr))}
-h1{font-size:28px}h2{font-size:21px}.lead{font-size:14px}
-.steps li span,.steps.row4 li span{display:none}.steps.live li.act span{display:block}.steps b{font-size:14.5px}.steps li{grid-template-columns:28px minmax(0,1fr)}.steps li::before{width:28px;height:28px;font-size:14px}
-.chips span{font-size:12px;padding:3px 8px}[data-demo="d2"] .chips{display:none}
-.flip{height:55vh}.ctl h2{display:none}.ctl .tag{display:none}.ring{width:96px}.ring .tm{font-size:24px}.ring .tm small{display:none}.ctl{gap:6px}.ctl .btns button{min-height:34px;font-size:13px;padding:0 10px}
-.team .n{font-size:20px}.team .btns button{min-height:30px;padding:0 8px;font-size:12px}.mem{display:none}
-.fan{height:56vh}.fan .sc{width:96px}
+.top{padding:5px 18px}.top button{min-height:32px;font-size:13px;padding:0 12px}.brand{font-size:14px}.top .brand span{display:none}
+.bar{padding:5px 18px max(5px,env(safe-area-inset-bottom))}.bar>button{min-height:34px;font-size:14px;padding:0 14px}
+.slide{padding:10px max(20px,env(safe-area-inset-left)) 12px}
+h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{gap:8px}.tag{font-size:12px;padding:4px 10px}
+.in,.play{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:22px;align-content:center}
+.cover #cats{display:none}.hud span{font-size:10.5px;padding:3px 9px}.start{min-height:40px;font-size:15px;padding:0 20px}
+.fan{height:64vh}.fan .sc{width:90px}
 .fan .sc .sh span,.hwf .sc .sh span{display:none}.fan .sc .sh,.hwf .sc .sh{justify-content:flex-end;padding:5px;min-height:24px}.fan .sc .sh em,.hwf .sc .sh em{font-size:11px}
 .fan .sc small,.fan .sc .sf,.hwf .sc small,.hwf .sc .sf{display:none}
 .fan .sc .si,.hwf .sc .si{margin:16% auto 8%;width:52%}
 .fan .sc b,.hwf .sc b{font-size:13.5px;line-height:1.1;padding:4px 5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
 .hwf .sc b{font-size:10.5px;text-overflow:clip}
+.hw{gap:10px}.steps.row4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.steps.row4 li{padding:8px 10px;gap:6px;grid-template-columns:1fr}.steps.row4 b{font-size:13px}.steps.row4 li span{display:none}
+.hwb{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}.hwf{padding:10px;gap:6px}.hwf .flowx{gap:4px}.hwf .sc{width:68px;aspect-ratio:auto;padding-bottom:6px}.hwf .user{width:54px;height:70px;aspect-ratio:auto;font-size:10px}.hwf .arrow{width:12px}.hwf .note{font-size:11.5px}
+.ladder{gap:6px}.rung{padding:6px 12px}.rung b{font-size:14px}.rung span{font-size:11.5px}.rung em{font-size:11.5px}.howto .rung:nth-child(n){margin:0}
+.tslide{gap:10px}.tcount button{min-height:34px}.groups.big{gap:8px}.groups.big .grp{padding:8px 12px;gap:6px}.groups.big .gh b{font-size:15px}.groups.big .pc{font-size:13px;padding:4px 10px}
+.steps{gap:5px}.steps li{grid-template-columns:24px minmax(0,1fr);gap:8px}.steps li::before{width:24px;height:24px;font-size:12px;border-radius:99px}.steps b{font-size:13.5px}.steps span{display:none}.steps.live li.act span{display:block;font-size:12px}
+.chips span{font-size:11.5px;padding:3px 8px}[data-demo="d2"] .chips{display:none}
+.demo{gap:6px}.mat{padding:8px;gap:6px}.zone{padding:4px 6px;gap:3px}.zone>b{font-size:10.5px}.zone .row{min-height:46px;gap:4px}.mc{width:36px}.mc i{height:38%}.mc span{font-size:7.5px;line-height:1.1;padding:2px 1px 0}.pile{padding:4px 6px;font-size:10px;gap:3px}.pile i{width:26px}.cap{font-size:12.5px;min-height:2.4em;padding:6px 10px}.rep{min-height:32px;font-size:12.5px;padding:0 12px}
+.mch{max-width:220px;padding:8px 10px;gap:3px}.mch b{font-size:14px}.ban b.dp{font-size:22px;padding:4px 14px}.ban small{font-size:13px}
+.flip{height:auto;min-height:180px}.front .bd{padding:10px 14px;gap:6px}.front .bandt{padding:6px 14px;font-size:12px}.front h3{font-size:19px}.front p{font-size:13.5px}.hint{gap:4px}.hint span{font-size:11.5px;padding:2px 8px}.slot{font-size:11.5px;padding:4px 7px;min-height:28px;min-width:0}.back b{font-size:52px}
+.ctl{gap:6px}.ctl h2,.ctl .tag{display:none}.ring{width:92px}.ring .tm{font-size:22px}.ring .tm small{display:none}.ctl .btns{gap:5px}.ctl .btns button{min-height:32px;font-size:12.5px;padding:0 9px}
+.play .score,.play .round{display:none}
+.center{gap:8px}.rank{gap:6px}.rk b{font-size:15px}.rk span{font-size:16px}.rk .tr{height:20px}.rkm{font-size:12px}#party{min-height:36px;font-size:14px}
+.prizes{gap:10px}.prize{padding:8px 10px;gap:3px}.prize svg{width:44px;height:34px}.prize h3{font-size:16px}.prize small{font-size:11px;margin:0}.reel{font-size:16px;min-height:1.2em}.prize button{min-height:32px;font-size:13px;padding:0 12px}.center .note{font-size:11.5px}
 }
 </style>
 </head>
@@ -790,14 +800,16 @@ $('party').onclick=()=>{snd.win();burst(180)};
 const deck=$('deck'),slides=[...deck.children];let idx=-1;
 $('dots').innerHTML=slides.map((s,i)=>`<button data-i="${i}" class="${s.classList.contains('g')?'g':''}" aria-label="Diapositiva ${i+1}"></button>`).join('');
 const goTo=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:slides[i].offsetLeft})};
-function mark(){if(!deck.clientWidth)return;const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===idx)return;const old=slides[idx];if(old&&old.dataset.demo)demos[old.dataset.demo].stop();idx=i;const s=slides[i];slides.forEach((x,k)=>x.classList.toggle('on',k===i));[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('prev').disabled=i===0;$('next').textContent=i===slides.length-1?'Al inicio':'Siguiente';fan(i===0);liftLoop(i===0);if(!document.body.classList.contains('cm'))setLive({slide:i});if(s.dataset.demo){demos[s.dataset.demo].reset();demos[s.dataset.demo].run()}if(s.dataset.rank){drawRank();setTimeout(()=>{snd.win();burst(160)},700)}if(i>0)snd.card()}
+function mark(){if(!deck.clientWidth)return;const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===idx)return;const old=slides[idx];if(old&&old.dataset.demo)demos[old.dataset.demo].stop();idx=i;const s=slides[i];if(s.scrollTop)s.scrollTo({top:0});slides.forEach((x,k)=>x.classList.toggle('on',k===i));[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('prev').disabled=i===0;$('next').textContent=i===slides.length-1?'Al inicio':'Siguiente';fan(i===0);liftLoop(i===0);if(!document.body.classList.contains('cm'))setLive({slide:i});if(s.dataset.demo){demos[s.dataset.demo].reset();demos[s.dataset.demo].run()}if(s.dataset.rank){drawRank();setTimeout(()=>{snd.win();burst(160)},700)}if(i>0)snd.card()}
 const zMemo={};function fit(i){const sl=slides[i];if(!sl||!deck.clientWidth)return;const c=sl.firstElementChild;if(!c)return;c.style.zoom='';const cs=getComputedStyle(sl),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),avail=sl.clientHeight-pad;
 c.style.minHeight='0px';const nat=c.getBoundingClientRect().height;c.style.minHeight='';
-let z=1;if(nat>0&&nat<avail*.92&&sl.clientWidth>=900)z=Math.min(sl.classList.contains('cover')?1.06:1.32,avail/nat*.95);if(z!==1)c.style.zoom=z;
+const small=innerWidth<600||innerHeight<520,minZ=small?1:.5;
+let z=1;if(!small&&nat>0&&nat<avail*.92&&sl.clientWidth>=900)z=Math.min(sl.classList.contains('cover')?1.06:1.32,avail/nat*.95);if(z!==1)c.style.zoom=z;
 if(zMemo[i]&&zMemo[i]<z){z=zMemo[i];c.style.zoom=z}
-for(let k=0;k<6;k++){const need=sl.scrollHeight-pad;if(need<=avail+1)break;z=Math.max(.5,z*avail/need*0.98);c.style.zoom=z;if(z<=.5)break}
+if(small){c.style.zoom='';zMemo[i]=1;return}
+for(let k=0;k<6;k++){const need=sl.scrollHeight-pad;if(need<=avail+1)break;z=Math.max(minZ,z*avail/need*0.98);c.style.zoom=z;if(z<=minZ)break}
 zMemo[i]=z}
-setInterval(()=>{const i=Math.max(idx,0),sl=slides[i];if(!sl||!deck.clientWidth||document.body.classList.contains('cm'))return;if(sl.scrollHeight>sl.clientHeight+2)fit(i)},600);
+setInterval(()=>{const i=Math.max(idx,0),sl=slides[i];if(!sl||!deck.clientWidth||document.body.classList.contains('cm')||innerWidth<600||innerHeight<520)return;if(sl.scrollHeight>sl.clientHeight+2)fit(i)},600);
 let fitT=null;const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,120)};
 const fitAll=()=>slides.forEach((s,i)=>fit(i));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
