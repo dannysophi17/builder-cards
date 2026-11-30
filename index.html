@@ -16,8 +16,8 @@
 :root{--e:cubic-bezier(.22,1,.36,1);--e2:cubic-bezier(.34,1.32,.64,1);color-scheme:dark;--bg:#2a0b75;--ink2:#1e0757;--pan:rgba(255,255,255,.09);--line:rgba(255,255,255,.2);--tx:#fff;--mut:#d6c8ff;--or:#e5009a;--or2:#ff9a1f;--red:#ff4d6d;--grn:#2bd4a8;--l1:#2bd4a8;--l2:#ffa31a;--l3:#ff5bd0;--ink:#16191f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-html{background:#1e0757}
-body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden;background:linear-gradient(180deg,#3a10a8 0%,#2a0b75 55%,#1e0757 100%);display:flex;flex-direction:column}
+html{background:#1e0757 linear-gradient(180deg,#3a10a8 0%,#2a0b75 55%,#1e0757 100%) fixed}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden;background:transparent;display:flex;flex-direction:column}
 h1,h2,h3{font-family:Unbounded,"DM Sans",sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0;font-weight:800}
 h1{font-size:clamp(34px,5.4vw,58px);text-transform:uppercase}
 h2{font-size:clamp(24px,3.6vw,38px)}
@@ -55,17 +55,17 @@ p{margin:0}
 .sc small{padding:0 8px;color:#5b6575;font-size:clamp(10px,1vw,12px);line-height:1.25;text-align:center}
 .sc .sf{margin-top:auto;display:flex;justify-content:center;align-items:flex-end;padding:4px 6px 4px 7px;border-top:1px dashed #d6dbe3}
 .sc .tco{font-size:clamp(8.5px,.85vw,10.5px);font-weight:800;color:var(--cc)}
-.fan{position:relative;height:clamp(280px,34vw,420px);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.fan{position:relative;height:clamp(280px,34vw,420px);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s var(--e)}
 .fan .fw{position:absolute;left:50%;top:50%;transform-origin:50% 130%;transition:transform .7s var(--e2)}
 .on .fan .sc{animation:bob 3.4s ease-in-out infinite;animation-delay:calc(var(--k)*-.7s)}
-.fan .fw.lift,.fan .fw:hover{z-index:9!important}
 .fan .sc{width:clamp(104px,10.6vw,150px)}
 .fan .sc b{font-size:clamp(14px,1.45vw,17px)}
 .sc .sh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fan .fw.lift .sc{animation:lift 1.3s var(--e2)}
-.fan .fw:hover .sc{animation:lift 1.3s var(--e2)}
+.fan .fl{transition:transform .7s var(--e);will-change:transform}
+.fan .sc{transition:box-shadow .9s var(--e)}
+.fan .fw.lift .fl,.fan .fw:hover .fl{transform:translateY(-26px) scale(1.04)}
+.fan .fw.lift .sc,.fan .fw:hover .sc{box-shadow:0 26px 40px -16px rgba(0,0,0,.7),inset 0 0 0 3px var(--cc),0 0 36px 4px color-mix(in srgb,var(--cc) 55%,transparent)}
 @keyframes bob{50%{transform:translateY(-12px)}}
-@keyframes lift{40%{transform:translateY(-54px) rotate(-5deg) scale(1.06);box-shadow:0 0 0 4px #fff,0 0 50px 10px rgba(229,0,154,.7)}}
 .spark{position:absolute;left:50%;top:50%;margin-top:-35%;width:70%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,91,208,.45),rgba(143,107,255,.15) 45%,transparent 70%);filter:blur(6px)}
 .on .spark{animation:glowp 3s ease-in-out infinite}
 @keyframes glowp{50%{opacity:.55;transform:translateX(-50%) scale(1.08)}}
@@ -221,6 +221,20 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;heigh
 .dots button.on{background:var(--or);width:30px}
 .bar .nx{min-width:140px}
 .note{font-size:15px;color:var(--mut)}
+.hw{max-width:1280px;margin:0 auto;min-height:100%;display:grid;gap:clamp(18px,3.4vh,34px);align-content:center}
+.steps.row4{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps.row4 li{grid-template-columns:1fr;gap:12px;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;align-content:start}
+.hwb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.hwf{display:grid;gap:12px;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2vw,26px)}
+.howto .rung:nth-child(n){margin:0}
+.hwf .flowx{flex-wrap:nowrap;gap:clamp(6px,1vw,12px)}
+.hwf .sc{width:clamp(88px,8.6vw,128px)}
+.hwf .user{width:clamp(64px,6.5vw,96px);flex:none}
+.hwf .arrow{width:clamp(14px,2.4vw,34px);flex:none}
+.bgfx{position:fixed;inset:-10%;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.6px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);animation:dots 60s linear infinite}
+@keyframes dots{to{transform:translate(34px,68px)}}
+@media(max-width:860px){.steps.row4{grid-template-columns:repeat(2,minmax(0,1fr))}.hwb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps.row4{grid-template-columns:minmax(0,1fr)}.steps.row4 li{padding:12px 14px;grid-template-columns:40px minmax(0,1fr)}}
 body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(60px);opacity:.5}
 body::before{width:55vmax;height:55vmax;left:-15vmax;top:-20vmax;background:radial-gradient(circle,#6a2cff,transparent 65%);animation:aur1 28s ease-in-out infinite alternate}
 body::after{width:50vmax;height:50vmax;right:-15vmax;bottom:-25vmax;background:radial-gradient(circle,#e5009a,transparent 65%);opacity:.32;animation:aur2 34s ease-in-out infinite alternate}
@@ -329,7 +343,7 @@ body.cm .top,body.cm .deck,body.cm .bar,body.cm .addt,body.cm #cz{display:none!i
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body><div class="bgfx" aria-hidden="true"></div>
 <header class="top">
 <div class="brand">Builder Cards <span>AWS re:Invent Watch &amp; Build Party</span></div>
 <button id="ppb">Participantes · 0</button>
@@ -347,20 +361,17 @@ body.cm .top,body.cm .deck,body.cm .bar,body.cm .addt,body.cm #cz{display:none!i
 <div class="fan" id="fan"><div class="spark" aria-hidden="true"></div></div>
 </div></section>
 
-<section class="slide"><div class="in">
-<div class="txt">
+<section class="slide howto"><div class="hw">
 <h2 class="rv">Así se juega</h2>
-<ol class="steps">
+<ol class="steps row4">
 <li class="rv" style="--i:1"><div><b>Sale un reto en pantalla</b><span>Algo que pasa de verdad en re:Invent.</span></div></li>
 <li class="rv" style="--i:2"><div><b>Tu equipo elige las cartas</b><span>Los servicios que lo resuelven.</span></div></li>
 <li class="rv" style="--i:3"><div><b>Las ordenan y las explican</b><span>Del usuario hasta los datos. Cada carta, en una frase.</span></div></li>
 <li class="rv" style="--i:4"><div><b>¿Terminaron? «¡Deploy!»</b><span>Hay un tiempo máximo, pero pueden terminar antes.</span></div></li>
 </ol>
-</div>
-<div class="txt">
-<div class="flowx" id="flowx"></div>
-<p class="note rv" style="--i:5;text-align:center">Ejemplo: la página de esta Watch Party</p>
-<div class="ladder" style="margin-top:8px">
+<div class="hwb">
+<div class="hwf"><div class="flowx" id="flowx"></div><p class="note rv" style="--i:5;text-align:center">Ejemplo: la página de esta Watch Party</p></div>
+<div class="ladder">
 <div class="rung rv" style="--i:6"><b>1 · Despegue</b><em>máx. 5 min</em><span>Aprende jugando en equipo</span></div>
 <div class="rung rv" style="--i:7"><b>2 · Constructor</b><em>máx. 7 min</em><span>Duelo entre equipos</span></div>
 <div class="rung rv" style="--i:8"><b>3 · Arquitecto</b><em>máx. 5 min</em><span>Duelo con caos</span></div>
@@ -543,10 +554,10 @@ let tcoN=0;const CS={compute:'Cómputo',storage:'Archivos',db:'Datos',net:'Redes
 const sc=(n,d,c)=>{const t=(tcoN++%3)+1;return `<div class="sc" style="--cc:${C[c][1]}"><div class="sh"><span>${CS[c]}</span><em>${t}</em></div><div class="si">${ICON[c]}</div><b>${n}</b><small>${d}</small><div class="sf"><span class="tco">TCO +${t}</span></div></div>`};
 $('cats').innerHTML=Object.values(C).slice(0,8).map(c=>`<span><i class="dot" style="background:${c[1]}"></i>${c[0]}</span>`).join('');
 const F=[['S3','Guarda archivos','storage'],['Lambda','Corre código','compute'],['Bedrock','IA generativa','ai'],['CloudFront','Entrega rápido','net'],['DynamoDB','Guarda datos','db']];
-$('fan').insertAdjacentHTML('beforeend',F.map((f,i)=>`<div class="fw" style="--k:${i}">${sc(...f)}</div>`).join(''));
+$('fan').insertAdjacentHTML('beforeend',F.map((f,i)=>`<div class="fw" style="--k:${i}"><div class="fl">${sc(...f)}</div></div>`).join(''));
 const fanC=[...$('fan').querySelectorAll('.fw')];
 const fan=open=>fanC.forEach((el,i)=>{const k=i-2;el.style.zIndex=i;el.style.transform=open?`translateX(calc(-50% + ${k*80}%)) translateY(calc(-50% + ${k*k*7}px)) rotate(${k*5}deg)`:'translateX(-50%) translateY(calc(-50% + 60px)) rotate(0deg)'});
-let liftT=null;const liftLoop=on=>{clearInterval(liftT);if(!on)return;liftT=setInterval(()=>{const el=fanC[Math.floor(Math.random()*fanC.length)];el.classList.remove('lift');void el.offsetWidth;el.classList.add('lift');setTimeout(()=>el.classList.remove('lift'),1400)},2600)};
+let liftT=null;const liftLoop=on=>{clearInterval(liftT);if(!on)return;let last=-1;liftT=setInterval(()=>{let n;do{n=Math.floor(Math.random()*fanC.length)}while(n===last);last=n;const el=fanC[n];el.classList.add('lift');setTimeout(()=>el.classList.remove('lift'),1700)},3200)};
 {const cv=document.querySelector('.cover');cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('fan').style.setProperty('--ry',(x*16).toFixed(2)+'deg');$('fan').style.setProperty('--rx',(-y*12).toFixed(2)+'deg')});cv.addEventListener('pointerleave',()=>{$('fan').style.setProperty('--ry','0deg');$('fan').style.setProperty('--rx','0deg')})}
 fan(false);
 $('flowx').innerHTML=`<div class="user rv" style="--i:2">Usuario</div><span class="arrow"></span>${sc('Route 53','El dominio','net')}<span class="arrow"></span>${sc('CloudFront','Entrega rápido','net')}<span class="arrow"></span>${sc('Amazon S3','Guarda la página','storage')}`;
