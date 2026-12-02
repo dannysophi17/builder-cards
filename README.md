@@ -57,13 +57,13 @@ Si un equipo termina antes del tiempo, toca **«¡Deploy!»**. Al final de cada 
 | 🟢 Despegue | 🟠 Constructor | 🟣 Arquitecto |
 |---|---|---|
 | Álbum del photobooth · *2–3 equipos* | Pedidos de la Expo con recibo · *2–3* | El backend de re:Invent, todo en código · *2–3* |
-| Avisos del keynote · *2–3* | La app de registro se despliega sola · *2–3* | Una sala, un servidor · *2–3* |
-| Pedidos de comida sin perder ninguno · *2–3* | Primer día de re:Invent · *2* | Las Vegas se queda sin luz · *2* |
+| Un aviso, tres sistemas · *2–3* | La app de registro se despliega sola · *2–3* | Una sala, un servidor · *2–3* |
+| Pedidos sin perder ninguno · *2–3* | Primer día de re:Invent · *2* | Las Vegas se queda sin luz · *2* |
 | Servidor del evento con un clic · *2–3* | App en contenedores · *2* | Microservicios con Kubernetes · *2* |
 | | Contador de asistentes en vivo · *2* | Los datos de todo re:Invent · *2* |
 | | Migrar el datacenter del evento · *2* | Flujo de aprobación de patrocinios · *2* |
 
-Las cartas **on-premises** son las trampas, las **Well-Architected** son el premio del primer «¡Deploy!» y una **pila de rescate** asegura que siempre esté la carta que arregla el caos.
+Los retos describen requisitos sin nombrar servicios, y en cada mano hay servicios que confunden (RDS o DynamoDB, ECS o EKS, SQS o Kinesis…). Las cartas **on-premises** también son trampa, las **Well-Architected** son el premio del primer «¡Deploy!» y una **pila de rescate** asegura que siempre esté la carta que arregla el caos.
 
 <table>
 <tr>
