@@ -11,17 +11,17 @@
  * Las secciones están marcadas con encabezados como el de arriba; busca
  * «====» para saltar entre ellas.
  */
-  /* ================================================================
-   * Datos del juego
-   * Todo viene de js/data.js (objeto global BCD). Nombres cortos:
-   *   C   categorías {clave: [nombre, color]}   S  servicio → categoría
-   *   SN  servicio → nombre                      R/GR retos (son la misma lista)
-   *   GS  servicio → [nombre, categoría, descripción]
-   *   GX  cartas de caos [[problema, [arreglos]]]  X  solo los textos del caos
-   *   INV copias físicas de cada carta           RESC pila de rescate del nivel 3
-   *   WHY por qué funciona cada solución          GCC categoría → color
-   *   LV  nombre y color de cada nivel en la presentación
-   * ============================================================== */
+/* ================================================================
+ * Datos del juego
+ * Todo viene de js/data.js (objeto global BCD). Nombres cortos:
+ *   C   categorías {clave: [nombre, color]}   S  servicio → categoría
+ *   SN  servicio → nombre                      R/GR retos (son la misma lista)
+ *   GS  servicio → [nombre, categoría, descripción]
+ *   GX  cartas de caos [[problema, [arreglos]]]  X  solo los textos del caos
+ *   INV copias físicas de cada carta           RESC pila de rescate del nivel 3
+ *   WHY por qué funciona cada solución          GCC categoría → color
+ *   LV  nombre y color de cada nivel en la presentación
+ * ============================================================== */
 {
   const { C, S, SN, WHY, R, GS, GR, GX, INV, RESC, X, GCC, ICON } = BCD;
   const LV = {

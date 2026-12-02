@@ -8,8 +8,9 @@
 [![GitHub Pages](https://img.shields.io/badge/Abrir-GitHub%20Pages-2a0b75?style=for-the-badge&logo=github)](https://dannysophi17.github.io/builder-cards/)
 [![Firebase](https://img.shields.io/badge/Sincroniza%20con-Firestore-ffa31a?style=for-the-badge&logo=firebase&logoColor=white)](#-sincronizar-varios-dispositivos)
 [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-2bd4a8?style=for-the-badge)](LICENSE)
+[![Revisar](https://img.shields.io/github/actions/workflow/status/dannysophi17/builder-cards/revisar.yml?branch=main&label=Revisi%C3%B3n&style=for-the-badge)](https://github.com/dannysophi17/builder-cards/actions/workflows/revisar.yml)
 
-<img src="docs/portada.png" alt="Portada de la presentación: Arma la nube con cartas" width="860">
+<img src="docs/img/portada.png" alt="Portada de la presentación: Arma la nube con cartas" width="860">
 
 **[▶ Presentación](https://dannysophi17.github.io/builder-cards/)** · **[Panel admin](https://dannysophi17.github.io/builder-cards/panel/)** · **[🎯 Jugar solo](https://dannysophi17.github.io/builder-cards/practica.html)**
 
@@ -47,7 +48,7 @@ Una página web, sin instalar nada, que convierte una mesa de BuilderCards en un
 
 Los retos describen lo que se necesita, no los servicios: *«deben hacer fila sin perderse»*, *«consultar con SQL al final»*. Los jugadores tienen que deducir qué servicio cumple cada requisito, y siempre hay cartas que confunden (RDS o DynamoDB, ECS o EKS, SQS o Kinesis…) y cartas on-premises de trampa.
 
-<img src="docs/explicacion.png" alt="Animación del nivel 2: mercado, mesa del equipo y mano" width="860">
+<img src="docs/img/explicacion.png" alt="Animación del nivel 2: mercado, mesa del equipo y mano" width="860">
 
 ### Nivel 1 · Despegue
 *Todos a la vez · máximo 5 minutos*
@@ -97,8 +98,8 @@ No gana el que tenga más cartas: gana el **primero** que tenga **toda** la arqu
 
 <table>
 <tr>
-<td width="50%"><img src="docs/duelo.png" alt="Ronda del nivel 2 con la solución revelada en el reto"></td>
-<td width="50%"><img src="docs/caos.png" alt="Carta de caos del nivel 3"></td>
+<td width="50%"><img src="docs/img/duelo.png" alt="Ronda del nivel 2 con la solución revelada en el reto"></td>
+<td width="50%"><img src="docs/img/caos.png" alt="Carta de caos del nivel 3"></td>
 </tr>
 </table>
 
@@ -140,7 +141,7 @@ El Pad mouse se sortea entre todos los que jugaron. La diadema se sortea entre l
 - **Nivel 4 · Experto**: solo en la práctica, con servicios que no vienen en el mazo físico (Bedrock, Cognito, WAF, Transit Gateway, CodePipeline…).
 - Al terminar ves la solución recomendada y por qué funciona. Los puntos y la racha se guardan en el dispositivo.
 
-<div align="center"><img src="docs/practica.png" alt="Modo práctica con el reto, la arquitectura y las cartas" width="860"></div>
+<div align="center"><img src="docs/img/practica.png" alt="Modo práctica con el reto, la arquitectura y las cartas" width="860"></div>
 
 ## 🎛️ El panel admin
 
@@ -155,7 +156,7 @@ Se abre en `…/#control` (o en la carpeta [`panel/`](https://dannysophi17.githu
 | **Paso a paso** | Qué hacer en cada diapositiva, con horarios, la rifa y qué decir. |
 | **Soluciones** | Todas las soluciones, filtradas por nivel y por número de equipos. |
 
-<div align="center"><img src="docs/reglas.png" alt="Pestaña de reglas y puntos del panel admin" width="760"></div>
+<div align="center"><img src="docs/img/reglas.png" alt="Pestaña de reglas y puntos del panel admin" width="760"></div>
 
 ## 🗃️ Organizar las cartas
 
@@ -187,12 +188,12 @@ Cada reto sabe para cuántos equipos alcanzan tus cartas: con **2 equipos** sale
 
 <table>
 <tr>
-<td width="50%"><img src="docs/equipos.png" alt="Diapositiva para armar equipos al azar"></td>
-<td width="50%"><img src="docs/panel.png" alt="Panel admin con participantes, equipos y puntos"></td>
+<td width="50%"><img src="docs/img/equipos.png" alt="Diapositiva para armar equipos al azar"></td>
+<td width="50%"><img src="docs/img/panel.png" alt="Panel admin con participantes, equipos y puntos"></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/campeones.png" alt="Ranking de equipos campeones"></td>
-<td width="50%"><img src="docs/rifa.png" alt="Rifa de premios"></td>
+<td width="50%"><img src="docs/img/campeones.png" alt="Ranking de equipos campeones"></td>
+<td width="50%"><img src="docs/img/rifa.png" alt="Rifa de premios"></td>
 </tr>
 </table>
 
@@ -248,20 +249,28 @@ Consejos para escribir retos: cuenta lo que pasa en el evento y describe requisi
 │   ├── sync.js               Salas y sincronización en vivo
 │   ├── firebase-config.js    Tus datos de Firebase
 │   └── vendor/               Firebase SDK incluido, sin depender de CDNs
-├── favicon.svg             Ícono de la página
+├── assets/icons/           Ícono de la página
+├── scripts/
+│   └── validar-datos.mjs     Revisa que js/data.js sea coherente
 ├── panel/ · guia.html      Atajos que redirigen al panel admin
 ├── firestore.rules         Reglas de seguridad de Firestore
-├── CONTRIBUTING.md         Cómo contribuir
-└── docs/
-    ├── ARQUITECTURA.md       Cómo está armado el código
-    └── *.png                 Capturas del README
+├── docs/
+│   ├── ARQUITECTURA.md       Cómo está armado el código
+│   └── img/                  Capturas del README
+├── .github/                Plantillas de issues y PR, y revisión automática
+├── CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · CHANGELOG.md
+└── package.json            Comandos para desarrollar (sin dependencias)
 ```
 
 HTML, CSS y JavaScript sin frameworks ni build, con comentarios en español. Para probarlo en tu computador:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000      # o: npm run servidor
 # Presentación: http://localhost:8000 · Panel: /#control · Práctica: /practica.html
+
+npm run validar   # revisa js/data.js
+npm run revisar   # formato + datos (lo mismo que corre GitHub en cada cambio)
+npm run formato   # formatea el código con Prettier
 ```
 
 ¿Quieres entender o cambiar el código? Empieza por **[docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)**.
@@ -274,7 +283,7 @@ python3 -m http.server 8000
 - Traducciones (el juego está en español).
 - Mejoras de accesibilidad o de diseño en celular.
 
-Abre un *issue* para proponer algo o un *pull request* con el cambio. La guía completa, con la lista de pruebas antes de enviar, está en **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+Abre un *issue* para proponer algo o un *pull request* con el cambio. La guía completa, con la lista de pruebas antes de enviar, está en **[CONTRIBUTING.md](CONTRIBUTING.md)**. Al participar aceptas el [código de conducta](CODE_OF_CONDUCT.md). Para temas de seguridad, mira [SECURITY.md](SECURITY.md), y los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
 
 ## 💜 Créditos
 

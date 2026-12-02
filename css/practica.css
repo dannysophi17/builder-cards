@@ -47,7 +47,10 @@ body {
   display: flex;
   flex-direction: column;
   color: var(--texto);
-  font: 17px/1.5 "DM Sans", system-ui, sans-serif;
+  font:
+    17px/1.5 "DM Sans",
+    system-ui,
+    sans-serif;
 }
 h1,
 h2,
@@ -141,7 +144,9 @@ button {
   border-radius: 99px;
   background: var(--panel);
   color: var(--texto);
-  font: 700 16px "DM Sans", sans-serif;
+  font:
+    700 16px "DM Sans",
+    sans-serif;
   cursor: pointer;
   transition:
     transform 0.35s var(--suave),
@@ -180,7 +185,9 @@ button.principal:hover:not(:disabled) {
   border-bottom: 1px solid var(--linea);
 }
 .top .logo {
-  font: 800 18px Unbounded, sans-serif;
+  font:
+    800 18px Unbounded,
+    sans-serif;
   text-decoration: none;
 }
 .top .sub {
@@ -203,7 +210,9 @@ button.principal:hover:not(:disabled) {
   font-size: 14px;
   white-space: nowrap;
   text-decoration: none;
-  transition: border-color 0.3s, transform 0.35s var(--suave);
+  transition:
+    border-color 0.3s,
+    transform 0.35s var(--suave);
 }
 a.pill:hover {
   border-color: rgba(255, 255, 255, 0.5);
@@ -286,7 +295,9 @@ a.pill:hover {
   height: 38px;
   border-radius: 12px;
   background: linear-gradient(140deg, #ffb347, #e5009a);
-  font: normal 15px Unbounded, sans-serif;
+  font:
+    normal 15px Unbounded,
+    sans-serif;
 }
 .pasos b {
   display: block;
@@ -548,6 +559,7 @@ a.pill:hover {
   gap: 6px;
 }
 .botones button {
+  min-width: 112px; /* mismo ancho con «Pista» y «Otra pista», así nada se mueve */
   min-height: 36px;
   padding: 0 14px;
   border-color: #d8d2ea;
@@ -576,7 +588,9 @@ a.pill:hover {
 .reloj .avance {
   stroke: var(--nivel);
   stroke-linecap: round;
-  transition: stroke-dashoffset 1s linear, stroke 0.3s;
+  transition:
+    stroke-dashoffset 1s linear,
+    stroke 0.3s;
 }
 .reloj span {
   position: absolute;
@@ -584,7 +598,9 @@ a.pill:hover {
   display: grid;
   place-items: center;
   color: var(--tinta);
-  font: 800 19px Unbounded, sans-serif;
+  font:
+    800 19px Unbounded,
+    sans-serif;
   font-variant-numeric: tabular-nums;
 }
 .reloj.alerta .avance {
@@ -702,8 +718,13 @@ a.pill:hover {
   border: 2px dashed rgba(255, 255, 255, 0.28);
   border-radius: 12px;
   color: rgba(255, 255, 255, 0.35);
-  font: 800 20px Unbounded, sans-serif;
-  transition: border-color 0.4s, background-color 0.4s, box-shadow 0.4s;
+  font:
+    800 20px Unbounded,
+    sans-serif;
+  transition:
+    border-color 0.4s,
+    background-color 0.4s,
+    box-shadow 0.4s;
 }
 .casilla.siguiente {
   border-color: var(--nivel);
@@ -746,10 +767,14 @@ a.pill:hover {
   border-radius: 12px;
   background: #fff;
   color: var(--tinta);
-  font: 500 16px "DM Sans", sans-serif;
+  font:
+    500 16px "DM Sans",
+    sans-serif;
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 14px 24px -14px rgba(0, 0, 0, 0.8), inset 0 0 0 3px var(--cc);
+  box-shadow:
+    0 14px 24px -14px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 3px var(--cc);
   transition:
     transform 0.4s var(--suave),
     box-shadow 0.4s var(--suave);
@@ -804,7 +829,9 @@ a.pill:hover {
 .mano .carta:hover,
 .rescate .carta:hover {
   transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 22px 30px -14px rgba(0, 0, 0, 0.9), inset 0 0 0 3px var(--cc);
+  box-shadow:
+    0 22px 30px -14px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 3px var(--cc);
 }
 .diagrama .carta:hover {
   transform: translateY(-4px);
@@ -817,7 +844,9 @@ a.pill:hover {
   animation: repartir 0.55s var(--suave) backwards;
 }
 .carta.mal {
-  box-shadow: 0 0 0 4px var(--rojo), inset 0 0 0 3px var(--rojo);
+  box-shadow:
+    0 0 0 4px var(--rojo),
+    inset 0 0 0 3px var(--rojo);
   animation: sacudir 0.5s;
 }
 .carta.bien {
@@ -840,7 +869,9 @@ a.pill:hover {
   background: rgba(20, 4, 60, 0.88);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s var(--suave), visibility 0.35s;
+  transition:
+    opacity 0.35s var(--suave),
+    visibility 0.35s;
 }
 .ventana.abierta {
   opacity: 1;
@@ -938,7 +969,9 @@ a.pill:hover {
 }
 .grande {
   color: #1a8f5a;
-  font: 800 44px Unbounded, sans-serif;
+  font:
+    800 44px Unbounded,
+    sans-serif;
 }
 canvas#confeti {
   position: fixed;
@@ -982,7 +1015,9 @@ canvas#confeti {
 }
 @keyframes brillar {
   50% {
-    box-shadow: 0 0 0 6px rgba(43, 212, 168, 0.45), 0 14px 30px -10px rgba(43, 212, 168, 0.8),
+    box-shadow:
+      0 0 0 6px rgba(43, 212, 168, 0.45),
+      0 14px 30px -10px rgba(43, 212, 168, 0.8),
       inset 0 0 0 3px var(--cc);
   }
 }
@@ -993,7 +1028,9 @@ canvas#confeti {
 }
 @keyframes listo {
   50% {
-    box-shadow: 0 0 0 6px rgba(229, 0, 154, 0.25), 0 12px 30px -6px rgba(229, 0, 154, 1);
+    box-shadow:
+      0 0 0 6px rgba(229, 0, 154, 0.25),
+      0 12px 30px -6px rgba(229, 0, 154, 1);
   }
 }
 @keyframes fluir {

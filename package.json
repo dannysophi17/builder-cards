@@ -1,0 +1,19 @@
+{
+  "name": "builder-cards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Presentación interactiva, panel admin y modo práctica para jugar AWS BuilderCards por niveles.",
+  "homepage": "https://dannysophi17.github.io/builder-cards/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dannysophi17/builder-cards.git"
+  },
+  "license": "MIT",
+  "author": "Daniela Coavas",
+  "scripts": {
+    "servidor": "python3 -m http.server 8000",
+    "validar": "node scripts/validar-datos.mjs",
+    "formato": "npx --yes prettier@3.3.3 --write .",
+    "revisar": "npx --yes prettier@3.3.3 --check . && node scripts/validar-datos.mjs"
+  }
+}

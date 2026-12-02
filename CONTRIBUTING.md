@@ -1,6 +1,6 @@
 # Cómo contribuir a Builder Cards
 
-¡Gracias por querer ayudar! Este proyecto nació para la AWS re:Invent Watch & Build Party Bogotá y está abierto para que cualquier comunidad lo use y lo mejore.
+¡Gracias por querer ayudar! Al participar aceptas el [código de conducta](CODE_OF_CONDUCT.md). Este proyecto nació para la AWS re:Invent Watch & Build Party Bogotá y está abierto para que cualquier comunidad lo use y lo mejore.
 
 ## Antes de empezar
 
@@ -36,11 +36,14 @@ Sin Firebase configurado, todo funciona en un solo dispositivo. Para probar la s
 ## Estilo del código
 
 - Español en textos, comentarios y nombres nuevos.
-- Formatea con Prettier antes del *pull request*:
+- Antes del *pull request* corre:
 
   ```bash
-  npx prettier --write css js/presentacion.js js/practica.js js/sync.js
+  npm run formato   # formatea con Prettier
+  npm run revisar   # revisa formato y datos (lo mismo que GitHub Actions)
   ```
+
+  No hace falta instalar nada: los comandos usan `npx` y Node 18 o más nuevo.
 
 - Comenta el **porqué** cuando no sea obvio, no el qué.
 - Respeta `prefers-reduced-motion` en animaciones nuevas.
@@ -54,5 +57,6 @@ Prueba en computador, iPad (horizontal y vertical) y celular:
 - [ ] En el panel admin: agregar personas, armar equipos, dar puntos y ver «En vivo».
 - [ ] En `practica.html`: un reto completo de cada nivel, incluido el caos.
 - [ ] La consola del navegador no muestra errores.
+- [ ] `npm run revisar` pasa sin errores.
 
 Gracias por construir con nosotros. 💜

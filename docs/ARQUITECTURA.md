@@ -12,7 +12,7 @@ Es un sitio estático (HTML, CSS y JavaScript sin frameworks ni build) publicado
 | `index.html#control` | Panel admin para el iPad o el celular | el mismo archivo (se muestra según la URL) |
 | `practica.html` | Modo práctica para jugar solo | `js/practica.js`, `css/practica.css` |
 
-`guia.html` y `panel/` solo redirigen al panel admin, para que los enlaces viejos sigan funcionando.
+`guia.html` y `panel/` solo redirigen al panel admin, para que los enlaces viejos sigan funcionando. Los íconos están en `assets/icons/` y las capturas del README en `docs/img/`.
 
 ## Orden de carga
 
@@ -88,6 +88,8 @@ salas/<código>/state/meta    { deleted: true }            ← cuando se elimina
 
 - Español en textos, comentarios y nombres nuevos.
 - Sin dependencias ni build. El SDK de Firebase está copiado en `js/vendor/`.
-- Formato con Prettier (`.prettierrc.json`, ancho 110): `npx prettier --write css js/presentacion.js js/practica.js js/sync.js`.
+- Formato con Prettier (`.prettierrc.json`, ancho 110): `npm run formato`.
+- `npm run validar` (`scripts/validar-datos.mjs`) revisa que las cartas de los retos y del caos existan, que el caos tenga arreglo en su pila de rescate y que no haya títulos repetidos.
+- GitHub Actions (`.github/workflows/revisar.yml`) corre la sintaxis, los datos y el formato en cada cambio.
 - Animaciones de entrada con `animation-fill-mode: backwards` para no bloquear los efectos de hover.
 - Respeta `prefers-reduced-motion`: las animaciones decorativas se apagan.

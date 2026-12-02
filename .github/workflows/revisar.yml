@@ -1,0 +1,22 @@
+# Revisa cada cambio: formato del código, sintaxis de JavaScript y datos del juego.
+name: Revisar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sintaxis de JavaScript
+        run: for f in js/*.js; do node --check "$f"; done
+      - name: Datos del juego (js/data.js)
+        run: node scripts/validar-datos.mjs
+      - name: Formato (Prettier)
+        run: npx --yes prettier@3.3.3 --check .

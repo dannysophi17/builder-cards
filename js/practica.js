@@ -281,7 +281,8 @@
       `</button>`
     );
   }
-  const fichaHTML = (k) => `<span class="ficha" style="border-left-color:${colorDe(k)}">${nombreDe(k)}</span>`;
+  const fichaHTML = (k) =>
+    `<span class="ficha" style="border-left-color:${colorDe(k)}">${nombreDe(k)}</span>`;
 
   /* ================================================================
    * Pantalla de inicio
@@ -468,7 +469,10 @@
       })
       .join("");
     const mano = ronda.cartas
-      .map((c, i) => `<div class="hueco" data-hueco="${c.id}">${cartaHTML(c.clave, c.id, "repartida", `animation-delay:${200 + i * 45}ms`)}</div>`)
+      .map(
+        (c, i) =>
+          `<div class="hueco" data-hueco="${c.id}">${cartaHTML(c.clave, c.id, "repartida", `animation-delay:${200 + i * 45}ms`)}</div>`,
+      )
       .join("");
 
     app.innerHTML = `
@@ -553,7 +557,10 @@
       const separacion = parseFloat(getComputedStyle(diagrama).columnGap) || 26;
       const columnasMano = innerWidth >= 700 ? 7 : 4;
       const ancho = Math.min(100, Math.floor((mano.clientWidth - (columnasMano - 1) * 7) / columnasMano));
-      const anchoTablero = Math.min(120, Math.floor((diagrama.clientWidth - 8 - (columnasTablero - 1) * separacion) / columnasTablero));
+      const anchoTablero = Math.min(
+        120,
+        Math.floor((diagrama.clientWidth - 8 - (columnasTablero - 1) * separacion) / columnasTablero),
+      );
       fijar("--hc", columnasMano);
       fijar("--cw", ancho + "px");
       fijar("--aw", anchoTablero + "px");
@@ -738,7 +745,9 @@
     $("contador").textContent = `${puestas} / ${reto.r.length}`;
     $("barra").style.width = (puestas / reto.r.length) * 100 + "%";
     $("deploy").disabled = puestas < reto.r.length || ronda.terminada;
-    app.querySelectorAll(".casilla").forEach((c) => c.classList.toggle("siguiente", +c.dataset.casilla === siguiente));
+    app
+      .querySelectorAll(".casilla")
+      .forEach((c) => c.classList.toggle("siguiente", +c.dataset.casilla === siguiente));
     const enJuego = puntosDeLaRonda();
     $("estado").innerHTML =
       `<span>En juego <b>+${enJuego}${NIVELES[nivel].caos ? ` (+${PUNTOS_CAOS} caos)` : ""}</b></span>` +
@@ -752,7 +761,8 @@
   };
 
   /** Puntos base del nivel, menos 1 por error y 1 si pidió pista (mínimo 1). */
-  const puntosDeLaRonda = () => Math.max(1, NIVELES[ronda.nivel].puntos - ronda.errores - (ronda.pistas ? 1 : 0));
+  const puntosDeLaRonda = () =>
+    Math.max(1, NIVELES[ronda.nivel].puntos - ronda.errores - (ronda.pistas ? 1 : 0));
 
   /* ----- Pistas, reloj y rendirse --------------------------------- */
 
@@ -761,11 +771,14 @@
     const conteo = {};
     ronda.reto.r.forEach((k) => (conteo[categoriaDe(k)] = (conteo[categoriaDe(k)] || 0) + 1));
     let html = Object.entries(conteo)
-      .map(([c, n]) => `<span><i style="background:${CATEGORIES[c][1]}"></i>${CATEGORIES[c][0]} × ${n}</span>`)
+      .map(
+        ([c, n]) => `<span><i style="background:${CATEGORIES[c][1]}"></i>${CATEGORIES[c][0]} × ${n}</span>`,
+      )
       .join("");
     if (cuantas > 1) {
       const primera = ronda.reto.r[0];
-      html = `<span><i style="background:${colorDe(primera)}"></i>Empieza con ${nombreDe(primera)}</span>` + html;
+      html =
+        `<span><i style="background:${colorDe(primera)}"></i>Empieza con ${nombreDe(primera)}</span>` + html;
     }
     return html;
   }
@@ -799,7 +812,8 @@
     if (!r) return;
     const quedan = Math.max(ronda.tiempo, 0);
     r.querySelector("span").textContent = formatoTiempo(quedan);
-    r.querySelector(".avance").style.strokeDashoffset = CIRCUNFERENCIA * (1 - quedan / LEVELS[ronda.nivel][2]);
+    r.querySelector(".avance").style.strokeDashoffset =
+      CIRCUNFERENCIA * (1 - quedan / LEVELS[ronda.nivel][2]);
     r.classList.toggle("alerta", quedan <= 15);
   }
 
@@ -830,7 +844,9 @@
       pintarReloj();
       sonido.error();
       malas.forEach((id) => app.querySelector(`.diagrama .carta[data-id="${id}"]`).classList.add("mal"));
-      mostrarMensaje(`${reto.r.length - malas.length} de ${reto.r.length} correctas. Las rojas no van (−${SEGUNDOS_PENALIZACION} s).`);
+      mostrarMensaje(
+        `${reto.r.length - malas.length} de ${reto.r.length} correctas. Las rojas no van (−${SEGUNDOS_PENALIZACION} s).`,
+      );
       actualizarEstado();
       // Las cartas equivocadas vuelven solas a la mano
       setTimeout(() => {
@@ -888,7 +904,9 @@
       <h2>${problema}</h2>
       <p>Tienes ${SEGUNDOS_CAOS} segundos: elige de la pila de rescate la carta que lo arregla.</p>
       <div class="barra"><i id="barraCaos"></i></div>
-      <div class="rescate">${mezclar(rescate).map((k) => cartaHTML(k, "r-" + k, "repartida")).join("")}</div>
+      <div class="rescate">${mezclar(rescate)
+        .map((k) => cartaHTML(k, "r-" + k, "repartida"))
+        .join("")}</div>
       <p class="k" id="cuentaCaos" style="font-size:22px">${SEGUNDOS_CAOS}</p>`;
     abrirVentana();
 
@@ -906,7 +924,12 @@
         confeti(160);
       } else sonido.error();
       setTimeout(
-        () => mostrarResultado(true, acerto ? "¡Sobreviviste al caos!" : "Arquitectura correcta, pero no sobrevivió", acerto ? PUNTOS_CAOS : 0),
+        () =>
+          mostrarResultado(
+            true,
+            acerto ? "¡Sobreviviste al caos!" : "Arquitectura correcta, pero no sobrevivió",
+            acerto ? PUNTOS_CAOS : 0,
+          ),
         acerto ? 900 : 1600,
       );
     };
