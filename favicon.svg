@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ícono de Builder Cards: dos cartas con una nube -->
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a1f"/>
+      <stop offset=".55" stop-color="#e5009a"/>
+      <stop offset="1" stop-color="#6a2cff"/>
+    </linearGradient>
+  </defs>
+  <rect x="9" y="8" width="34" height="46" rx="7" fill="url(#fondo)" transform="rotate(-12 26 31)"/>
+  <g transform="rotate(8 38 33)">
+    <rect x="21" y="10" width="34" height="46" rx="7" fill="#fff"/>
+    <rect x="21" y="10" width="34" height="11" rx="7" fill="#8c4fff"/>
+    <rect x="21" y="16" width="34" height="5" fill="#8c4fff"/>
+    <path d="M30.5 41h15.5a5.5 5.5 0 0 0 .6-11 7.5 7.5 0 0 0-14.3-1.8A6.5 6.5 0 0 0 30.5 41z" fill="#e5009a"/>
+  </g>
+</svg>

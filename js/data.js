@@ -87,7 +87,77 @@ const CHAOS=[
   ["Un servidor se configuró a mano y nadie lo puede repetir", ["cfn", "ssm"]],
   ["Nadie sabe qué servidores están desactualizados", ["ssm", "cw"]]
 ];
-const LEVELS={1:['Nivel 1 · Despegue','#2bd4a8',300],2:['Nivel 2 · Constructor','#ffa31a',420],3:['Nivel 3 · Arquitecto','#ff5bd0',300]};
+
+/* ---------------------------------------------------------------
+ * Nivel 4 · Experto (solo modo práctica)
+ * Usa servicios que no vienen en el mazo físico, así que no afecta
+ * la presentación ni el panel admin.
+ * ------------------------------------------------------------- */
+const EXPERT_SERVICES={
+  cognito:['Amazon Cognito','sec','usuarios y login'],
+  waf:['AWS WAF','sec','firewall web'],
+  shield:['AWS Shield','sec','protección DDoS'],
+  kms:['AWS KMS','sec','llaves de cifrado'],
+  secrets:['AWS Secrets Manager','sec','guarda secretos'],
+  guardduty:['Amazon GuardDuty','sec','detecta amenazas'],
+  acm:['AWS Certificate Manager','sec','certificados TLS'],
+  cloudtrail:['AWS CloudTrail','mgmt','registra cada acción'],
+  xray:['AWS X-Ray','mgmt','rastrea peticiones'],
+  codepipeline:['AWS CodePipeline','mgmt','orquesta el CI/CD'],
+  codebuild:['AWS CodeBuild','mgmt','compila y prueba'],
+  ecr:['Amazon ECR','compute','registro de imágenes'],
+  beanstalk:['AWS Elastic Beanstalk','compute','despliega apps fácil'],
+  bedrock:['Amazon Bedrock','ai','modelos generativos'],
+  sagemaker:['Amazon SageMaker','ai','entrena modelos'],
+  rekognition:['Amazon Rekognition','ai','analiza imágenes'],
+  comprehend:['Amazon Comprehend','ai','analiza texto'],
+  textract:['Amazon Textract','ai','lee documentos'],
+  kendra:['Amazon Kendra','ai','búsqueda empresarial'],
+  transcribe:['Amazon Transcribe','ai','voz a texto'],
+  translate:['Amazon Translate','ai','traduce idiomas'],
+  polly:['Amazon Polly','ai','texto a voz'],
+  appsync:['AWS AppSync','integ','GraphQL en tiempo real'],
+  iot:['AWS IoT Core','integ','conecta dispositivos'],
+  timestream:['Amazon Timestream','db','series de tiempo'],
+  grafana:['Amazon Managed Grafana','analytics','tableros en vivo'],
+  quicksight:['Amazon QuickSight','analytics','tableros de negocio'],
+  glue:['AWS Glue','analytics','catálogo y ETL'],
+  lakeformation:['AWS Lake Formation','analytics','permisos del lago'],
+  emr:['Amazon EMR','analytics','big data con Spark'],
+  dms:['AWS DMS','db','replica bases de datos'],
+  datasync:['AWS DataSync','storage','copia archivos'],
+  dx:['AWS Direct Connect','net','conexión dedicada'],
+  vpn:['AWS Site-to-Site VPN','net','túnel cifrado'],
+  tgw:['AWS Transit Gateway','net','hub de redes'],
+  ga:['AWS Global Accelerator','net','acelera tráfico global'],
+  privatelink:['AWS PrivateLink','net','servicios privados'],
+  medialive:['AWS Elemental MediaLive','media','codifica video en vivo'],
+  mediapackage:['AWS Elemental MediaPackage','media','empaqueta el video'],
+  mediaconvert:['AWS Elemental MediaConvert','media','convierte video grabado'],
+  ivs:['Amazon IVS','media','streaming interactivo']
+};
+Object.assign(SERVICES,EXPERT_SERVICES);
+const EXPERT_RETOS=[
+  {"l":4,"t":"Asistente de IA para la agenda","s":"Los asistentes inician sesión y le preguntan a un asistente de IA por la agenda. Las respuestas salen de un modelo generativo que busca en los documentos del evento guardados como vectores.","r":["cognito","apigw","lambda","bedrock","opensearch","s3"],"b":["cw"],"w":"Cognito autentica, API Gateway recibe la pregunta, Lambda arma el prompt, Bedrock genera la respuesta usando OpenSearch como base de vectores (RAG) con los documentos que viven en S3.","x":["sagemaker","kendra","comprehend","dynamo","polly","ec2"]},
+  {"l":4,"t":"Pagos del merch sin riesgos","s":"La API de pagos se protege de bots y ataques web, las llaves de la pasarela viven fuera del código, todo se cifra con llaves administradas y cada acción queda auditada.","r":["waf","apigw","lambda","secrets","kms","dynamo","cloudtrail"],"b":["cw"],"w":"WAF filtra el tráfico malicioso, API Gateway expone la API, Lambda procesa el pago leyendo las llaves desde Secrets Manager, KMS cifra los datos en DynamoDB y CloudTrail registra cada acción.","x":["shield","guardduty","acm","cognito","rds","iam"]},
+  {"l":4,"t":"Fotos que se etiquetan solas","s":"Cada foto que suben los asistentes se analiza para detectar qué aparece en ella, el resultado se guarda y la app de cada asistente autenticado se actualiza en tiempo real con GraphQL.","r":["cognito","s3","lambda","rekognition","dynamo","appsync"],"b":["cw"],"w":"Cognito identifica al asistente, la foto llega a S3 y dispara una Lambda que llama a Rekognition; el resultado va a DynamoDB y AppSync empuja la actualización a la app en tiempo real.","x":["textract","sagemaker","comprehend","apigw","sns","iot"]},
+  {"l":4,"t":"Sensores en todas las salas","s":"Miles de sensores de temperatura y aforo envían datos por MQTT. Se procesan como un flujo, se guardan como series de tiempo y se ven en tableros en vivo.","r":["iot","kds","lambda","timestream","grafana"],"b":["cw"],"w":"IoT Core recibe los mensajes MQTT, Kinesis los vuelve un flujo, Lambda los procesa, Timestream guarda las series de tiempo y Managed Grafana las muestra en vivo.","x":["sqs","dynamo","rds","quicksight","opensearch","sns"]},
+  {"l":4,"t":"Lago de datos con permisos por columna","s":"Las bases de datos de registro se replican al lago de datos, un catálogo descubre los esquemas solo, los permisos se dan por tabla y columna, se consulta con SQL y los directivos ven tableros.","r":["dms","s3","glue","lakeformation","athena","quicksight"],"b":["cw"],"w":"DMS replica las bases a S3, Glue cataloga los esquemas, Lake Formation controla quién ve cada columna, Athena consulta con SQL y QuickSight arma los tableros.","x":["redshift","emr","datasync","kds","grafana","opensearch"]},
+  {"l":4,"t":"La oficina de Bogotá conectada a la nube","s":"La oficina se conecta a AWS con una conexión dedicada y un túnel cifrado de respaldo. Llega a varias VPC unidas en un hub central y los nombres internos se resuelven en ambos lados.","r":["dx","vpn","tgw","vpc","r53"],"b":["cw"],"w":"Direct Connect da la conexión dedicada, la Site-to-Site VPN es el respaldo cifrado, Transit Gateway une todas las VPC como hub y Route 53 (Resolver) resuelve los nombres en ambos lados.","x":["cf","ga","privatelink","elb","apigw","netop"]},
+  {"l":4,"t":"Cada cambio llega solo a producción","s":"Cada cambio se compila y se prueba solo, la imagen del contenedor se guarda en un registro privado, se despliega en contenedores sin servidores detrás de un balanceador y se rastrean las peticiones entre servicios.","r":["codepipeline","codebuild","ecr","ecs","fargate","elb","xray"],"b":["cw"],"w":"CodePipeline orquesta, CodeBuild compila y prueba, ECR guarda la imagen, ECS la despliega sobre Fargate detrás del balanceador y X-Ray rastrea cada petición.","x":["eks","ec2","beanstalk","lambda","cloudtrail","s3"]},
+  {"l":4,"t":"El keynote en vivo con subtítulos","s":"El keynote se transmite en vivo a todo el mundo: el video se codifica, se empaqueta para cualquier dispositivo y se entrega desde el borde. El audio se pasa a texto y se traduce al español.","r":["medialive","mediapackage","cf","transcribe","translate"],"b":["cw"],"w":"MediaLive codifica la señal, MediaPackage la empaqueta para cualquier dispositivo y CloudFront la entrega; Transcribe convierte el audio en texto y Translate lo lleva al español.","x":["mediaconvert","ivs","polly","comprehend","kds","s3"]}
+];
+/* Caos del nivel 4 y la pila de rescate que lo arregla */
+const EXPERT_CHAOS=[
+  ["Un ataque DDoS tumba la página del evento",["shield"]],
+  ["Una contraseña de la base de datos apareció en GitHub",["secrets"]],
+  ["Alguien borró un bucket y nadie sabe quién fue",["cloudtrail"]],
+  ["Las peticiones van lentas y nadie sabe en qué servicio",["xray"]],
+  ["Auditoría: los datos deben cifrarse con llaves propias",["kms"]],
+  ["Apareció un minero de criptomonedas en una instancia",["guardduty"]]
+];
+const EXPERT_RESCUE=["shield","secrets","cloudtrail","xray","kms","guardduty","acm"];
+const LEVELS={1:['Nivel 1 · Despegue','#2bd4a8',300],2:['Nivel 2 · Constructor','#ffa31a',420],3:['Nivel 3 · Arquitecto','#ff5bd0',300],4:['Nivel 4 · Experto','#ff4d6d',360]};
 const ICON={onprem:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg>',compute:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>',storage:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 6h16l-2 14H6L4 6z"/><ellipse cx="12" cy="6" rx="8" ry="2.5"/></svg>',db:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>',net:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg>',sec:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg>',integ:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',ai:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2 5.5L19.5 10.5 14 12.5 12 18l-2-5.5L4.5 10.5 10 8.5z"/><path d="M18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',analytics:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>',mgmt:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4" fill="#fff"/></svg>',media:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="#fff"/></svg>'};
 
 // Cuántos equipos alcanza un reto con tus cartas (máximo 3)
@@ -96,7 +166,7 @@ RETOS.forEach(r=>{r.m=maxTeams(r)});
 const S={},SN={},GS={},GCC={};
 Object.entries(SERVICES).forEach(([k,v])=>{SN[k]=v[0];S[k]=v[1];GS[k]=v});
 Object.entries(CATEGORIES).forEach(([k,v])=>{GCC[k]=v[1]});
-window.BCD={CATEGORIES,SERVICES,INVENTORY,RESCUE,RETOS,CHAOS,LEVELS,ICON,maxTeams,
+window.BCD={CATEGORIES,SERVICES,EXPERT_SERVICES,EXPERT_RETOS,EXPERT_CHAOS,EXPERT_RESCUE,INVENTORY,RESCUE,RETOS,CHAOS,LEVELS,ICON,maxTeams,
   C:CATEGORIES,S,SN,GS,GCC,INV:INVENTORY,RESC:RESCUE,R:RETOS,GR:RETOS,GX:CHAOS,X:CHAOS.map(c=>c[0]),
   WHY:Object.fromEntries(RETOS.map(r=>[r.t,r.w]))};
 })();
