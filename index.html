@@ -165,7 +165,7 @@ button:disabled{opacity:.4}
 .score{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
 .score .team{flex:0 1 160px}
 .team{position:relative;text-align:center;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 10px 14px;display:grid;gap:6px;align-content:start}
-.team input{font:600 16px Inter,sans-serif;width:100%;border:0;background:transparent;color:var(--tx);text-align:center;padding:4px 22px 4px 4px}
+.team input{font:600 16px Inter,sans-serif;width:100%;border:0;background:transparent;color:var(--tx);text-align:center;padding:4px 6px;border-radius:8px;text-overflow:ellipsis}.team input:hover,.team input:focus{background:rgba(255,255,255,.08);outline:none}
 .team .n{font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .team .n.bump{animation:pop .4s}
 .team .btns{gap:6px}
@@ -358,8 +358,7 @@ body.cm .top,body.cm .deck,body.cm .bar,body.cm .addt,body.cm #cz{display:none!i
 .slide{padding:14px}
 h1{font-size:30px}h2{font-size:22px}.lead{font-size:16px}
 .steps{gap:8px}.steps li{grid-template-columns:30px minmax(0,1fr);gap:10px}.steps li::before{width:30px;height:30px;font-size:15px;border-radius:99px}.steps b{font-size:15.5px}.steps span{font-size:13px}
-.steps.live li span{display:none}.steps.live li.act span{display:block}
-.steps.row4 li{padding:10px 12px;grid-template-columns:30px minmax(0,1fr);gap:10px}.steps.row4 li span{display:none}
+.steps.live li span{display:block}.steps.row4 li{padding:10px 12px;grid-template-columns:30px minmax(0,1fr);gap:10px}.steps.row4 li span{display:none}
 .hwf{padding:12px}.hwf .sc{width:74px}.hwf .sc b{font-size:11px}.hwf .sc small,.hwf .sc .sf{display:none}
 .rung{padding:10px 14px}.rung b{font-size:17px}.rung span{font-size:13px}.rung em{font-size:13px}
 .chips{gap:6px}.chips span{font-size:13px;padding:4px 9px}
@@ -412,12 +411,49 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 .prizes{gap:10px}.prize{padding:8px 10px;gap:3px}.prize svg{width:44px;height:34px}.prize h3{font-size:16px}.prize small{font-size:11px;margin:0}.reel{font-size:16px;min-height:1.2em}.prize button{min-height:32px;font-size:13px;padding:0 12px}.center .note{font-size:11.5px}
 }
 @media(max-width:600px) and (max-height:700px){.hwf .note{display:none}.rung span{display:none}.rung{padding:8px 12px}.ladder{gap:6px}.steps.row4{gap:6px}.steps.row4 li{padding:8px 12px}.zone .row{min-height:56px}.mat{gap:6px}.cap{min-height:2.4em}}
+.flip .over{border-radius:20px}.over.chk{background:rgba(30,7,87,.92)}.over.chk .btns,.over .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}.over.win{background:linear-gradient(135deg,rgba(1,168,141,.95),rgba(30,7,87,.95))}.over .lead{color:#fff;max-width:30ch;margin:8px auto 0}
+.okb{background:#1bb36b!important;border-color:#1bb36b!important;color:#fff!important}
+.play .round.no{color:#ff8a8a}
+.slot.fill{border-style:solid;background:#fff;color:var(--ink);box-shadow:0 6px 14px -8px rgba(0,0,0,.35);animation:slotIn .55s var(--e2) both}
+@keyframes slotIn{from{opacity:0;transform:rotateX(90deg) translateY(8px)}to{opacity:1;transform:none}}
+.skel .hl.sol{color:#1a8f5a}.skel .why{color:#313844;font-size:16px;margin:2px 0 0;animation:pop .5s .5s both}
+.chaos .btns{display:flex;gap:10px;flex-wrap:wrap}.chaos p{margin:0}
+.modal.done .bar30 i{animation-play-state:paused}.modal.late .left{animation:czp 1s infinite}
+.czr:empty{display:none}.czr{display:grid;gap:10px}
+.czw{display:grid;gap:4px;background:#e8f8f0;border-radius:12px;padding:12px 14px;animation:pop .4s both}.czw b{font-family:Unbounded,sans-serif;font-size:26px;color:#13814f}.czw span{font-weight:600}
+.czw.robo{background:#fff1e0}.czw.robo b{color:#c25e00}
+@keyframes czp{50%{transform:scale(1.15)}}
+.chips.pts span b{color:var(--or)}
+.rintro{background:linear-gradient(120deg,rgba(255,153,0,.18),rgba(229,0,154,.16));border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:17px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.rwin{font-weight:800;font-size:17px;line-height:1.3;margin:0}
+.rcard .rwin{color:var(--ink)}
+.nsteps{margin:0;padding-left:22px;display:grid;gap:6px;line-height:1.4}
+.ptab{width:100%;border-collapse:collapse;font-size:15px}.ptab td{padding:7px 4px;border-top:1px solid rgba(127,127,160,.25)}.ptab td:last-child{text-align:right;font-weight:800;white-space:nowrap;color:#b0007a;padding-left:12px}
+.lpts .ptab td:last-child{color:var(--or)}.lpts{animation:pop .4s both}
+.faq{display:grid;gap:8px}.faq details{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.faq summary{font-weight:800;cursor:pointer;font-size:16px}.faq p{margin:8px 0 2px;line-height:1.45}
+.piles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.pile2{background:var(--pan);border:1px solid var(--line);border-top:5px solid var(--pc);border-radius:16px;padding:14px;display:grid;gap:10px;align-content:start;animation:pop .4s both}
+.pile2 .pih{display:flex;align-items:center;gap:8px}.pile2 .pih i{width:14px;height:14px;border-radius:4px;background:var(--pc)}.pile2 .pih span{margin-left:auto;color:var(--mut);font-size:13px;font-weight:700}
+.pile2 .gchip{color:var(--ink);font-size:13.5px;flex-direction:row;gap:6px;align-items:center}.pile2 .gchip em{font-style:normal;color:#b0007a;font-weight:800}.pile2 .note{margin:0}
+.tscroll{overflow-x:auto}.need{width:100%;border-collapse:collapse;font-size:14px}.need th{text-align:left;font-size:12px;color:var(--mut);padding:6px}.need td{padding:6px;border-top:1px solid var(--line)}.need .c{text-align:center}.need input{width:56px;text-align:center;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--tx);font:600 15px inherit;padding:6px}
+.st{font-weight:800;font-size:12.5px;border-radius:99px;padding:3px 9px;white-space:nowrap}.st.g{background:#1bb36b33;color:#5df0a8}.st.y{background:#ffb34733;color:#ffc56b}.st.r{background:#ff4d6d33;color:#ff8da1}.st.n{color:var(--mut)}
+.pill{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:#ff4d6d33;color:#ff8da1}.pill.g{background:#1bb36b33;color:#5df0a8}
+.rok{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}.rok>div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px;display:grid;gap:4px}.rok span{font-size:13px;color:var(--mut)}
+.h3{font-size:17px;margin:6px 0 0}
+.cnt{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.cnt label{display:grid;gap:4px;font-weight:700;font-size:14px}.cnt input{width:110px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--tx);font:700 18px inherit;padding:8px 10px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tl>li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}.tl time{font-family:Unbounded,sans-serif;font-weight:700;font-size:14px;color:var(--or);padding-top:14px}.tlb{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.tlb .k{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tlb ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;line-height:1.4}
+.say{background:rgba(255,255,255,.06);border-left:4px solid var(--or);border-radius:10px;padding:10px 14px;line-height:1.4}
+@media(max-width:600px){.tl>li{grid-template-columns:minmax(0,1fr);gap:4px}.tl time{padding-top:0}.rintro{font-size:15px}.need input{width:46px}}
+#cscore .team{flex:1 1 180px;max-width:220px}#cscore .team .btns{flex-wrap:nowrap}
+.solo{margin-left:auto;font-weight:700;font-size:14px;text-decoration:none;color:var(--mut);padding:8px 14px;border-radius:99px;border:1px solid transparent;transition:border-color .2s,color .2s;white-space:nowrap}.solo:hover{color:#fff;border-color:var(--line)}.solo+#ppb{margin-left:0!important}
+@media(max-width:600px){.solo{font-size:12.5px;padding:6px 8px}}
 </style>
 </head>
 <body><div class="bgfx" aria-hidden="true"></div>
 <header class="top">
 <div class="brand">Builder Cards <span>AWS re:Invent Watch &amp; Build Party</span></div>
-<button id="ppb">Participantes · 0</button>
+<a class="solo" href="practica.html" title="Modo práctica: juega solo, sin panel admin">Jugar solo</a><button id="ppb">Participantes · 0</button>
 </header>
 <main class="deck" id="deck" tabindex="-1">
 
@@ -443,9 +479,9 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 <div class="hwb">
 <div class="hwf"><div class="flowx" id="flowx"></div><p class="note rv" style="--i:5;text-align:center">Ejemplo: la página de esta Watch Party</p></div>
 <div class="ladder">
-<div class="rung rv" style="--i:6"><b>1 · Despegue</b><em>máx. 5 min</em><span>Aprende jugando en equipo</span></div>
-<div class="rung rv" style="--i:7"><b>2 · Constructor</b><em>máx. 7 min</em><span>Duelo entre equipos</span></div>
-<div class="rung rv" style="--i:8"><b>3 · Arquitecto</b><em>máx. 5 min</em><span>Duelo con caos</span></div>
+<div class="rung rv" style="--i:6"><b>1 · Despegue</b><em>máx. 5 min</em><span>Todos a la vez: gana el más rápido</span></div>
+<div class="rung rv" style="--i:7"><b>2 · Constructor</b><em>máx. 7 min</em><span>Carrera por turnos con mercado</span></div>
+<div class="rung rv" style="--i:8"><b>3 · Arquitecto</b><em>máx. 5 min</em><span>La carrera, más una carta de caos</span></div>
 </div>
 </div>
 </div></section>
@@ -464,11 +500,12 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 <span class="tag rv" style="background:var(--l1)">Nivel 1 · Despegue</span>
 <h2 class="rv" style="--i:1">Encuentren las cartas correctas</h2>
 <ol class="steps live" id="st1">
-<li><div><b>Lean el reto</b><span>Sale en la pantalla.</span></div></li>
-<li><div><b>Cada equipo recibe sus cartas</b><span>No todas sirven: hay servicios que confunden y cartas del datacenter viejo.</span></div></li>
-<li><div><b>Ordénenlas en la mesa</b><span>Del usuario a los datos. ¿Atascados? Pidan la pista de colores.</span></div></li>
-<li><div><b>«¡Deploy!»</b><span>El primero en terminar bien gana una carta Well-Architected.</span></div></li>
+<li><div><b>Lean el reto</b><span>Dice qué se necesita, no qué servicios usar.</span></div></li>
+<li><div><b>Cada equipo recibe sus cartas</b><span>La solución y 3 trampas, revueltas.</span></div></li>
+<li><div><b>Elijan, ordenen y expliquen</b><span>Del usuario a los datos. ¿Atascados? Pidan la pista.</span></div></li>
+<li><div><b>«¡Deploy!»</b><span>Si está bien, ganan la ronda. Si no, siguen intentando.</span></div></li>
 </ol>
+<div class="chips pts rv" style="--i:2"><span><b>+2</b> primer Deploy correcto</span><span><b>+1 o +3</b> carta Well-Architected para el ganador</span></div>
 </div>
 <div class="demo" id="d1"></div>
 </div></section>
@@ -478,14 +515,14 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 <section class="slide" data-demo="d2"><div class="in">
 <div class="txt">
 <span class="tag rv" style="background:var(--l2)">Nivel 2 · Constructor</span>
-<h2 class="rv" style="--i:1">Duelo entre equipos</h2>
+<h2 class="rv" style="--i:1">Carrera por turnos</h2>
 <ol class="steps live" id="st2">
-<li><div><b>Cada equipo recibe 5 cartas</b><span>En el centro quedan 5 boca arriba: el mercado.</span></div></li>
-<li><div><b>Por turnos, toman 1 carta</b><span>Del mercado o del mazo. Máximo 7 en la mano.</span></div></li>
-<li><div><b>Bajan cartas y las explican</b><span>Solo cuenta la carta que saben explicar.</span></div></li>
-<li><div><b>«¡Deploy!» y puntos</b><span>Todos los equipos juegan el mismo reto. Gana quien sume más.</span></div></li>
+<li><div><b>5 cartas por equipo</b><span>En el centro: el mercado (5 boca arriba) y el mazo.</span></div></li>
+<li><div><b>En su turno: toman 1 y dejan 1</b><span>Toman del mercado o del mazo y dejan en el mercado 1 que no les sirva.</span></div></li>
+<li><div><b>Bajan a su mesa las que sirven</b><span>Cada carta, explicada en una frase. Si no la explican, vuelve al mercado.</span></div></li>
+<li><div><b>Gana el primer «¡Deploy!» correcto</b><span>Toda la arquitectura en la mesa. Si tiene errores, pierden 1 turno.</span></div></li>
 </ol>
-<div class="chips rv" style="--i:2"><span><b>+1</b> carta correcta</span><span><b>+2</b> completa</span><span><b>+1 o +3</b> carta Well-Architected al primer Deploy</span><span><b style="color:var(--red)">−1</b> no la explican</span><span>Los puntos del equipo son de cada integrante</span></div>
+<div class="chips pts rv" style="--i:2"><span><b>+3</b> y carta Well-Architected: primer Deploy correcto</span><span><b>+2</b> si se acaba el tiempo: el que tenga más cartas correctas</span></div>
 </div>
 <div class="demo" id="d2"></div>
 </div></section>
@@ -497,11 +534,12 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 <span class="tag rv" style="background:var(--l3)">Nivel 3 · Arquitecto</span>
 <h2 class="rv" style="--i:1">Tu arquitectura tiene que sobrevivir</h2>
 <ol class="steps live" id="st3">
-<li><div><b>Igual que el duelo</b><span>Pero con retos más grandes.</span></div></li>
-<li><div><b>Al hacer «¡Deploy!» llega el caos</b><span>Algo se daña en su arquitectura.</span></div></li>
-<li><div><b>30 segundos para salvarla</b><span>Bajen la carta que lo arregla y expliquen por qué.</span></div></li>
-<li><div><b>+2 si sobrevive</b><span>Si no lo arreglan, −1.</span></div></li>
+<li><div><b>Igual que el nivel 2</b><span>Más una pila de rescate boca arriba junto al mazo.</span></div></li>
+<li><div><b>El primer «¡Deploy!» correcto recibe el caos</b><span>Algo se daña en su arquitectura.</span></div></li>
+<li><div><b>30 segundos para salvarla</b><span>Toman de la pila de rescate la carta que lo arregla y explican por qué.</span></div></li>
+<li><div><b>¿No lo arreglan? ¡Robo!</b><span>El primer equipo que diga la carta correcta y por qué se lleva el robo.</span></div></li>
 </ol>
+<div class="chips pts rv" style="--i:2"><span><b>+3</b> y carta Well-Architected: sobreviven al caos</span><span><b>+1</b> Deploy correcto sin sobrevivir</span><span><b>+2</b> robo</span></div>
 </div>
 <div class="demo" id="d3"></div>
 </div></section>
@@ -532,15 +570,17 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 <button class="pri nx" id="next">Siguiente</button>
 </footer>
 
-<div class="modal" id="cz"><div class="chaos"><span class="k">Carta de caos</span><b id="czt"></b><p>Bajen una carta que lo arregle y expliquen por qué.</p><div class="bar30"><i></i></div><div class="left" id="czl">30</div><button class="pri" id="czx">Listo</button></div></div>
+<div class="modal" id="cz"><div class="chaos"><span class="k">Carta de caos · para el equipo que hizo Deploy</span><b id="czt"></b><p id="czp"></p><div class="bar30"><i></i></div><div class="left" id="czl">30</div><div class="czr" id="czr"></div><div class="btns" id="czb"></div></div></div>
 <section class="ctrl" id="ctrl" hidden><div class="cw">
 <h1>Panel admin</h1>
 <p class="sync" id="sync">Conectando…</p>
 <div class="tabs" role="tablist">
 <button class="sel" data-tab="eq" role="tab">Equipos y puntos</button>
-<button data-tab="live" role="tab">Solución en vivo<span class="nw"></span></button>
-<button data-tab="all" role="tab">Todas las soluciones</button>
-<a class="note" href="guia.html" style="align-self:center;color:#fff;margin-left:auto">Guía: 2 cajas y paso a paso</a>
+<button data-tab="live" role="tab">En vivo<span class="nw"></span></button>
+<button data-tab="reglas" role="tab">Reglas y puntos</button>
+<button data-tab="cartas" role="tab">Tus cartas</button>
+<button data-tab="paso" role="tab">Paso a paso</button>
+<button data-tab="all" role="tab">Soluciones</button>
 </div>
 <div class="tabp" data-p="eq">
 <div class="cgrid">
@@ -552,8 +592,35 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 <div class="tabp" data-p="live" hidden>
 <div class="cw" style="gap:16px">
 <div class="livebar"><span class="note">En pantalla:</span><b id="lvSlide">—</b><span class="ntsel" style="margin-left:auto"></span></div>
-<div id="lvReto"><p class="empty">Cuando saques un reto en la presentación, aquí aparece su solución al instante.</p></div>
 <div id="lvChaos"></div>
+<div id="lvPts"></div>
+<div id="lvReto"><p class="empty">Cuando saques un reto en la presentación, aquí aparece su solución al instante.</p></div>
+</div>
+</div>
+<div class="tabp" data-p="reglas" hidden>
+<div class="cw" style="gap:16px">
+<div class="rintro"><b>La idea en una frase:</b> en cada nivel gana el primer equipo que haga «¡Deploy!» con la arquitectura correcta. Lo que cambia es cómo consiguen las cartas.</div>
+<div class="rgrid" id="rgrid"></div>
+<div class="cbox"><h2>Preguntas que te van a hacer</h2><div class="faq" id="faq"></div></div>
+</div>
+</div>
+<div class="tabp" data-p="cartas" hidden>
+<div class="cw" style="gap:16px">
+<div class="cbox"><h2>Organiza tu mazo antes del evento</h2>
+<ol class="nsteps"><li><b>Separa 4 grupos:</b> servicios de AWS, on-premises (trampas), cartas de premio Well-Architected (aparte, boca abajo) y la pila de rescate.</li><li><b>Ordena los servicios por color:</b> un montón por categoría, en orden alfabético. Si tienes bolsitas o ligas, una por color.</li><li><b>Durante el juego:</b> en «En vivo» → «Preparar la mesa» ves qué carta va a cada equipo; búscala por su color.</li><li><b>Después de cada reto:</b> cada carta vuelve a su montón antes de sacar el siguiente.</li></ol></div>
+<div class="piles" id="piles"></div>
+<div class="cbox"><h2>¿Alcanzan las cartas?</h2><p class="note">Cada equipo necesita 1 copia de cada carta de la solución. En el nivel 3 se suma 1 copia para la pila de rescate. Ya están tus cantidades; si contaste distinto, cámbialas (se guarda en este aparato).</p><div class="tscroll"><table class="need"><thead><tr><th>Carta</th><th>Retos</th><th>2 equipos</th><th>3 equipos</th><th>Tengo</th><th>Estado</th></tr></thead><tbody id="needT"></tbody></table></div>
+<h3 class="h3">Retos que alcanzan</h3><div class="rok" id="rok"></div></div>
+<div class="cbox"><h2>Que no se pierdan cartas</h2><div class="cnt"><label>Al abrir<input id="ca" inputmode="numeric"></label><label>Al cerrar<input id="cb" inputmode="numeric"></label><span class="st" id="cst"></span></div><p class="note">Cuenta todas las cartas al empezar y al cerrar, mientras suena la rifa.</p></div>
+</div>
+</div>
+<div class="tabp" data-p="paso" hidden>
+<div class="cw" style="gap:16px">
+<ol class="tl" id="tl"></ol>
+<div class="cgrid">
+<div class="cbox"><h2>La rifa</h2><ol class="nsteps"><li><b>Pad mouse:</b> entre todos los que jugaron. Quien tiene más puntos tiene un poquito más de opciones, sin que se note.</li><li><b>Diadema:</b> entre los integrantes del equipo campeón (o de los empatados).</li><li>Nadie gana dos premios. Si la persona no está, «Sortear otra vez».</li></ol></div>
+<div class="cbox"><h2>Qué decir</h2><div class="say">Al abrir: «Díganme su nombre: todos los que jueguen entran a la rifa del Pad mouse y la diadema.»</div><div class="say">En cada nivel: «Gana el primer equipo que haga ¡Deploy! con todo bien.»</div><div class="say">Al cerrar: «¡Gracias por construir con nosotros!» y recoge las cartas.</div></div>
+</div>
 </div>
 </div>
 <div class="tabp" data-p="all" hidden>
@@ -568,22 +635,13 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 </div></section>
 <div class="modal" id="pp"><div class="pp"><h3>Participantes y equipos</h3><div class="panelHost"></div><button id="ppx">Cerrar</button></div></div>
 <canvas id="cf"></canvas>
+<script src="js/data.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/sync.js"></script>
 <script>
 {
-const C={"compute": ["Cómputo", "#ed7100"], "storage": ["Almacenamiento", "#7aa116"], "db": ["Bases de datos", "#c925d1"], "net": ["Redes", "#8c4fff"], "sec": ["Seguridad", "#dd344c"], "integ": ["Integración", "#e7157b"], "ai": ["IA", "#01a88d"], "analytics": ["Analítica", "#3f48cc"], "mgmt": ["Gestión", "#b0084d"], "media": ["Medios", "#2e73b8"], "onprem": ["On-premises", "#7d8597"]};
-const S={"s3": "storage", "efs": "storage", "ec2": "compute", "lambda": "compute", "asg": "compute", "ecs": "compute", "fargate": "compute", "eks": "compute", "dynamo": "db", "rds": "db", "aurora": "db", "cache": "db", "apigw": "net", "r53": "net", "cf": "net", "elb": "net", "vpc": "net", "sns": "integ", "sqs": "integ", "eb": "integ", "sfn": "integ", "kds": "analytics", "firehose": "analytics", "athena": "analytics", "redshift": "analytics", "opensearch": "analytics", "cw": "mgmt", "cfn": "mgmt", "cdk": "mgmt", "ssm": "mgmt", "wat": "mgmt", "cfm": "mgmt", "marketplace": "mgmt", "codecatalyst": "mgmt", "iam": "sec", "bm": "onprem", "vm": "onprem", "dbserver": "onprem", "san": "onprem", "docstore": "onprem", "netop": "onprem", "dwop": "onprem", "idp": "onprem"};
-const SN={"s3": "Amazon S3", "efs": "Amazon EFS", "ec2": "Amazon EC2", "lambda": "AWS Lambda", "asg": "EC2 Auto Scaling", "ecs": "Amazon ECS", "fargate": "AWS Fargate", "eks": "Amazon EKS", "dynamo": "Amazon DynamoDB", "rds": "Amazon RDS", "aurora": "Amazon Aurora", "cache": "Amazon ElastiCache", "apigw": "Amazon API Gateway", "r53": "Amazon Route 53", "cf": "Amazon CloudFront", "elb": "Elastic Load Balancing", "vpc": "Amazon VPC", "sns": "Amazon SNS", "sqs": "Amazon SQS", "eb": "Amazon EventBridge", "sfn": "AWS Step Functions", "kds": "Kinesis Data Streams", "firehose": "Amazon Data Firehose", "athena": "Amazon Athena", "redshift": "Amazon Redshift", "opensearch": "Amazon OpenSearch Service", "cw": "Amazon CloudWatch", "cfn": "AWS CloudFormation", "cdk": "AWS CDK", "ssm": "AWS Systems Manager", "wat": "Well-Architected Tool", "cfm": "Cloud Financial Management", "marketplace": "AWS Marketplace", "codecatalyst": "Amazon CodeCatalyst", "iam": "AWS IAM", "bm": "Bare metal host", "vm": "Virtual machine", "dbserver": "Database server", "san": "SAN", "docstore": "Document store", "netop": "Networking", "dwop": "Data warehouse", "idp": "Corporate identity provider"};
-const WHY={"Álbum del photobooth": "La foto llega a S3, eso dispara una Lambda que guarda en DynamoDB quién la subió y publica en SNS el aviso al asistente.", "Pedidos sin perder ninguno": "SQS absorbe el pico sin perder pedidos, Lambda los procesa con un rol de IAM que solo puede escribir en su tabla de DynamoDB, y SNS confirma al cliente.", "Servidor del evento con un clic": "CDK permite escribir la infraestructura en TypeScript, la sintetiza en una plantilla de CloudFormation que crea el EC2 con un rol de IAM mínimo, y los logs van a S3.", "Un aviso, tres sistemas": "Patrón fan-out: SNS publica el aviso a varias colas SQS, cada cola se procesa con Lambda a su propio ritmo y el resultado queda en DynamoDB.", "Pedidos de la Expo con recibo": "SQS recibe los pedidos sin perder ninguno, Lambda los procesa con un rol de IAM mínimo, DynamoDB guarda el pedido, S3 el recibo en PDF y SNS confirma al cliente.", "La app de registro se despliega sola": "CDK define todo y CloudFormation lo despliega: EC2 corre la app, Lambda genera los QR, S3 los guarda e IAM da a cada pieza solo lo que necesita.", "Primer día de re:Invent": "Route 53 y CloudFront reciben a todos, el balanceador reparte entre instancias EC2 que Auto Scaling agrega según la demanda, ElastiCache evita golpear la base y Aurora replica entre zonas.", "App en contenedores": "Route 53 apunta al balanceador, ECS orquesta los contenedores sobre Fargate (sin servidores y sin Kubernetes), Aurora replica la base y ElastiCache guarda las sesiones.", "Contador de asistentes en vivo": "Kinesis Data Streams recibe las entradas; una Lambda actualiza el contador en DynamoDB y, en paralelo, Firehose lleva todo a S3 para consultarlo con Athena.", "Migrar el datacenter del evento": "La VPC es la red privada, el balanceador reparte entre EC2 con Auto Scaling (adiós servidor físico), RDS reemplaza la base local y EFS al SAN como disco compartido.", "El backend de re:Invent, todo en código": "CDK y CloudFormation crean todo; Lambda corre la lógica, DynamoDB guarda los datos, S3 los archivos y SNS avisa a los usuarios.", "Una sala, un servidor": "CDK y CloudFormation crean un EC2 por sala; la grabación va a S3, el nuevo objeto dispara una Lambda y esta avisa por SNS.", "Las Vegas se queda sin luz": "Route 53 hace failover a la región viva, CloudFront entrega desde el borde, el balanceador reparte entre EC2, Aurora Global replica la base y S3 replica los archivos.", "Microservicios con Kubernetes": "Route 53 y el balanceador reciben el tráfico, EKS orquesta los microservicios sobre nodos EC2, ElastiCache es la caché compartida y Aurora la base resistente.", "Los datos de todo re:Invent": "Kinesis recibe en vivo, Firehose entrega a S3 (y a OpenSearch para buscar), Athena consulta sobre S3 y Redshift es la bodega para los reportes.", "Flujo de aprobación de patrocinios": "API Gateway recibe la solicitud, EventBridge dispara Step Functions, que coordina los pasos y la espera de aprobación con Lambda, guarda el estado en DynamoDB y avisa por SNS."};
+const {C,S,SN,WHY,R,GS,GR,GX,INV,RESC,X,GCC,ICON}=BCD;
 const LV={1:['Nivel 1 · Despegue','#01a88d'],2:['Nivel 2 · Constructor','#ff9900'],3:['Nivel 3 · Arquitecto','#a166ff']};
-const R=[{"l": 1, "t": "Álbum del photobooth", "s": "Cada foto del photobooth se guarda, una función sin servidores registra en una base clave-valor quién la subió, y a esa persona le llega un aviso de que ya está en el álbum.", "r": ["s3", "lambda", "dynamo", "sns"], "m": 3}, {"l": 1, "t": "Pedidos sin perder ninguno", "s": "En el almuerzo llegan cientos de pedidos de golpe: deben hacer fila sin perderse, procesarse sin administrar servidores con permisos mínimos, guardarse y confirmarse al cliente.", "r": ["sqs", "lambda", "iam", "dynamo", "sns"], "m": 3}, {"l": 1, "t": "Servidor del evento con un clic", "s": "El servidor del evento se describe en TypeScript, se crea idéntico cada vez, tiene solo los permisos que necesita y guarda sus logs en un bucket.", "r": ["cdk", "cfn", "iam", "ec2", "s3"], "m": 3}, {"l": 1, "t": "Un aviso, tres sistemas", "s": "Cuando empieza el keynote, un solo aviso debe llegar a tres sistemas distintos; cada uno lo recibe sin perderlo, lo procesa a su ritmo y guarda el resultado.", "r": ["sns", "sqs", "lambda", "dynamo"], "m": 3}, {"l": 2, "t": "Pedidos de la Expo con recibo", "s": "Los pedidos entran a una cola, una función sin servidores los procesa con permisos mínimos, guarda el pedido en una base clave-valor, deja el recibo en PDF y confirma al cliente.", "r": ["sqs", "lambda", "iam", "dynamo", "s3", "sns"], "m": 3}, {"l": 2, "t": "La app de registro se despliega sola", "s": "Todo en código: un servidor para la app, una función que genera el QR de cada badge, un bucket para guardarlos y permisos mínimos para cada pieza.", "r": ["cdk", "cfn", "iam", "ec2", "lambda", "s3"], "m": 3}, {"l": 2, "t": "Primer día de re:Invent", "s": "60.000 personas entran a la vez por el dominio del evento: el contenido estático sale desde el borde, los servidores crecen solos, las consultas repetidas no tocan la base y la base resiste la caída de una zona.", "r": ["r53", "cf", "elb", "asg", "ec2", "cache", "aurora"], "m": 2}, {"l": 2, "t": "App en contenedores", "s": "La app ya está en contenedores Docker. No quieren administrar servidores ni Kubernetes, necesitan reparto de tráfico, una base relacional con réplicas y una caché para las sesiones.", "r": ["r53", "elb", "ecs", "fargate", "aurora", "cache"], "m": 2}, {"l": 2, "t": "Contador de asistentes en vivo", "s": "Cada entrada a una charla llega como un flujo en tiempo real: hay que actualizar un contador en vivo y, además, guardar todo para consultarlo con SQL al final.", "r": ["kds", "lambda", "dynamo", "firehose", "s3", "athena"], "m": 2}, {"l": 2, "t": "Migrar el datacenter del evento", "s": "El datacenter tiene un servidor físico, una base de datos y un SAN. Todo pasa a AWS en una red privada, con varios servidores que crecen solos y discos compartidos entre ellos.", "r": ["vpc", "elb", "asg", "ec2", "rds", "efs"], "m": 2}, {"l": 3, "t": "El backend de re:Invent, todo en código", "s": "El backend completo vive en código y se despliega solo: funciones sin servidores, una base clave-valor, archivos y avisos a los usuarios.", "r": ["cdk", "cfn", "lambda", "dynamo", "s3", "sns"], "m": 3}, {"l": 3, "t": "Una sala, un servidor", "s": "Cada sala tiene su propio servidor creado desde código; al terminar la charla la grabación queda guardada y eso dispara un aviso automático.", "r": ["cdk", "cfn", "ec2", "s3", "lambda", "sns"], "m": 3}, {"l": 3, "t": "Las Vegas se queda sin luz", "s": "La app debe seguir viva si se cae una región entera: el DNS cambia de región solo, el contenido sale desde el borde, la base se replica entre regiones y los archivos tienen copia.", "r": ["r53", "cf", "elb", "ec2", "aurora", "s3"], "m": 2}, {"l": 3, "t": "Microservicios con Kubernetes", "s": "Registro, agenda y pagos son microservicios en Kubernetes administrado sobre servidores propios, detrás de un dominio, con caché compartida y base relacional que resiste fallas.", "r": ["r53", "elb", "eks", "ec2", "cache", "aurora"], "m": 2}, {"l": 3, "t": "Los datos de todo re:Invent", "s": "Datos de todas las charlas en tiempo real: se guardan baratos, se consultan con SQL al momento, se cargan en una bodega para reportes gigantes y además se pueden buscar por texto.", "r": ["kds", "firehose", "s3", "athena", "redshift", "opensearch"], "m": 2}, {"l": 3, "t": "Flujo de aprobación de patrocinios", "s": "Una API recibe la solicitud de patrocinio; un evento arranca un flujo de varios pasos que espera la aprobación humana, guarda el estado y avisa el resultado.", "r": ["apigw", "eb", "sfn", "lambda", "dynamo", "sns"], "m": 2}];
-const GS={"s3": ["Amazon S3", "storage", "guarda archivos"], "efs": ["Amazon EFS", "storage", "archivos compartidos"], "ec2": ["Amazon EC2", "compute", "servidores"], "lambda": ["AWS Lambda", "compute", "código sin servidores"], "asg": ["EC2 Auto Scaling", "compute", "sube y baja servidores"], "ecs": ["Amazon ECS", "compute", "orquesta contenedores"], "fargate": ["AWS Fargate", "compute", "contenedores sin servidores"], "eks": ["Amazon EKS", "compute", "Kubernetes"], "dynamo": ["Amazon DynamoDB", "db", "base NoSQL"], "rds": ["Amazon RDS", "db", "base relacional"], "aurora": ["Amazon Aurora", "db", "base que no se cae"], "cache": ["Amazon ElastiCache", "db", "caché en memoria"], "apigw": ["Amazon API Gateway", "net", "puerta de la API"], "r53": ["Amazon Route 53", "net", "el dominio"], "cf": ["Amazon CloudFront", "net", "entrega rápido"], "elb": ["Elastic Load Balancing", "net", "reparte el tráfico"], "vpc": ["Amazon VPC", "net", "red privada"], "sns": ["Amazon SNS", "integ", "notificaciones"], "sqs": ["Amazon SQS", "integ", "cola de mensajes"], "eb": ["Amazon EventBridge", "integ", "bus de eventos"], "sfn": ["AWS Step Functions", "integ", "flujos paso a paso"], "kds": ["Kinesis Data Streams", "analytics", "datos en tiempo real"], "firehose": ["Amazon Data Firehose", "analytics", "lleva los datos"], "athena": ["Amazon Athena", "analytics", "SQL sobre S3"], "redshift": ["Amazon Redshift", "analytics", "bodega de datos"], "opensearch": ["Amazon OpenSearch Service", "analytics", "buscador"], "cw": ["Amazon CloudWatch", "mgmt", "métricas y alarmas"], "cfn": ["AWS CloudFormation", "mgmt", "infraestructura como código"], "cdk": ["AWS CDK", "mgmt", "infra en tu lenguaje"], "ssm": ["AWS Systems Manager", "mgmt", "administra servidores"], "wat": ["Well-Architected Tool", "mgmt", "revisa tu arquitectura"], "cfm": ["Cloud Financial Management", "mgmt", "controla costos"], "marketplace": ["AWS Marketplace", "mgmt", "software listo"], "codecatalyst": ["Amazon CodeCatalyst", "mgmt", "equipo de desarrollo"], "iam": ["AWS IAM", "sec", "permisos"], "bm": ["Bare metal host", "onprem", "servidor físico"], "vm": ["Virtual machine", "onprem", "máquina virtual"], "dbserver": ["Database server", "onprem", "base de datos local"], "san": ["SAN", "onprem", "discos del datacenter"], "docstore": ["Document store", "onprem", "documentos locales"], "netop": ["Networking", "onprem", "red del datacenter"], "dwop": ["Data warehouse", "onprem", "bodega local"], "idp": ["Corporate identity provider", "onprem", "login corporativo"]};
-const GR=[{"l": 1, "t": "Álbum del photobooth", "r": ["s3", "lambda", "dynamo", "sns"], "b": ["cw"], "w": "La foto llega a S3, eso dispara una Lambda que guarda en DynamoDB quién la subió y publica en SNS el aviso al asistente.", "x": ["rds", "efs", "ec2", "kds", "athena", "sqs"], "m": 3}, {"l": 1, "t": "Pedidos sin perder ninguno", "r": ["sqs", "lambda", "iam", "dynamo", "sns"], "b": ["cw"], "w": "SQS absorbe el pico sin perder pedidos, Lambda los procesa con un rol de IAM que solo puede escribir en su tabla de DynamoDB, y SNS confirma al cliente.", "x": ["kds", "eb", "rds", "ec2", "sfn", "firehose"], "m": 3}, {"l": 1, "t": "Servidor del evento con un clic", "r": ["cdk", "cfn", "iam", "ec2", "s3"], "b": ["cw"], "w": "CDK permite escribir la infraestructura en TypeScript, la sintetiza en una plantilla de CloudFormation que crea el EC2 con un rol de IAM mínimo, y los logs van a S3.", "x": ["lambda", "efs", "codecatalyst", "marketplace", "wat", "vpc"], "m": 3}, {"l": 1, "t": "Un aviso, tres sistemas", "r": ["sns", "sqs", "lambda", "dynamo"], "b": ["cw"], "w": "Patrón fan-out: SNS publica el aviso a varias colas SQS, cada cola se procesa con Lambda a su propio ritmo y el resultado queda en DynamoDB.", "x": ["eb", "kds", "sfn", "ec2", "rds", "firehose"], "m": 3}, {"l": 2, "t": "Pedidos de la Expo con recibo", "r": ["sqs", "lambda", "iam", "dynamo", "s3", "sns"], "b": ["cw"], "w": "SQS recibe los pedidos sin perder ninguno, Lambda los procesa con un rol de IAM mínimo, DynamoDB guarda el pedido, S3 el recibo en PDF y SNS confirma al cliente.", "x": ["kds", "rds", "eb", "ec2", "efs", "apigw"], "m": 3}, {"l": 2, "t": "La app de registro se despliega sola", "r": ["cdk", "cfn", "iam", "ec2", "lambda", "s3"], "b": ["cw"], "w": "CDK define todo y CloudFormation lo despliega: EC2 corre la app, Lambda genera los QR, S3 los guarda e IAM da a cada pieza solo lo que necesita.", "x": ["codecatalyst", "efs", "vpc", "marketplace", "rds", "dynamo"], "m": 3}, {"l": 2, "t": "Primer día de re:Invent", "r": ["r53", "cf", "elb", "asg", "ec2", "cache", "aurora"], "b": ["cw"], "w": "Route 53 y CloudFront reciben a todos, el balanceador reparte entre instancias EC2 que Auto Scaling agrega según la demanda, ElastiCache evita golpear la base y Aurora replica entre zonas.", "x": ["lambda", "rds", "ecs", "apigw", "vpc", "efs"], "m": 2}, {"l": 2, "t": "App en contenedores", "r": ["r53", "elb", "ecs", "fargate", "aurora", "cache"], "b": ["cw"], "w": "Route 53 apunta al balanceador, ECS orquesta los contenedores sobre Fargate (sin servidores y sin Kubernetes), Aurora replica la base y ElastiCache guarda las sesiones.", "x": ["eks", "ec2", "apigw", "dynamo", "efs", "asg"], "m": 2}, {"l": 2, "t": "Contador de asistentes en vivo", "r": ["kds", "lambda", "dynamo", "firehose", "s3", "athena"], "b": ["cw"], "w": "Kinesis Data Streams recibe las entradas; una Lambda actualiza el contador en DynamoDB y, en paralelo, Firehose lleva todo a S3 para consultarlo con Athena.", "x": ["sqs", "sns", "redshift", "rds", "opensearch", "eb"], "m": 2}, {"l": 2, "t": "Migrar el datacenter del evento", "r": ["vpc", "elb", "asg", "ec2", "rds", "efs"], "b": ["cw"], "w": "La VPC es la red privada, el balanceador reparte entre EC2 con Auto Scaling (adiós servidor físico), RDS reemplaza la base local y EFS al SAN como disco compartido.", "x": ["s3", "dynamo", "aurora", "lambda", "cf", "fargate"], "m": 2}, {"l": 3, "t": "El backend de re:Invent, todo en código", "r": ["cdk", "cfn", "lambda", "dynamo", "s3", "sns"], "b": ["cw"], "w": "CDK y CloudFormation crean todo; Lambda corre la lógica, DynamoDB guarda los datos, S3 los archivos y SNS avisa a los usuarios.", "x": ["ec2", "rds", "apigw", "eb", "sqs", "efs"], "m": 3}, {"l": 3, "t": "Una sala, un servidor", "r": ["cdk", "cfn", "ec2", "s3", "lambda", "sns"], "b": ["cw"], "w": "CDK y CloudFormation crean un EC2 por sala; la grabación va a S3, el nuevo objeto dispara una Lambda y esta avisa por SNS.", "x": ["ecs", "fargate", "efs", "rds", "dynamo", "eb"], "m": 3}, {"l": 3, "t": "Las Vegas se queda sin luz", "r": ["r53", "cf", "elb", "ec2", "aurora", "s3"], "b": ["cw"], "w": "Route 53 hace failover a la región viva, CloudFront entrega desde el borde, el balanceador reparte entre EC2, Aurora Global replica la base y S3 replica los archivos.", "x": ["rds", "cache", "lambda", "vpc", "ecs", "dynamo"], "m": 2}, {"l": 3, "t": "Microservicios con Kubernetes", "r": ["r53", "elb", "eks", "ec2", "cache", "aurora"], "b": ["cw"], "w": "Route 53 y el balanceador reciben el tráfico, EKS orquesta los microservicios sobre nodos EC2, ElastiCache es la caché compartida y Aurora la base resistente.", "x": ["ecs", "fargate", "rds", "dynamo", "lambda", "apigw"], "m": 2}, {"l": 3, "t": "Los datos de todo re:Invent", "r": ["kds", "firehose", "s3", "athena", "redshift", "opensearch"], "b": ["cw"], "w": "Kinesis recibe en vivo, Firehose entrega a S3 (y a OpenSearch para buscar), Athena consulta sobre S3 y Redshift es la bodega para los reportes.", "x": ["sqs", "rds", "dynamo", "lambda", "eb", "cache"], "m": 2}, {"l": 3, "t": "Flujo de aprobación de patrocinios", "r": ["apigw", "eb", "sfn", "lambda", "dynamo", "sns"], "b": ["cw"], "w": "API Gateway recibe la solicitud, EventBridge dispara Step Functions, que coordina los pasos y la espera de aprobación con Lambda, guarda el estado en DynamoDB y avisa por SNS.", "x": ["sqs", "kds", "ec2", "rds", "codecatalyst", "cf"], "m": 2}];
-const GX=[["Se cayó un servidor en plena charla", ["asg"]], ["Todo el mundo entró al mismo tiempo", ["sqs", "asg"]], ["Algo falla y nadie sabe qué", ["cw"]], ["Un pasante tiene permisos de administrador", ["iam"]], ["La factura de AWS se disparó", ["cfm"]], ["Un servidor se configuró a mano y nadie lo puede repetir", ["cfn", "ssm"]], ["Nadie sabe qué servidores están desactualizados", ["ssm", "cw"]]];
-const INV={"s3": 4, "ec2": 8, "marketplace": 2, "efs": 2, "elb": 2, "lambda": 6, "fargate": 2, "ecs": 2, "eks": 2, "sns": 3, "sqs": 3, "eb": 2, "r53": 2, "rds": 2, "aurora": 2, "apigw": 2, "dynamo": 3, "kds": 2, "firehose": 2, "cw": 2, "iam": 3, "athena": 2, "sfn": 2, "cf": 2, "vpc": 2, "cache": 2, "redshift": 2, "codecatalyst": 2, "opensearch": 2, "wat": 2, "cfm": 2, "asg": 2, "cfn": 4, "ssm": 1, "cdk": 4, "bm": 3, "docstore": 1, "netop": 1, "dwop": 2, "san": 1, "idp": 1, "vm": 1, "dbserver": 1};
-const RESC=["asg", "sqs", "cw", "iam", "cfm", "cfn", "ssm"];
-const X=["Se cayó un servidor en plena charla", "Todo el mundo entró al mismo tiempo", "Algo falla y nadie sabe qué", "Un pasante tiene permisos de administrador", "La factura de AWS se disparó", "Un servidor se configuró a mano y nadie lo puede repetir", "Nadie sabe qué servidores están desactualizados"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SP='bc-'+((window.BC&&BC.sala)||'local')+'-';
@@ -594,7 +652,6 @@ const au=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)(
 document.addEventListener('pointerdown',au);
 function tone(f,d,type,v,t0,f2){const a=au();if(!a)return;const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
 const snd={flip:()=>tone(420,.18,'triangle',.14,0,1500),card:()=>tone(1300,.06,'triangle',.07,0,700),tick:()=>tone(1050,.06,'square',.05),start:()=>{tone(660,.12,'sine',.16);tone(990,.2,'sine',.16,.14)},buzz:()=>{tone(150,.8,'sawtooth',.16);tone(156,.8,'sawtooth',.12)},deploy:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.16,i*.1)),alarm:()=>{for(let i=0;i<6;i++)tone(i%2?620:880,.17,'sawtooth',.09,i*.19)},up:()=>tone(900,.14,'sine',.16,0,1500),down:()=>tone(420,.22,'sine',.14,0,180),win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.32,'triangle',.15,i*.12)),roll:()=>tone(200+Math.random()*120,.04,'square',.05)};
-const ICON={onprem:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg>',compute:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>',storage:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 6h16l-2 14H6L4 6z"/><ellipse cx="12" cy="6" rx="8" ry="2.5"/></svg>',db:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>',net:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg>',sec:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg>',integ:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',ai:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2 5.5L19.5 10.5 14 12.5 12 18l-2-5.5L4.5 10.5 10 8.5z"/><path d="M18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',analytics:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>',mgmt:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4" fill="#fff"/></svg>',media:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="#fff"/></svg>'};
 let tcoN=0;const CS={compute:'Cómputo',storage:'Archivos',db:'Datos',net:'Redes',sec:'Seguridad',integ:'Integración',ai:'IA',onprem:'On-prem',analytics:'Analítica',mgmt:'Gestión',media:'Medios'};
 const sc=(n,d,c)=>{const t=(tcoN++%3)+1;return `<div class="sc" style="--cc:${C[c][1]}"><div class="sh"><span>${CS[c]}</span><em>${t}</em></div><div class="si">${ICON[c]}</div><b>${n}</b><small>${d}</small><div class="sf"><span class="tco">TCO +${t}</span></div></div>`};
 $('cats').innerHTML=Object.values(C).slice(0,8).map(c=>`<span><i class="dot" style="background:${c[1]}"></i>${c[0]}</span>`).join('');
@@ -614,42 +671,43 @@ d1:{st:'st1',zones:[['mesa','Las cartas de su equipo'],['arq','Su arquitectura']
 {z:{mesa:['cf','ddb','s3','ec2','bm','ath','san'],arq:['r53']},s:2,m:'«Route 53 conecta el dominio»'},
 {z:{mesa:['ddb','s3','ec2','bm','ath','san'],arq:['r53','cf']},s:2,m:'«CloudFront la entrega rápido»'},
 {z:{mesa:['ddb','ec2','bm','ath','san'],arq:['r53','cf','s3']},s:2,m:'«S3 guarda la página»'},
-{z:{mesa:['ddb','ec2','bm','ath','san'],arq:['r53','cf','s3']},s:3,ban:'¡Deploy!',m:'¡Listos! Gritan «¡Deploy!» antes de que acabe el tiempo.'},
-{z:{mesa:['ddb','ec2','bm','ath','san'],arq:['r53','cf','s3']},s:3,ban:'¡Deploy!',m:'¡Listos! Gritan «¡Deploy!» antes de que acabe el tiempo.'}]},
-d2:{st:'st2',zones:[['mk','Mercado',1],['zd','Zona de despliegue de tu equipo'],['mn','Mano de tu equipo']],fr:[
+{z:{mesa:['ddb','ec2','bm','ath','san'],arq:['r53','cf','s3']},s:3,ban:'¡Deploy!',pts:'+2 y una carta Well-Architected',m:'¡Listos! «¡Deploy!»: si está bien, ganan la ronda.'},
+{z:{mesa:['ddb','ec2','bm','ath','san'],arq:['r53','cf','s3']},s:3,ban:'¡Deploy!',pts:'+2 y una carta Well-Architected',m:'¡Listos! «¡Deploy!»: si está bien, ganan la ronda.'}]},
+d2:{st:'st2',zones:[['mk','Mercado',1],['zd','Mesa de su equipo (la arquitectura)'],['mn','Mano de su equipo']],fr:[
 {z:{mk:[],zd:[],mn:[]},s:0,m:'Reto de ejemplo: «Guardar los puntajes del juego».'},
 {z:{mk:['rds','lam','cf','iam','sqs'],zd:[],mn:['apigw','s3','ecs','cw','sns']},s:0,m:'Cada equipo recibe 5 cartas. En el centro, 5 boca arriba: el mercado.'},
-{z:{mk:['rds','cf','iam','sqs','ddb'],zd:[],mn:['apigw','s3','ecs','cw','sns','lam']},s:1,m:'En su turno, el equipo toma Lambda del mercado. Sale otra del mazo.'},
-{z:{mk:['rds','cf','iam','sqs','ddb'],zd:['apigw'],mn:['s3','ecs','cw','sns','lam']},s:2,m:'Bajan cartas y explican: «API Gateway recibe los puntajes».'},
-{z:{mk:['rds','cf','iam','sqs','ddb'],zd:['apigw','lam'],mn:['s3','ecs','cw','sns']},s:2,m:'«Lambda corre el código»'},
-{z:{mk:['rds','cf','iam','sqs','eb'],zd:['apigw','lam'],mn:['s3','ecs','cw','sns','ddb']},s:1,m:'Los otros equipos juegan su turno… y vuelve el suyo: toman DynamoDB.'},
-{z:{mk:['rds','cf','iam','sqs','eb'],zd:['apigw','lam','ddb'],mn:['s3','ecs','cw','sns']},s:2,m:'«DynamoDB guarda los puntajes»'},
-{z:{mk:['rds','cf','iam','sqs','eb'],zd:['apigw','lam','ddb'],mn:['s3','ecs','cw','sns']},s:3,ban:'¡Deploy!',pts:'+1 +1 +1 +2 +1 = 6 puntos',m:'Completo: «¡Deploy!» y se suman los puntos.'},
-{z:{mk:['rds','cf','iam','sqs','eb'],zd:['apigw','lam','ddb'],mn:['s3','ecs','cw','sns']},s:3,ban:'¡Deploy!',pts:'+1 +1 +1 +2 +1 = 6 puntos',m:'Completo: «¡Deploy!» y se suman los puntos.'}]},
-d3:{st:'st3',zones:[['zd','Zona de despliegue']],fr:[
-{z:{zd:['cf','apigw','lam','ddb']},s:0,m:'Juegan igual que el duelo, con un reto más grande.'},
-{z:{zd:['cf','apigw','lam','ddb']},s:1,ban:'¡Deploy!',m:'Hacen «¡Deploy!»…'},
-{z:{zd:['cf','apigw','lam','ddb']},s:1,ch:'Algo falla y nadie sabe qué',m:'…y llega una carta de caos.'},
-{z:{zd:['cf','apigw','lam','ddb']},s:2,ch:'Algo falla y nadie sabe qué',cd:1,m:'30 segundos para bajar la carta que lo arregla.'},
-{z:{zd:['cf','apigw','lam','ddb','cw']},s:2,ch:'Algo falla y nadie sabe qué',cd:1,m:'«CloudWatch muestra qué está fallando»'},
-{z:{zd:['cf','apigw','lam','ddb','cw']},s:3,ban:'¡Sobrevivió!',pts:'+2 puntos',m:'Si lo arreglan +2. Si no, −1.'},
-{z:{zd:['cf','apigw','lam','ddb','cw']},s:3,ban:'¡Sobrevivió!',pts:'+2 puntos',m:'Si lo arreglan +2. Si no, −1.'}]}};
+{z:{mk:['rds','cf','iam','sqs'],zd:[],mn:['apigw','s3','ecs','cw','sns','lam']},s:1,m:'Su turno: toman Lambda del mercado…'},
+{z:{mk:['rds','cf','iam','sqs','ecs'],zd:[],mn:['apigw','s3','cw','sns','lam']},s:1,m:'…y dejan ECS, que no les sirve.'},
+{z:{mk:['rds','cf','iam','sqs','ecs'],zd:['apigw','lam'],mn:['s3','cw','sns']},s:2,m:'Bajan las que sirven y las explican: «API Gateway recibe los puntajes y Lambda corre el código».'},
+{z:{mk:['rds','cf','iam','sqs','ecs'],zd:['apigw','lam'],mn:['s3','cw','sns','ddb']},s:1,m:'Juegan los otros equipos… y en su siguiente turno sacan DynamoDB del mazo.'},
+{z:{mk:['rds','cf','iam','sqs','ecs'],zd:['apigw','lam','ddb'],mn:['s3','cw','sns']},s:2,m:'«DynamoDB guarda los puntajes»: ¡arquitectura completa!'},
+{z:{mk:['rds','cf','iam','sqs','ecs'],zd:['apigw','lam','ddb'],mn:['s3','cw','sns']},s:3,ban:'¡Deploy!',pts:'+3 y una carta Well-Architected',m:'Son los primeros con todo bien: ganan la ronda.'},
+{z:{mk:['rds','cf','iam','sqs','ecs'],zd:['apigw','lam','ddb'],mn:['s3','cw','sns']},s:3,ban:'¡Deploy!',pts:'+3 y una carta Well-Architected',m:'Son los primeros con todo bien: ganan la ronda.'}]},
+d3:{st:'st3',zones:[['zd','Mesa del equipo que hizo Deploy'],['rs','Pila de rescate']],fr:[
+{z:{zd:['cf','apigw','lam','ddb'],rs:['cw','sqs','iam']},s:0,m:'Juegan igual que el nivel 2, con la pila de rescate a la vista.'},
+{z:{zd:['cf','apigw','lam','ddb'],rs:['cw','sqs','iam']},s:1,ban:'¡Deploy!',m:'El primer equipo hace «¡Deploy!» y está bien…'},
+{z:{zd:['cf','apigw','lam','ddb'],rs:['cw','sqs','iam']},s:1,ch:'Algo falla y nadie sabe qué',m:'…y llega una carta de caos.'},
+{z:{zd:['cf','apigw','lam','ddb'],rs:['cw','sqs','iam']},s:2,ch:'Algo falla y nadie sabe qué',cd:1,m:'30 segundos para tomar de la pila de rescate la carta que lo arregla.'},
+{z:{zd:['cf','apigw','lam','ddb','cw'],rs:['sqs','iam']},s:2,ch:'Algo falla y nadie sabe qué',cd:1,m:'«CloudWatch muestra qué está fallando»'},
+{z:{zd:['cf','apigw','lam','ddb','cw'],rs:['sqs','iam']},s:3,ban:'¡Sobrevivió!',pts:'+3 y una carta Well-Architected',m:'Si lo arreglan: +3. Si no, ¡robo! El primer equipo que diga la carta correcta gana +2.'},
+{z:{zd:['cf','apigw','lam','ddb','cw'],rs:['sqs','iam']},s:3,ban:'¡Sobrevivió!',pts:'+3 y una carta Well-Architected',m:'Si lo arreglan: +3. Si no, ¡robo! El primer equipo que diga la carta correcta gana +2.'}]}};
 const demos={};
 Object.entries(DEM).forEach(([id,cfg])=>{const root=$(id);
 root.innerHTML=`<div class="mat">${cfg.zones.map(z=>{const zone=`<div class="zone"><b>${z[1]}</b><div class="row" data-z="${z[0]}"></div></div>`;return z[2]?`<div class="mrow"><div class="pile"><i></i>Mazo</div>${zone}</div>`:zone}).join('')}<div class="ban"></div></div><p class="cap"></p><button class="rep">Ver otra vez</button>`;
 const ban=root.querySelector('.ban'),cap=root.querySelector('.cap'),lis=[...$(cfg.st).children];
-let i=0,t=null,prev={},pb='',loops=0;
+let i=0,t=null,prev={},pb='',loops=0,quiet=false;
 function show(k){const f=cfg.fr[k];let moved=false;
 cfg.zones.forEach(z=>{const ids=f.z[z[0]]||[],was=prev[z[0]]||[];root.querySelector(`[data-z="${z[0]}"]`).innerHTML=ids.length?ids.map(c=>{const n=!was.includes(c);if(n&&k)moved=true;return `<div class="mc${n?' fly':''}${(f.ok||[]).includes(c)?' ok':''}" style="--cc:${C[K[c][1]][1]}"><i>${ICON[K[c][1]]}</i><span>${K[c][0].replace(/([a-z])([A-Z])/g,'$1<wbr>$2')}</span></div>`}).join(''):'<span class="ph">Vacío</span>';prev[z[0]]=ids.slice()});
 const b=f.ch?`<div class="mch"><span>Carta de caos</span><b>${f.ch}</b>${f.cd?'<i class="b30"><i></i></i>':''}</div>`:f.ban?`<div><b class="dp">${f.ban}</b>${f.pts?`<small>${f.pts}</small>`:''}</div>`:'';
-if(b!==pb){ban.innerHTML=b;if(!loops){if(f.ch&&!pb.includes('mch'))snd.alarm();else if(f.ban)snd.deploy()}pb=b}
+if(b!==pb){ban.innerHTML=b;if(!loops&&!quiet){if(f.ch&&!pb.includes('mch'))snd.alarm();else if(f.ban)snd.deploy()}pb=b}
 if(cap.textContent!==f.m){cap.textContent=f.m;cap.classList.remove('ch');void cap.offsetWidth;cap.classList.add('ch')}
 lis.forEach((li,n)=>li.classList.toggle('act',n===f.s));
-if(moved&&!loops)snd.card()}
-function run(){stop();i=0;prev={};pb='';show(0);t=setInterval(()=>{i++;if(i>=cfg.fr.length){i=0;prev={};loops++}show(i)},2300)}
+if(moved&&!loops&&!quiet)snd.card()}
+function prime(){const keep=Math.min(i,cfg.fr.length-1);quiet=true;root.style.minHeight='';let mx=0;cfg.fr.forEach((f,k)=>{show(k);mx=Math.max(mx,root.offsetHeight)});root.style.minHeight=mx+'px';const kf=cfg.fr[keep].z;prev=Object.fromEntries(cfg.zones.map(z=>[z[0],(kf[z[0]]||[]).slice()]));pb='';ban.innerHTML='';show(keep);if(!t)lis.forEach(li=>li.classList.remove('act'));quiet=false}
+function run(){stop();i=0;prev={};pb='';ban.innerHTML='';show(0);t=setInterval(()=>{i++;if(i>=cfg.fr.length){i=0;prev={};loops++}show(i)},2300)}
 function stop(){clearInterval(t);t=null}
 root.querySelector('.rep').onclick=()=>{loops=0;run()};
-demos[id]={run,stop,reset(){loops=0}};
+demos[id]={run,stop,prime,reset(){loops=0}};
 });
 const TC=['#ffa31a','#2bd4a8','#ff5bd0','#8f6bff','#4fc3ff','#ff6b6b','#c6f432','#ffd84d'];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -719,36 +777,47 @@ const CIRC=2*Math.PI*90;
 document.querySelectorAll('.play').forEach(el=>{
 const l=+el.dataset.l,sec=+el.dataset.sec,pool=R.filter(r=>r.l===l);
 let cur=-1,round=0,left=sec,tk=null,done=false,used=[];
-el.innerHTML=`<div style="position:relative"><div class="flip"><div class="inner"><div class="face back"><div><b>?</b><span>Toca «Sacar reto»</span></div></div><div class="face front"></div></div></div><div class="over"><div><b>¡Tiempo!</b><p class="lead">Manos arriba. A revisar.</p></div></div></div>
+el.innerHTML=`<div style="position:relative"><div class="flip"><div class="inner"><div class="face back"><div><b>?</b><span>Toca «Sacar reto»</span></div></div><div class="face front"></div></div></div><div class="over"><div><b>¡Tiempo!</b><p class="lead"></p></div></div><div class="over chk"><div><b>¡Deploy!</b><p class="lead">Revisen la arquitectura con la solución del panel.</p><div class="btns"><button class="pri okb" data-a="ok">Está bien</button><button data-a="bad">Tiene errores</button></div></div></div></div>
 <div class="ctl"><span class="tag" style="background:${LV[l][1]}">${LV[l][0]}</span><h2>${l===1?'¡A jugar!':l===2?'¡Duelo!':'¡Duelo con caos!'}</h2>
 <div class="ring"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="90"/><circle class="fg" cx="100" cy="100" r="90" stroke-dasharray="${CIRC}" stroke-dashoffset="0"/></svg><div class="tm"><span>${fmt(sec)}</span><small><span class="lg">tiempo máximo</span><span class="sm">máximo</span></small></div></div>
 <div class="btns"><button class="pri" data-a="draw">Sacar reto</button><button data-a="go" disabled>Iniciar</button><button data-a="hint" disabled>${l===1?'Pista':'Pista: arquitectura'}</button><button class="dep" data-a="dep" disabled>¡Deploy!</button><button data-a="sol" disabled>Ver solución</button></div>
 <span class="round">Toca «Sacar reto» para empezar</span>${el.dataset.score?'<div class="score"></div>':''}</div>`;
-const q=s=>el.querySelector(s),flip=q('.flip'),front=q('.front'),ring=q('.ring'),fg=q('.fg'),tm=q('.tm span'),go=q('[data-a=go]'),hb=q('[data-a=hint]'),dep=q('[data-a=dep]'),sb=q('[data-a=sol]'),over=q('.over'),rd=q('.round');
+const q=s=>el.querySelector(s),flip=q('.flip'),front=q('.front'),ring=q('.ring'),fg=q('.fg'),tm=q('.tm span'),go=q('[data-a=go]'),hb=q('[data-a=hint]'),dep=q('[data-a=dep]'),sb=q('[data-a=sol]'),over=q('.over'),chk=q('.chk'),rd=q('.round');let wasRun=false;
+const TUP=l===1?'Nadie hizo Deploy: veamos la solución.':'Gana +2 el equipo con más cartas correctas en su mesa.';q('.over:not(.chk) .lead').textContent=TUP;
+const flash=(b,p)=>{const o=over;o.querySelector('b').textContent=b;o.querySelector('.lead').textContent=p;o.classList.add('on','win');setTimeout(()=>{o.classList.remove('on','win');o.querySelector('b').textContent='¡Tiempo!';o.querySelector('.lead').textContent=TUP},3600)};
 if(el.dataset.score)boards.push(q('.score'));
 const show=()=>{tm.textContent=fmt(left);fg.style.strokeDashoffset=CIRC*(1-left/sec);ring.classList.toggle('warn',left<=10&&!done);ring.classList.toggle('done',done)};
 const stop=()=>{clearInterval(tk);tk=null;ring.classList.remove('run');go.textContent='Seguir'};
-const reset=()=>{clearInterval(tk);tk=null;ring.classList.remove('run');left=sec;done=false;over.classList.remove('on');show();go.textContent='Iniciar'};
+const reset=()=>{clearInterval(tk);tk=null;ring.classList.remove('run');left=sec;done=false;over.classList.remove('on','win');chk.classList.remove('on');show();go.textContent='Iniciar'};
 el.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
 if(a==='draw'){const nt=Math.max(2,game.teams.filter(t=>t.m.length).length||game.teams.length);let ok=pool.map((r,i)=>i).filter(i=>pool[i].m>=nt);if(!ok.length){const mx=Math.max(...pool.map(r=>r.m));ok=pool.map((r,i)=>i).filter(i=>pool[i].m===mx)}let av=ok.filter(i=>!used.includes(i)&&i!==cur);if(!av.length){used=used.filter(i=>!ok.includes(i));av=ok.filter(i=>i!==cur||ok.length===1)}const n=av[Math.floor(Math.random()*av.length)];used.push(n);cur=n;round++;reset();[go,hb,dep].forEach(b=>b.disabled=false);sb.disabled=true;const was=flip.classList.contains('up');flip.classList.remove('up');
-setTimeout(()=>{const r=pool[cur];front.innerHTML=`<div class="bandt" style="background:${LV[l][1]}"><span>Reto ${round}</span><span>${r.r.length} cartas</span></div><div class="bd"><h3>${r.t}</h3><p>${r.s}</p><div class="hint">${l>1?catsHTML(r):''}</div><div class="skel"></div><div class="solp"></div></div>`;flip.classList.add('up');snd.flip();setLive({t:r.t,l:l,round:round,chaos:null});rd.className='round';rd.textContent='Ronda '+round+' · toca «Iniciar» para arrancar el tiempo'},was?380:20)}
+setTimeout(()=>{const r=pool[cur];front.innerHTML=`<div class="bandt" style="background:${LV[l][1]}"><span>Reto ${round}</span><span>${r.r.length} cartas</span></div><div class="bd"><h3>${r.t}</h3><p>${r.s}</p><div class="hint">${l>1?catsHTML(r):''}</div><div class="skel"></div></div>`;flip.classList.add('up');snd.flip();setLive({t:r.t,l:l,round:round,chaos:null});rd.className='round';rd.textContent='Ronda '+round+' · toca «Iniciar» para arrancar el tiempo'},was?380:20)}
 if(a==='hint'&&cur>=0){if(l===1)q('.hint').innerHTML=catsHTML(pool[cur]);else q('.skel').innerHTML=skelHTML(pool[cur]);hb.disabled=true;snd.flip()}
-if(a==='go'){if(done)return;if(tk){stop();return}snd.start();go.textContent='Pausar';ring.classList.add('run');rd.className='round';rd.textContent='Ronda '+round+' · en juego';tk=setInterval(()=>{left--;if(left<=10&&left>0)snd.tick();show();if(left<=0){left=0;clearInterval(tk);tk=null;ring.classList.remove('run');done=true;go.disabled=true;dep.disabled=true;sb.disabled=false;show();snd.buzz();over.classList.add('on');rd.textContent='Se acabó el tiempo';setTimeout(()=>over.classList.remove('on'),4000)}},1000)}
-if(a==='sol'&&cur>=0&&done){const r=pool[cur];q('.solp').innerHTML=`<span class="sl">Posible solución</span><div class="sflow">${r.r.map(k=>`<span class="schip" style="border-left-color:${C[S[k]][1]}">${SN[k]}</span>`).join('<span class="sarr">→</span>')}</div><p class="why">${WHY[r.t]||''}</p>`;sb.disabled=true;snd.flip()}
-if(a==='dep'&&cur>=0&&!done){clearInterval(tk);tk=null;ring.classList.remove('run');done=true;go.disabled=true;dep.disabled=true;sb.disabled=false;show();snd.deploy();rd.className='round yes';rd.textContent='¡Deploy! a los '+fmt(sec-left);burst(70);if(el.dataset.chaos)setTimeout(openChaos,1100)}
+if(a==='go'){if(done)return;if(tk){stop();return}snd.start();go.textContent='Pausar';ring.classList.add('run');rd.className='round';rd.textContent='Ronda '+round+' · en juego';tk=setInterval(()=>{left--;if(left<=10&&left>0)snd.tick();show();if(left<=0){left=0;clearInterval(tk);tk=null;chk.classList.remove('on');ring.classList.remove('run');done=true;go.disabled=true;dep.disabled=true;sb.disabled=false;show();snd.buzz();over.classList.add('on');rd.textContent='Se acabó el tiempo';setTimeout(()=>over.classList.remove('on'),4000)}},1000)}
+if(a==='sol'&&cur>=0&&done){const r=pool[cur];q('.hint').innerHTML='';q('.skel').innerHTML=`<span class="hl sol">Solución</span><div class="slots">${r.r.map((k,i)=>`<span class="slot fill" style="border-color:${C[S[k]][1]};animation-delay:${i*140}ms"><i style="background:${C[S[k]][1]}"></i>${SN[k]}</span>`).join('<span class="sarr">→</span>')}</div><p class="why">${WHY[r.t]||''}</p>`;sb.disabled=true;hb.disabled=true;snd.flip();r.r.forEach((k,i)=>setTimeout(snd.card,i*140))}
+if(a==='dep'&&cur>=0&&!done){wasRun=!!tk;clearInterval(tk);tk=null;ring.classList.remove('run');go.textContent='Seguir';snd.deploy();chk.classList.add('on');rd.className='round';rd.textContent='¡Deploy! a los '+fmt(sec-left)+' · revisando…'}
+if(a==='ok'&&!done){chk.classList.remove('on');done=true;go.disabled=true;dep.disabled=true;sb.disabled=false;show();rd.className='round yes';rd.textContent='¡Deploy correcto! a los '+fmt(sec-left);burst(90);snd.win();if(el.dataset.chaos)setTimeout(openChaos,900);else flash(l===1?'¡Ganan la ronda!':'¡Ganan el duelo!',l===1?'+2 y una carta Well-Architected':'+3 y una carta Well-Architected')}
+if(a==='bad'&&!done){chk.classList.remove('on');snd.down();rd.className='round no';rd.textContent=l===1?'Tiene errores: siguen intentando':'Tiene errores: ese equipo pierde 1 turno';if(wasRun){go.textContent='Iniciar';go.click()}}
 });
 show();
 });
 boards.push($('cscore'));
 let czT=null;
-function openChaos(){const cz=$('cz');cz.classList.remove('on');void cz.offsetWidth;const cxt=X[Math.floor(Math.random()*X.length)];$('czt').textContent=cxt;setLive({chaos:cxt});cz.classList.add('on');snd.alarm();let s=30;$('czl').textContent=s;clearInterval(czT);czT=setInterval(()=>{s--;$('czl').textContent=Math.max(s,0);if(s<=5&&s>0)snd.tick();if(s<=0){clearInterval(czT);snd.buzz()}},1000)}
-$('czx').onclick=()=>{clearInterval(czT);$('cz').classList.remove('on')};
+const CZP='30 segundos: tomen de la pila de rescate la carta que lo arregla y expliquen por qué.';
+const fixHTML=cxt=>{const g=GX.find(x=>x[0]===cxt);return g?`<div class="sflow">${g[1].map(k=>`<span class="schip" style="border-left-color:${C[S[k]][1]}">${SN[k]}</span>`).join('<span class="sarr">o</span>')}</div>`:''};
+let czCur='';
+function czState(st){const cz=$('cz'),r=$('czr'),b=$('czb');cz.classList.toggle('done',st!=='run');
+if(st==='run'){r.innerHTML='';b.innerHTML='<button class="pri okb" data-cz="ok">¡Lo arreglaron!</button><button data-cz="no">No lo arreglaron</button>'}
+if(st==='ok'){r.innerHTML=`<div class="czw"><b>¡Sobrevivió!</b><span>+3 y una carta Well-Architected</span></div>${fixHTML(czCur)}`;b.innerHTML='<button class="pri" data-cz="x">Cerrar</button>';snd.win();burst(160)}
+if(st==='no'){r.innerHTML='<div class="czw robo"><b>¡Robo!</b><span>Los otros equipos: el primero que diga qué carta lo arregla y por qué gana +2. El equipo del Deploy se queda con +1.</span></div>';b.innerHTML='<button class="pri" data-cz="ans">Ver la respuesta</button><button data-cz="x">Cerrar</button>';snd.alarm()}
+if(st==='ans'){r.insertAdjacentHTML('beforeend',fixHTML(czCur));b.innerHTML='<button class="pri" data-cz="x">Cerrar</button>';snd.flip()}}
+function openChaos(){const cz=$('cz');cz.classList.remove('on','late');void cz.offsetWidth;const cxt=X[Math.floor(Math.random()*X.length)];czCur=cxt;$('czt').textContent=cxt;$('czp').textContent=CZP;czState('run');setLive({chaos:cxt});cz.classList.add('on');snd.alarm();let s=30;$('czl').textContent=s;clearInterval(czT);czT=setInterval(()=>{s--;$('czl').textContent=Math.max(s,0);if(s<=5&&s>0)snd.tick();if(s<=0){clearInterval(czT);snd.buzz();$('czp').textContent='¡Tiempo! ¿Lo arreglaron?';cz.classList.add('late')}},1000)}
+$('czb').onclick=e=>{const b=e.target.closest('[data-cz]');if(!b)return;const a=b.dataset.cz;if(a==='x'){clearInterval(czT);$('cz').classList.remove('on','late','done');return}if(a==='ok'||a==='no')clearInterval(czT);czState(a)};
 $('ppb').onclick=()=>{$('pp').classList.add('on');setTimeout(()=>{const i=$('pp').querySelector('input');if(i)i.focus()},50)};
 $('ppx').onclick=()=>$('pp').classList.remove('on');
 $('pp').onclick=e=>{if(e.target.id==='pp')$('pp').classList.remove('on')};
 const SLN=['Portada','Así se juega','Armar equipos','Nivel 1 · explicación','Nivel 1 · juego','Nivel 2 · explicación','Nivel 2 · duelo','Nivel 3 · explicación','Nivel 3 · duelo con caos','Campeones','Rifa'];
 const GLV={1:['Nivel 1 · Despegue','#2bd4a8'],2:['Nivel 2 · Constructor','#ffa31a'],3:['Nivel 3 · Arquitecto','#ff5bd0']};
-const GCC={"compute": "#ed7100", "storage": "#7aa116", "db": "#c925d1", "net": "#8c4fff", "sec": "#dd344c", "integ": "#e7157b", "ai": "#01a88d", "analytics": "#3f48cc", "mgmt": "#b0084d", "media": "#2e73b8", "onprem": "#7d8597"};
 const gchip=(k,cl)=>{const v=GS[k];return v?`<span class="gchip${cl?' '+cl:''}" style="border-left-color:${GCC[v[1]]}">${v[0]}<small>${v[2]}</small></span>`:''};
 let nT=2;try{nT=+localStorage.getItem('bc-nT')||2}catch(e){}
 const TRAPS=['bm','dwop','vm','dbserver','san','docstore','netop','idp','ec2','codecatalyst','marketplace','wat'];
@@ -768,12 +837,60 @@ function drawNT(){document.querySelectorAll('.ntsel').forEach(e=>e.innerHTML='<s
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-nt]');if(!b)return;nT=+b.dataset.nt;try{localStorage.setItem('bc-nT',nT)}catch(x){}drawNT();drawAll();drawLive()});
 function drawAll(){drawNT();$('gfil').innerHTML=[0,1,2,3].map(n=>`<button data-gl="${n}" class="${gl===n?'sel':''}">${n?'Nivel '+n:'Todos'}</button>`).join('');$('ggrid').innerHTML=GR.filter(r=>!gl||r.l===gl).map(r=>gcard(r)).join('');$('gczAll').innerHTML=GX.map(x=>`<div><b>${x[0]}</b><div class="gflow">${x[1].map(k=>gchip(k)).join('')}</div></div>`).join('')}
 drawAll();
+const RULES={
+1:{name:'Todos a la vez',win:'Gana el primer equipo que haga «¡Deploy!» con la arquitectura correcta.',steps:['Lee el reto en voz alta (dice qué se necesita, no qué servicios).','Entrega a cada equipo sus cartas revueltas: la solución y 3 trampas («Preparar la mesa»).','Cada equipo elige las que sirven, las ordena y las explica.','«¡Deploy!»: revisas con «En vivo». Si está bien, ganan; si no, siguen intentando.'],pts:[['Primer Deploy correcto','+2'],['El ganador saca una carta Well-Architected','+1 o +3'],['Deploy con errores','siguen intentando']]},
+2:{name:'Carrera por turnos',win:'Gana el primer equipo que tenga toda la arquitectura en su mesa, bien explicada, y haga «¡Deploy!».',steps:['Cada equipo recibe 5 cartas. En el centro: el mercado (5 boca arriba) y el mazo (boca abajo).','Por turnos, cada equipo toma 1 carta (del mercado o del mazo), baja a su mesa las que sirven y deja en el mercado 1 que no le sirva.','Cada carta que bajan la explican en una frase. Si no saben explicarla, vuelve al mercado.','Cuando creen que está completa: «¡Deploy!». Revisas con «En vivo».'],pts:[['Primer Deploy correcto','+3'],['El ganador saca una carta Well-Architected','+1 o +3'],['Deploy con errores','pierden 1 turno'],['Se acaba el tiempo sin Deploy: el que tenga más cartas correctas en su mesa','+2']]},
+3:{name:'La carrera, más caos',win:'Gana el equipo que hace «¡Deploy!» correcto y sobrevive al caos.',steps:['Igual que el nivel 2, con la pila de rescate boca arriba junto al mazo.','El primer «¡Deploy!» correcto recibe una carta de caos: sale sola en la pantalla.','Ese equipo tiene 30 segundos para tomar de la pila de rescate la carta que lo arregla y explicar por qué.','Si no lo logra: ¡robo! El primer equipo que diga la carta correcta y por qué se lo lleva.'],pts:[['Sobreviven al caos','+3'],['El ganador saca una carta Well-Architected','+1 o +3'],['Deploy correcto, pero no sobreviven','+1'],['Robo: otro equipo dice la carta correcta','+2'],['Se acaba el tiempo sin Deploy: el que tenga más cartas correctas en su mesa','+2']]}};
+const FAQ=[
+['¿Cómo gana un equipo en los niveles 2 y 3?','No gana el que ponga más cartas: gana el primero que tenga <b>toda</b> la arquitectura en su mesa, bien explicada, y diga «¡Deploy!». Solo si se acaba el tiempo y nadie hizo Deploy, gana +2 el que tenga más cartas correctas.'],
+['¿Y si sacan una carta Well-Architected del mazo?','No pasa: las cartas de premio Well-Architected (las de 1 o 3 puntos) <b>no van en el mazo</b>. Las tienes tú, aparte y boca abajo, y solo saca una el equipo que gana la ronda. Si alguna se coló en el mazo, se aparta y roban otra. Ojo: «Well-Architected Tool» es una carta de servicio normal y no da puntos.'],
+['¿Para quién es la carta de caos?','Para el primer equipo que hace «¡Deploy!» correcto en el nivel 3. Tiene 30 segundos para arreglarlo con la pila de rescate.'],
+['¿Y si no arreglan el caos y otro equipo sí?','Es un robo: el primer equipo que diga qué carta lo arregla y por qué gana +2. El equipo del Deploy se queda con +1 por su arquitectura.'],
+['¿Y si el Deploy tiene errores?','En la pantalla toca «Tiene errores» y el tiempo sigue. En el nivel 1 siguen intentando; en los niveles 2 y 3 ese equipo pierde su siguiente turno.'],
+['¿Importa el orden de las cartas?','La solución muestra un orden recomendado, del usuario a los datos. Si las cartas son las correctas y lo explican bien, cuenta aunque el orden cambie un poco.'],
+['¿Qué es la carta bonus?','En cada solución sale CloudWatch como bonus. Si un equipo la agrega y explica para qué sirve, puedes darle +1 extra. Es opcional.'],
+['¿Cómo doy los puntos?','En «Equipos y puntos» (o en la pantalla) toca +1, +2 o +3 en el equipo. Cada punto del equipo se suma a cada integrante.']];
+function drawRules(){$('rgrid').innerHTML=[1,2,3].map(l=>{const r=RULES[l];return `<article class="gsol rcard"><div class="t" style="background:${GLV[l][1]}"><span>${GLV[l][0]}</span><span>${r.name}</span></div><div class="b"><p class="rwin">${r.win}</p><ol class="nsteps">${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol><table class="ptab">${r.pts.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join('')}</table></div></article>`}).join('');
+$('faq').innerHTML=FAQ.map((f,i)=>`<details${i<4?' open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}
+drawRules();
+const ptsBox=l=>{const r=RULES[l];return r?`<div class="cbox lpts"><h2>Cómo dar puntos · ${GLV[l][0]}</h2><p class="rwin">${r.win}</p><table class="ptab">${r.pts.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join('')}</table></div>`:''};
+const TL=[
+['Al llegar','Portada',0,['Mientras la gente llega, pide su nombre y escríbelo en «Equipos y puntos».','Cuenta que cada carta es un servicio de AWS y el color es la categoría. Anuncia la rifa.']],
+['8:12','Así se juega',0,['Explica los 4 pasos con el ejemplo animado.','La idea: en cada nivel gana el primer «¡Deploy!» correcto.']],
+['8:13','¡Armemos los equipos!',1,['Elige 2 o 3 equipos y toca «Armar equipos al azar». Quedan para los tres niveles.']],
+['8:15','Nivel 1 · explicación',0,['La animación marca cada paso. Tú narras.']],
+['8:16–8:25','Nivel 1 · ¡A jugar!',1,['«Sacar reto» → en «En vivo» mira «Preparar la mesa» y reparte → «Iniciar» (máx. 5 min).','«¡Deploy!» → revisa con «En vivo» → «Está bien» o «Tiene errores».','Ganador: +2 y una carta Well-Architected. Luego «Ver solución».']],
+['8:25','Nivel 2 · explicación',0,['La animación muestra un turno: toma 1, baja, deja 1, y el Deploy.']],
+['8:27–8:41','Nivel 2 · ¡Duelo!',1,['Reparte manos y mercado según «Preparar la mesa». El resto, revuelto, es el mazo.','«Sacar reto» → «Iniciar» (máx. 7 min). Turnos en orden.','Primer Deploy correcto: +3 y Well-Architected. Con errores: pierden 1 turno.']],
+['8:41','Nivel 3 · explicación',0,['La animación muestra el Deploy, el caos, la pila de rescate y el robo.']],
+['8:42–8:52','Nivel 3 · ¡Duelo con caos!',1,['Igual que el nivel 2, con la pila de rescate boca arriba.','Al tocar «Está bien» sale el caos solo. «En vivo» te dice qué carta lo arregla.','Sobreviven: +3 y Well-Architected. Si no: +1 y robo (+2 al que lo arregle).']],
+['8:52','Campeones',0,['El ranking por equipos se arma solo.']],
+['8:54–9:00','Rifa',1,['Sortea el Pad mouse y luego la diadema. Mientras, recoge y cuenta las cartas.']]];
+$('tl').innerHTML=TL.map(t=>`<li><time>${t[0]}</time><div class="tlb"><div class="k"><b>${t[1]}</b><span class="pill${t[2]?' g':''}">${t[2]?'Se juega':'Explicas'}</span></div><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></li>`).join('');
+{const cats={};Object.keys(INV).forEach(k=>{const c=S[k];(cats[c]=cats[c]||[]).push(k)});
+const pile=(title,col,keys,note)=>`<div class="pile2" style="--pc:${col}"><div class="pih"><i></i><b>${title}</b><span>${keys.reduce((a,k)=>a+(INV[k]||0),0)} cartas</span></div><div class="gflow">${keys.map(k=>`<span class="gchip" style="border-left-color:${col}">${SN[k]} <em>×${INV[k]}</em></span>`).join('')}</div>${note?`<p class="note">${note}</p>`:''}</div>`;
+$('piles').innerHTML=Object.keys(C).filter(c=>cats[c]&&c!=='onprem').map(c=>pile(C[c][0],C[c][1],cats[c].sort((a,b)=>SN[a].localeCompare(SN[b])))).join('')+(cats.onprem?pile('On-premises (trampas)',C.onprem[1],cats.onprem):'')+pile('Pila de rescate · solo nivel 3','#ff4d6d',RESC,'Aparta 1 de cada una al empezar el nivel 3. En los niveles 1 y 2 van con su color.')+`<div class="pile2" style="--pc:#ff9900"><div class="pih"><i></i><b>Premios Well-Architected</b><span>aparte</span></div><p class="note">Las cartas de 1 o 3 puntos. Boca abajo, contigo. Nunca van en el mazo: solo saca una el equipo que gana la ronda.</p></div>`}
+{const uses={};R.forEach(r=>r.r.forEach(k=>uses[k]=(uses[k]||0)+1));RESC.forEach(k=>uses[k]=uses[k]||0);
+const reqFor=(r,k,t)=>r.r.filter(x=>x===k).length*t+(r.l===3&&RESC.includes(k)?1:0);
+const needOf=(k,t)=>Math.max(RESC.includes(k)?1:0,...R.map(r=>r.r.includes(k)?reqFor(r,k,t):0));
+const order=Object.keys(uses).sort((a,b)=>uses[b]-uses[a]||SN[a].localeCompare(SN[b]));
+const def=()=>Object.fromEntries(Object.entries(INV).map(([k,v])=>[k,String(v)]));
+let cnts;try{cnts=JSON.parse(localStorage.getItem('bcd-cnt2')||'null')||def()}catch(e){cnts=def()}
+const has=k=>cnts[k]===''||cnts[k]==null?null:+cnts[k];
+const stOf=k=>{const h=has(k);if(h===null)return '<span class="st n">Sin contar</span>';const n2=needOf(k,2),n3=needOf(k,3);return h>=n3?'<span class="st g">Alcanza para 3</span>':h>=n2?'<span class="st y">Alcanza para 2</span>':'<span class="st r">Faltan '+(n2-h)+'</span>'};
+const okR=(r,t)=>r.r.every(k=>{const h=has(k);return h!==null&&h>=reqFor(r,k,t)});
+const drawRok=()=>{$('rok').innerHTML=R.map(r=>{const a=okR(r,2),b=okR(r,3);return `<div><b>${r.t}</b><span>Nivel ${r.l} · 2 equipos ${a?'<span class="st g">sí</span>':'<span class="st r">no</span>'} · 3 equipos ${b?'<span class="st g">sí</span>':'<span class="st r">no</span>'}</span></div>`}).join('')};
+$('needT').innerHTML=order.map(k=>`<tr><td>${SN[k]}${RESC.includes(k)?' <span class="pill">rescate</span>':''}</td><td class="c">${uses[k]}</td><td class="c">${needOf(k,2)}</td><td class="c">${needOf(k,3)}</td><td class="c"><input inputmode="numeric" data-k="${k}" value="${has(k)??''}" aria-label="Copias de ${SN[k]}"></td><td data-st="${k}">${stOf(k)}</td></tr>`).join('');drawRok();
+$('needT').addEventListener('input',e=>{const i=e.target;if(!i.dataset.k)return;i.value=i.value.replace(/\D/g,'');cnts[i.dataset.k]=i.value;try{localStorage.setItem('bcd-cnt2',JSON.stringify(cnts))}catch(x){}document.querySelector(`[data-st="${i.dataset.k}"]`).innerHTML=stOf(i.dataset.k);drawRok()});
+const g=k=>{try{return localStorage.getItem('bcd-'+k)||''}catch(e){return ''}};$('ca').value=g('a');$('cb').value=g('b');
+const cnt=()=>{const a=$('ca').value,b=$('cb').value,o=$('cst');o.className='st';if(a===''||b===''){o.textContent='';return}if(+a===+b){o.textContent='Completo';o.classList.add('g')}else{o.textContent=(+a>+b?'Faltan ':'Sobran ')+Math.abs(a-b);o.classList.add('r')}};cnt();
+['ca','cb'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');try{localStorage.setItem('bcd-'+id.slice(1),e.target.value)}catch(x){}cnt()}))}
 let live=store.get('live',{}),lBusy=false,lDirty=false,lastSeen='';
 function saveLive(){store.set('live',live);if(!DB)return;if(lBusy){lDirty=true;return}lBusy=true;DB.doc('state/live').set(JSON.parse(JSON.stringify(live))).catch(()=>{}).finally(()=>{lBusy=false;if(lDirty){lDirty=false;saveLive()}})}
 const setLive=o=>{Object.assign(live,o);saveLive();drawLive()};
 function drawLive(){$('lvSlide').textContent=live.slide!=null&&SLN[live.slide]?SLN[live.slide]:'—';const r=GR.find(x=>x.t===live.t),rs=R.find(x=>x.t===live.t);
 const key=(live.t||'')+'|'+(live.round||'')+'|'+(live.chaos||'');
-$('lvReto').innerHTML=r?gcard(r,true,rs?rs.s:'',live.round):'<p class="empty">Cuando saques un reto en la presentación, aquí aparece su solución al instante.</p>';
+$('lvPts').innerHTML=live.l?ptsBox(live.l):'';$('lvReto').innerHTML=r?gcard(r,true,rs?rs.s:'',live.round):'<p class="empty">Cuando saques un reto en la presentación, aquí aparece su solución al instante.</p>';
 const cx=live.chaos?GX.find(x=>x[0]===live.chaos):null;$('lvChaos').innerHTML=cx?`<div class="gcz"><div class="hot"><b>Caos: ${cx[0]}</b><div class="gflow">${cx[1].map(k=>gchip(k)).join('')}</div></div></div>`:'';
 if(key!==lastSeen&&lastSeen!==''&&document.body.classList.contains('cm')){const t=document.querySelector('[data-tab=live]');if(!t.classList.contains('sel'))t.classList.add('new');snd.card()}lastSeen=key}
 drawLive();
@@ -798,7 +915,7 @@ const deck=$('deck'),slides=[...deck.children];let idx=-1;
 $('dots').innerHTML=slides.map((s,i)=>`<button data-i="${i}" class="${s.classList.contains('g')?'g':''}" aria-label="Diapositiva ${i+1}"></button>`).join('');
 const goTo=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:slides[i].offsetLeft})};
 function mark(){if(!deck.clientWidth)return;const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===idx)return;const old=slides[idx];if(old&&old.dataset.demo)demos[old.dataset.demo].stop();idx=i;const s=slides[i];if(s.scrollTop)s.scrollTo({top:0});slides.forEach((x,k)=>x.classList.toggle('on',k===i));[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('prev').disabled=i===0;$('next').textContent=i===slides.length-1?'Al inicio':'Siguiente';fan(i===0);liftLoop(i===0);if(!document.body.classList.contains('cm'))setLive({slide:i});if(s.dataset.demo){demos[s.dataset.demo].reset();demos[s.dataset.demo].run()}if(s.dataset.rank){drawRank();setTimeout(()=>{snd.win();burst(160)},700)}if(i>0)snd.card()}
-const zMemo={};function fit(i){const sl=slides[i];if(!sl||!deck.clientWidth)return;const c=sl.firstElementChild;if(!c)return;c.style.zoom='';const cs=getComputedStyle(sl),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),avail=sl.clientHeight-pad;
+const zMemo={};function fit(i){const sl=slides[i];if(!sl||!deck.clientWidth)return;const c=sl.firstElementChild;if(!c)return;c.style.zoom='';if(sl.dataset.demo&&demos[sl.dataset.demo])demos[sl.dataset.demo].prime();const cs=getComputedStyle(sl),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),avail=sl.clientHeight-pad;
 c.style.minHeight='0px';const nat=c.getBoundingClientRect().height;c.style.minHeight='';
 const small=innerWidth<600||innerHeight<520,minZ=small?.74:.5;
 let z=1;if(!small&&nat>0&&nat<avail*.92&&sl.clientWidth>=900)z=Math.min(sl.classList.contains('cover')?1.06:1.32,avail/nat*.95);if(z!==1)c.style.zoom=z;
@@ -817,7 +934,7 @@ $('next').onclick=()=>goTo(idx===slides.length-1?0:idx+1);
 let navLock=0;addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key;if(!['ArrowRight','ArrowLeft','PageDown','PageUp',' '].includes(k))return;if(document.body.classList.contains('cm'))return;e.preventDefault();if(e.repeat||Date.now()<navLock)return;navLock=Date.now()+450;goTo(idx+(k==='ArrowLeft'||k==='PageUp'?-1:1))});
 let lastW=0,lastH=0;const ro=new ResizeObserver(()=>{if(!deck.clientWidth)return;goTo(Math.max(idx,0));if(deck.clientWidth!==lastW||deck.clientHeight!==lastH){lastW=deck.clientWidth;lastH=deck.clientHeight;Object.keys(zMemo).forEach(k=>delete zMemo[k]);fitSoon()}});ro.observe(deck);
 renderAll();drawWins();
-function view(){const c=location.hash==='#control';document.body.classList.toggle('cm',c);$('ctrl').hidden=!c;if(!c)requestAnimationFrame(()=>{if(deck.clientWidth)goTo(Math.max(idx,0));mark();fitAll()})}
+function view(){const c=location.hash.startsWith('#control');const tb=c&&document.querySelector(`[data-tab="${location.hash.split('/')[1]||''}"]`);if(tb)tb.click();document.body.classList.toggle('cm',c);$('ctrl').hidden=!c;if(!c)requestAnimationFrame(()=>{if(deck.clientWidth)goTo(Math.max(idx,0));mark();fitAll()})}
 addEventListener('hashchange',view);view();
 const setSync=(t,ok)=>{const e=$('sync');e.textContent=t;e.className='sync'+(ok===true?' ok':ok===false?' bad':'')};
 const offline=!window.BC||!BC.configured?'Modo sin conexión: lo que anotes queda solo en este dispositivo':!BC.sala?'Sin sala: crea o abre una sala para conectar el iPad y el computador':'Sin conexión: lo que anotes queda solo en este dispositivo';
