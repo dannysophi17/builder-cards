@@ -445,7 +445,38 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tl>li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}.tl time{font-family:Unbounded,sans-serif;font-weight:700;font-size:14px;color:var(--or);padding-top:14px}.tlb{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.tlb .k{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tlb ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;line-height:1.4}
 .say{background:rgba(255,255,255,.06);border-left:4px solid var(--or);border-radius:10px;padding:10px 14px;line-height:1.4}
 @media(max-width:600px){.tl>li{grid-template-columns:minmax(0,1fr);gap:4px}.tl time{padding-top:0}.rintro{font-size:15px}.need input{width:46px}}
-#cscore .team{flex:1 1 180px;max-width:220px}#cscore .team .btns{flex-wrap:nowrap}
+#cscore .team{flex:1 1 180px;max-width:220px}
+.cover .in{position:relative;z-index:1}
+.drift{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.drift i{position:absolute;bottom:-90px;width:var(--w);aspect-ratio:5/7;border-radius:8px;border:2px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),transparent);opacity:0;animation:driftUp var(--d) linear var(--dl) infinite}
+.drift i::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:var(--c);opacity:.55;border-radius:6px 6px 0 0}
+@keyframes driftUp{0%{transform:translateY(0) rotate(var(--r));opacity:0}10%{opacity:.35}85%{opacity:.25}100%{transform:translateY(calc(-100vh - 180px)) rotate(calc(var(--r) + 120deg));opacity:0}}
+.start{position:relative;overflow:hidden}
+.start::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out 2s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.fw{cursor:pointer}
+.fw.spin .fl{animation:cardSpin .8s var(--e) both}
+@keyframes cardSpin{0%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-40px) rotateY(180deg) scale(1.1)}100%{transform:translateY(0) rotateY(360deg)}}
+.hud span{animation:badge 4s ease-in-out infinite;animation-delay:calc(var(--b,0)*.5s)}
+@keyframes badge{0%,85%,100%{transform:none}90%{transform:translateY(-4px) rotate(-3deg)}95%{transform:translateY(0) rotate(2deg)}}
+.ttl .w{display:inline-block;animation:wordIn .7s var(--e2) both,wobble 6s ease-in-out infinite;animation-delay:calc(var(--i)*90ms),calc(2s + var(--i)*.25s)}
+@keyframes wordIn{from{opacity:0;transform:translateY(40px) rotate(-6deg) scale(.8)}}
+@keyframes wobble{0%,88%,100%{transform:none}92%{transform:translateY(-6px) rotate(-2deg)}96%{transform:translateY(2px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.drift,.start::after{display:none}.ttl .w,.hud span{animation:none}}
+
+.chead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+body.cm .ctrl h1{font-size:clamp(24px,3vw,34px)}
+body.cm .ctrl{padding-top:clamp(14px,2.4vw,26px)}
+.ctrl .tabs{position:sticky;top:0;z-index:6;background:rgba(36,9,104,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:10px 12px;border:1px solid var(--line);border-radius:18px;margin:0}
+.tabs button.sel{animation:pop .3s both}
+.tabp:not([hidden])>*{animation:up .45s var(--e) both}
+.cside{display:grid;gap:18px;align-content:start;position:sticky;top:84px}
+.lgrid{display:grid;gap:16px;align-items:start}
+.lside{display:grid;gap:14px;align-content:start}
+.lside:has(#lvChaos:empty):has(#lvPts:empty){display:none}
+@media(min-width:1000px){.lgrid{grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr)}.lside{order:2;position:sticky;top:84px}#lvReto{order:1}}
+@media(max-width:760px){.cside{position:static}.score .team{max-width:none!important;flex:1 1 140px!important}.pc{font-size:14px;padding:4px 4px 4px 12px}.pc button{min-height:30px;width:30px}.mems{gap:6px}.ctrl .tabs{border-radius:14px;padding:8px}}
+#cscore .team .btns{flex-wrap:nowrap}
 .solo{margin-left:auto;font-weight:700;font-size:14px;text-decoration:none;color:var(--mut);padding:8px 14px;border-radius:99px;border:1px solid transparent;transition:border-color .2s,color .2s;white-space:nowrap}.solo:hover{color:#fff;border-color:var(--line)}.solo+#ppb{margin-left:0!important}
 @media(max-width:600px){.solo{font-size:12.5px;padding:6px 8px}}
 </style>
@@ -572,8 +603,7 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 
 <div class="modal" id="cz"><div class="chaos"><span class="k">Carta de caos · para el equipo que hizo Deploy</span><b id="czt"></b><p id="czp"></p><div class="bar30"><i></i></div><div class="left" id="czl">30</div><div class="czr" id="czr"></div><div class="btns" id="czb"></div></div></div>
 <section class="ctrl" id="ctrl" hidden><div class="cw">
-<h1>Panel admin</h1>
-<p class="sync" id="sync">Conectando…</p>
+<div class="chead"><h1>Panel admin</h1><p class="sync" id="sync">Conectando…</p></div>
 <div class="tabs" role="tablist">
 <button class="sel" data-tab="eq" role="tab">Equipos y puntos</button>
 <button data-tab="live" role="tab">En vivo<span class="nw"></span></button>
@@ -585,16 +615,15 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 <div class="tabp" data-p="eq">
 <div class="cgrid">
 <div class="cbox"><h2>Participantes y equipos</h2><div class="panelHost"></div></div>
-<div class="cbox"><h2>Puntos</h2><p class="note">Los puntos que le das a un equipo se le suman a cada persona de ese equipo.</p><div class="score" id="cscore"></div><button data-zero="1">Reiniciar puntos</button></div>
+<div class="cside"><div class="cbox"><h2>Puntos</h2><p class="note">Los puntos que le das a un equipo se le suman a cada persona de ese equipo.</p><div class="score" id="cscore"></div><button data-zero="1">Reiniciar puntos</button></div>
+<div class="cbox"><h2>Reiniciar</h2><p class="note">Úsalo después del ensayo o para empezar de cero. Toca dos veces para confirmar.</p><div class="btns" style="justify-content:flex-start"><button data-reset="game" data-label="Reiniciar juego">Reiniciar juego</button><button data-reset="all" data-label="Borrar todo y eliminar la sala">Borrar todo y eliminar la sala</button></div><p class="note">«Reiniciar juego» borra equipos, puntos, el reto en vivo y los ganadores de la rifa, y mantiene los nombres. «Borrar todo y eliminar la sala» borra también los nombres y la sala: después creas una sala nueva y vuelves a copiar los enlaces.</p></div></div>
 </div>
-<div class="cbox" style="margin-top:18px"><h2>Reiniciar</h2><p class="note">Úsalo después del ensayo o para empezar de cero. Toca dos veces para confirmar.</p><div class="btns" style="justify-content:flex-start"><button data-reset="game" data-label="Reiniciar juego">Reiniciar juego</button><button data-reset="all" data-label="Borrar todo y eliminar la sala">Borrar todo y eliminar la sala</button></div><p class="note">«Reiniciar juego» borra equipos, puntos, el reto en vivo y los ganadores de la rifa, y mantiene los nombres. «Borrar todo y eliminar la sala» borra también los nombres y la sala: después creas una sala nueva y vuelves a copiar los enlaces.</p></div>
 </div>
 <div class="tabp" data-p="live" hidden>
 <div class="cw" style="gap:16px">
 <div class="livebar"><span class="note">En pantalla:</span><b id="lvSlide">—</b><span class="ntsel" style="margin-left:auto"></span></div>
-<div id="lvChaos"></div>
-<div id="lvPts"></div>
-<div id="lvReto"><p class="empty">Cuando saques un reto en la presentación, aquí aparece su solución al instante.</p></div>
+<div class="lgrid"><div class="lside"><div id="lvChaos"></div><div id="lvPts"></div></div>
+<div id="lvReto"><p class="empty">Cuando saques un reto en la presentación, aquí aparece su solución al instante.</p></div></div>
 </div>
 </div>
 <div class="tabp" data-p="reglas" hidden>
@@ -912,6 +941,12 @@ function burst(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)retu
 function step(t){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});parts=parts.filter(p=>p.y<cv.height+20);if(parts.length&&t-t0<6000)raf=requestAnimationFrame(step);else{parts=[];raf=0;cx.clearRect(0,0,cv.width,cv.height)}}
 $('party').onclick=()=>{snd.win();burst(180)};
 const deck=$('deck'),slides=[...deck.children];let idx=-1;
+{const dr=document.createElement('div');dr.className='drift';dr.setAttribute('aria-hidden','true');document.querySelector('.cover').appendChild(dr);const cols0=0,cols=['#ed7100','#7aa116','#c925d1','#8c4fff','#dd344c','#e7157b','#01a88d','#3f48cc'];
+dr.innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*7.3+Math.random()*5)%100}%;--w:${26+Math.random()*30}px;--c:${cols[i%cols.length]};--d:${14+Math.random()*12}s;--dl:${-Math.random()*20}s;--r:${-30+Math.random()*60}deg"></i>`).join('');
+document.querySelectorAll('.hud span').forEach((e,i)=>e.style.setProperty('--b',i));
+fanC.forEach(el=>el.addEventListener('click',()=>{el.classList.remove('spin');void el.offsetWidth;el.classList.add('spin');snd.flip();setTimeout(()=>el.classList.remove('spin'),850)}));
+setInterval(()=>{if(idx!==0||document.hidden||document.body.classList.contains('cm'))return;fan(false);snd.card();setTimeout(()=>{if(idx===0){fan(true);setTimeout(snd.card,150)}},650)},9000)}
+
 $('dots').innerHTML=slides.map((s,i)=>`<button data-i="${i}" class="${s.classList.contains('g')?'g':''}" aria-label="Diapositiva ${i+1}"></button>`).join('');
 const goTo=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:slides[i].offsetLeft})};
 function mark(){if(!deck.clientWidth)return;const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===idx)return;const old=slides[idx];if(old&&old.dataset.demo)demos[old.dataset.demo].stop();idx=i;const s=slides[i];if(s.scrollTop)s.scrollTo({top:0});slides.forEach((x,k)=>x.classList.toggle('on',k===i));[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('prev').disabled=i===0;$('next').textContent=i===slides.length-1?'Al inicio':'Siguiente';fan(i===0);liftLoop(i===0);if(!document.body.classList.contains('cm'))setLive({slide:i});if(s.dataset.demo){demos[s.dataset.demo].reset();demos[s.dataset.demo].run()}if(s.dataset.rank){drawRank();setTimeout(()=>{snd.win();burst(160)},700)}if(i>0)snd.card()}
