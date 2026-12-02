@@ -64,6 +64,16 @@ input[type=search]{flex:1;min-width:200px}
 .arr{color:#8a94a5;font-weight:800}
 .why{font-size:15.5px;color:#313844}
 .empty{color:var(--mut);display:none}
+#rescue .chip{background:#fff;color:#16191f}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.bx{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.bx .bk{justify-self:start;font-size:12.5px;font-weight:700;background:var(--mg);color:#fff;padding:3px 10px;border-radius:99px}
+.bx ol{color:#efe9ff;font-size:15.5px}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.chk label{display:flex;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600}
+.chk input{width:22px;height:22px;accent-color:var(--mg);flex:none}
+.chk small{color:var(--mut);font-weight:500}
+.chk label.ok{border-color:#4be3c4}
 .cz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .cz div{background:#fff;color:var(--ink);border:3px solid var(--red);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
 .cz b{font-size:18px}
@@ -95,7 +105,48 @@ ol.plain li{margin:6px 0}
 <p>Para quien dirige el juego. Qué hacer en cada diapositiva, las soluciones de todos los retos y cómo organizar la rifa. Los retos tienen el mismo nombre en la presentación: cuando salga uno, búscalo aquí.</p>
 </div></header>
 <p style="padding:0 max(4vw,16px) 22px;margin:0"><a class="go" href="./#control">Abrir mi panel de participantes y puntos</a> <a class="go alt" href="./">Abrir la presentación</a></p>
-<nav><div class="w"><a href="#paso">Paso a paso</a><a href="#soluciones">Soluciones</a><a href="#caos">Caos</a><a href="#rifa">Rifa</a><a href="#puntos">Puntos y cartas</a></div></nav>
+<nav><div class="w"><a href="#cajas">Las 2 cajas</a><a href="#paso">Paso a paso</a><a href="#soluciones">Soluciones</a><a href="#caos">Caos</a><a href="#rifa">Rifa</a><a href="#puntos">Puntos y cartas</a></div></nav>
+
+<section id="cajas"><div class="w">
+<h2>Las 2 cajas de Builder Cards</h2>
+<p class="note" style="margin:-6px 0 18px;max-width:75ch">Llámalas <b>Caja A</b> y <b>Caja B</b> (pégales un post-it). Con 2 o 3 equipos se juega en una sola mesa. La Caja A es la principal y la Caja B da las copias repetidas, el mazo para robar y la pila de rescate.</p>
+<div class="boxes">
+<div class="bx"><span class="bk">Antes del evento</span><h3>Revisar y separar</h3><ol class="plain">
+<li>Abre las dos cajas y marca abajo, en <b>«Cartas que piden los retos»</b>, cuáles están. Si falta alguna, escríbela con marcador en una carta en blanco.</li>
+<li>De la <b>Caja B</b> separa la <b>pila de rescate</b> (lista abajo) en un sobre o con una liga, marcada «Rescate».</li>
+<li>Cuenta cuántas cartas hay en total en las dos cajas y anótalo en «Que no se pierdan cartas», al final de esta guía.</li>
+<li>Lleva papel, lapiceros y post-its para el nivel 1.</li>
+</ol></div>
+<div class="bx"><span class="bk">Nivel 1 · Despegue</span><h3>Mesa central</h3><ol class="plain">
+<li>Cuando salga el reto, busca en el panel admin («Solución en vivo») su solución y sus cartas trampa.</li>
+<li>Saca esas cartas de la <b>Caja A</b> y ponlas boca arriba en la mesa central, mezcladas.</li>
+<li>Los equipos escriben la respuesta en papel. El primero en hacer «¡Deploy!» la arma con esas cartas.</li>
+<li>Al terminar la ronda, devuelve esas cartas a la Caja A.</li>
+</ol></div>
+<div class="bx"><span class="bk">Nivel 2 · Constructor</span><h3>Duelo en una mesa</h3><ol class="plain">
+<li>En el panel elige <b>2 o 3 equipos</b> y mira «Preparar la mesa» del reto que salió.</li>
+<li>Saca de la <b>Caja A</b> la mano de cada equipo (5 cartas) y el mercado (5 cartas boca arriba).</li>
+<li>Si una carta se repite entre equipos o con el mercado, saca la copia de la <b>Caja B</b>.</li>
+<li>Todo lo que sobra de las dos cajas, menos la pila de rescate, se revuelve y es el <b>mazo para robar</b>. Ahí están las otras copias que cada equipo necesita.</li>
+</ol></div>
+<div class="bx"><span class="bk">Nivel 3 · Arquitecto</span><h3>Duelo con caos</h3><ol class="plain">
+<li>Igual que el nivel 2, con el reto de nivel 3.</li>
+<li>Pon la <b>pila de rescate</b> boca arriba al lado del mazo.</li>
+<li>Cuando salga la carta de caos, el equipo toma de esa pila la carta que lo arregla (en el panel sale cuál sirve) y la explica.</li>
+<li>Al terminar, la carta de rescate vuelve a su pila.</li>
+</ol></div>
+<div class="bx"><span class="bk">Al cerrar · 8:55</span><h3>Recoger y contar</h3><ol class="plain">
+<li>Junta todas las cartas de la mesa, el mazo para robar y la pila de rescate.</li>
+<li>Repártelas en las dos cajas (son iguales, no importa cuál va en cuál) y cuenta el total.</li>
+<li>Compara con el número del inicio. Si falta alguna, revisa bajo la mesa y en las manos de los equipos antes de que se vayan.</li>
+</ol></div>
+</div>
+<h3 style="margin:28px 0 10px">Pila de rescate (de la Caja B)</h3>
+<div class="flow" id="rescue"></div>
+<h3 style="margin:28px 0 6px">Cartas que piden los retos</h3>
+<p class="note" style="margin:0 0 12px">Marca las que encontraste en las cajas. Se guarda en este aparato. Entre paréntesis, en cuántos retos sale.</p>
+<div class="chk" id="chkCards"></div>
+</div></section>
 
 <section id="paso"><div class="w">
 <h2>Paso a paso de la presentación</h2>
@@ -222,6 +273,14 @@ const st={get(k){try{return localStorage.getItem('bcd-'+k)||''}catch(e){return '
 $('ca').value=st.get('a');$('cb').value=st.get('b');
 function cnt(){const a=$('ca').value,b=$('cb').value,o=$('cst');o.className='st';if(a===''||b===''){o.textContent='';return}if(+a===+b){o.textContent='Completo';o.classList.add('ok')}else{o.textContent=(+a>+b?'Faltan ':'Sobran ')+Math.abs(a-b);o.classList.add('bad')}}
 ['ca','cb'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');st.set(id.slice(1),e.target.value);cnt()}));
+const RESC=['backup','cw','shield','waf','cognito','iam','kms','elb','asg','cf','cache','sqs','rds'];
+$('rescue').innerHTML=RESC.map(k=>chip(k)).join('');
+const need={};R.forEach(r=>r.r.forEach(k=>need[k]=(need[k]||0)+1));
+const order=Object.keys(need).sort((a,b)=>need[b]-need[a]||S[a][0].localeCompare(S[b][0]));
+let have={};try{have=JSON.parse(localStorage.getItem('bcd-have')||'{}')}catch(e){}
+function drawChk(){$('chkCards').innerHTML=order.map(k=>`<label class="${have[k]?'ok':''}"><input type="checkbox" data-k="${k}" ${have[k]?'checked':''}><span>${S[k][0]} <small>(${need[k]})</small></span></label>`).join('')}
+drawChk();
+$('chkCards').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;have[k]=e.target.checked;try{localStorage.setItem('bcd-have',JSON.stringify(have))}catch(x){}drawChk()});
 draw();cnt();
 }
 </script>
