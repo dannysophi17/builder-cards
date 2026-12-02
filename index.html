@@ -277,6 +277,13 @@ button:not(:disabled):active{transform:translateY(0) scale(.97)}
 .gchip.tr{background:#fff;border:1px solid #d6dbe3;border-left:6px solid;opacity:.75}
 .garr{color:#8a94a5;font-weight:800}
 .gwhy{font-size:15.5px;color:#313844}
+.gset{display:grid;gap:8px;border-top:2px dashed #e2e5ea;padding-top:12px;margin-top:4px}
+.gsr{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}
+.gsr>b{font-size:14px;align-self:start;padding-top:4px}
+.gset .gchip small{display:none}.gset .gchip{font-size:13px;padding:4px 8px 4px 9px;border-left-width:5px}.gset .gflow{gap:5px}.gsr{padding:6px 0;border-bottom:1px solid #eef0f3}
+.gnote{font-size:13.5px;color:#5b6575}
+.ntsel{display:flex;gap:6px;align-items:center}.ntsel button{min-height:38px;padding:0 14px}.ntsel button.sel{background:var(--or);border-color:var(--or);color:#fff}
+@media(max-width:560px){.gsr{grid-template-columns:minmax(0,1fr);gap:4px}}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px}
 .gcz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .gcz>div{background:#fff;color:var(--ink);border:3px solid var(--red);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
@@ -543,14 +550,14 @@ h1{font-size:26px}h2{font-size:19px}.lead{font-size:13.5px;line-height:1.4}.txt{
 </div>
 <div class="tabp" data-p="live" hidden>
 <div class="cw" style="gap:16px">
-<div class="livebar"><span class="note">En pantalla:</span><b id="lvSlide">—</b></div>
+<div class="livebar"><span class="note">En pantalla:</span><b id="lvSlide">—</b><span class="ntsel" style="margin-left:auto"></span></div>
 <div id="lvReto"><p class="empty">Cuando saques un reto en la presentación, aquí aparece su solución al instante.</p></div>
 <div id="lvChaos"></div>
 </div>
 </div>
 <div class="tabp" data-p="all" hidden>
 <div class="cw" style="gap:16px">
-<div class="gfil" id="gfil"></div>
+<div class="livebar"><div class="gfil" id="gfil"></div><span class="ntsel" style="margin-left:auto"></span></div>
 <div class="ggrid" id="ggrid"></div>
 <h2 style="font-size:22px;margin-top:8px">Cartas de caos y cómo se arreglan</h2>
 <div class="gcz" id="gczAll"></div>
@@ -768,9 +775,18 @@ const SLN=['Portada','Así se juega','Armar equipos','Nivel 1 · explicación','
 const GLV={1:['Nivel 1 · Despegue','#2bd4a8'],2:['Nivel 2 · Constructor','#ffa31a'],3:['Nivel 3 · Arquitecto','#ff5bd0']};
 const GCC={compute:'#ed7100',storage:'#7aa116',db:'#c925d1',net:'#8c4fff',sec:'#dd344c',integ:'#e7157b',ai:'#01a88d',analytics:'#3f48cc',mgmt:'#b0084d',media:'#2e73b8'};
 const gchip=(k,cl)=>{const v=GS[k];return v?`<span class="gchip${cl?' '+cl:''}" style="border-left-color:${GCC[v[1]]}">${v[0]}<small>${v[2]}</small></span>`:''};
-const gcard=(r,live,story,round)=>`<article class="gsol${live?' live':''}"><div class="t" style="background:${GLV[r.l][1]}"><span>${GLV[r.l][0]}${round?' · Reto '+round:''}</span><span>${r.r.length} cartas</span></div><div class="b"><h3>${r.t}</h3>${story?`<p class="story">${story}</p>`:''}<p class="glbl">Solución, en orden</p><div class="gflow">${r.r.map(k=>gchip(k)).join('<span class="garr">→</span>')}</div><p class="glbl">Bonus</p><div class="gflow">${r.b.map(k=>gchip(k,'bn')).join('')}</div>${r.x?`<p class="glbl">Cartas trampa para la mesa</p><div class="gflow">${r.x.map(k=>gchip(k,'tr')).join('')}</div>`:''}<p class="gwhy">${r.w}</p></div></article>`;
+let nT=2;try{nT=+localStorage.getItem('bc-nT')||2}catch(e){}
+const DPOOL=['ec2','rds','s3','lambda','dynamo','sqs','sns','cf','r53','iam','cw','kinesis','athena','eb','cognito','elb','cache','backup','waf','apigw'];
+function setupOf(r){const sol=r.r,n=sol.length,ri=GR.indexOf(r);const pool=DPOOL.filter(k=>!sol.includes(k)&&!r.b.includes(k));let d=0;const nextD=()=>pool[(ri*3+d++)%pool.length];
+const hands=[];for(let t=0;t<nT;t++){const h=[sol[t%n],sol[(t+2)%n]];while(h.length<5){const x=nextD();if(!h.includes(x))h.push(x)}hands.push(h)}
+const used=new Set(hands.flatMap(h=>h.filter(k=>sol.includes(k))));const mk=sol.filter(k=>!used.has(k)).concat(r.b);let g=0;while(mk.length<5&&g++<40){const x=nextD();if(!mk.includes(x))mk.push(x)}
+return{hands,mk:mk.slice(0,5)}}
+const setupHTML=r=>{if(r.l<2)return '';const st=setupOf(r);return `<div class="gset"><p class="glbl">Preparar la mesa · ${nT} equipos</p>${st.hands.map((h,i)=>`<div class="gsr"><b>Equipo ${i+1}</b><div class="gflow">${h.map(k=>gchip(k,r.r.includes(k)?'':'tr')).join('')}</div></div>`).join('')}<div class="gsr"><b>Mercado</b><div class="gflow">${st.mk.map(k=>gchip(k,r.r.includes(k)?'':'tr')).join('')}</div></div><p class="gnote">Las cartas resaltadas son de la solución. Si una carta se repite entre equipos, sácala del segundo mazo. Las demás cartas de los dos mazos, revueltas, forman el mazo para robar: ahí están las otras copias que necesitan.${r.l===3?' Deja aparte la pila de rescate para el caos.':''}</p></div>`};
+const gcard=(r,live,story,round)=>`<article class="gsol${live?' live':''}"><div class="t" style="background:${GLV[r.l][1]}"><span>${GLV[r.l][0]}${round?' · Reto '+round:''}</span><span>${r.r.length} cartas</span></div><div class="b"><h3>${r.t}</h3>${story?`<p class="story">${story}</p>`:''}<p class="glbl">Solución, en orden</p><div class="gflow">${r.r.map(k=>gchip(k)).join('<span class="garr">→</span>')}</div><p class="glbl">Bonus</p><div class="gflow">${r.b.map(k=>gchip(k,'bn')).join('')}</div>${r.x?`<p class="glbl">Cartas trampa para la mesa</p><div class="gflow">${r.x.map(k=>gchip(k,'tr')).join('')}</div>`:''}<p class="gwhy">${r.w}</p>${setupHTML(r)}</div></article>`;
 let gl=0;
-function drawAll(){$('gfil').innerHTML=[0,1,2,3].map(n=>`<button data-gl="${n}" class="${gl===n?'sel':''}">${n?'Nivel '+n:'Todos'}</button>`).join('');$('ggrid').innerHTML=GR.filter(r=>!gl||r.l===gl).map(r=>gcard(r)).join('');$('gczAll').innerHTML=GX.map(x=>`<div><b>${x[0]}</b><div class="gflow">${x[1].map(k=>gchip(k)).join('')}</div></div>`).join('')}
+function drawNT(){document.querySelectorAll('.ntsel').forEach(e=>e.innerHTML='<span class="note">Equipos por mesa:</span> '+[2,3].map(n=>`<button data-nt="${n}" class="${nT===n?'sel':''}">${n}</button>`).join(' '))}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-nt]');if(!b)return;nT=+b.dataset.nt;try{localStorage.setItem('bc-nT',nT)}catch(x){}drawNT();drawAll();drawLive()});
+function drawAll(){drawNT();$('gfil').innerHTML=[0,1,2,3].map(n=>`<button data-gl="${n}" class="${gl===n?'sel':''}">${n?'Nivel '+n:'Todos'}</button>`).join('');$('ggrid').innerHTML=GR.filter(r=>!gl||r.l===gl).map(r=>gcard(r)).join('');$('gczAll').innerHTML=GX.map(x=>`<div><b>${x[0]}</b><div class="gflow">${x[1].map(k=>gchip(k)).join('')}</div></div>`).join('')}
 drawAll();
 let live=store.get('live',{}),lBusy=false,lDirty=false,lastSeen='';
 function saveLive(){store.set('live',live);if(!DB)return;if(lBusy){lDirty=true;return}lBusy=true;DB.doc('state/live').set(JSON.parse(JSON.stringify(live))).catch(()=>{}).finally(()=>{lBusy=false;if(lDirty){lDirty=false;saveLive()}})}
