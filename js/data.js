@@ -8,7 +8,12 @@
  *   RETOS     → los retos de cada nivel (l = nivel, t = título, s = historia,
  *               r = solución en orden, b = bonus, w = por qué, x = trampas)
  *   CHAOS     → cartas de caos del nivel 3 y qué carta las arregla
+ *   EXPERT_*  → nivel 4 «Experto», solo para el modo práctica: servicios,
+ *               retos, caos y pila de rescate que no están en el mazo físico
+ *   LEVELS    → nombre, color y tiempo máximo (segundos) de cada nivel
+ *   ICON      → ícono SVG de cada categoría
  * La presentación, el panel admin y el modo práctica leen todo de aquí.
+ * Las claves cortas (s3, lambda, apigw…) se usan en todas las listas.
  * Cuántos equipos alcanza cada reto se calcula solo con INVENTORY.
  */
 (function(){

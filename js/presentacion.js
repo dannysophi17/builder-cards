@@ -1,3 +1,27 @@
+/*
+ * Builder Cards · Presentación y panel admin
+ * ------------------------------------------------------------------
+ * Este archivo controla index.html:
+ *   - El mazo de diapositivas (portada, explicación de cada nivel, rondas,
+ *     campeones y rifa).
+ *   - El panel admin (index.html#control) para el iPad o el celular.
+ *   - La sincronización en vivo entre dispositivos con Firebase (opcional).
+ *
+ * Todo vive dentro de un bloque { } para no crear variables globales.
+ * Las secciones están marcadas con encabezados como el de arriba; busca
+ * «====» para saltar entre ellas.
+ */
+  /* ================================================================
+   * Datos del juego
+   * Todo viene de js/data.js (objeto global BCD). Nombres cortos:
+   *   C   categorías {clave: [nombre, color]}   S  servicio → categoría
+   *   SN  servicio → nombre                      R/GR retos (son la misma lista)
+   *   GS  servicio → [nombre, categoría, descripción]
+   *   GX  cartas de caos [[problema, [arreglos]]]  X  solo los textos del caos
+   *   INV copias físicas de cada carta           RESC pila de rescate del nivel 3
+   *   WHY por qué funciona cada solución          GCC categoría → color
+   *   LV  nombre y color de cada nivel en la presentación
+   * ============================================================== */
 {
   const { C, S, SN, WHY, R, GS, GR, GX, INV, RESC, X, GCC, ICON } = BCD;
   const LV = {
@@ -5,6 +29,11 @@
     2: ["Nivel 2 · Constructor", "#ff9900"],
     3: ["Nivel 3 · Arquitecto", "#a166ff"],
   };
+  /* ================================================================
+   * Utilidades y almacenamiento local
+   * `store` guarda en localStorage con un prefijo por sala (bc-<sala>-), así
+   * dos salas en el mismo navegador no se mezclan.
+   * ============================================================== */
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
     String(s).replace(
@@ -32,6 +61,10 @@
       .filter((k) => k.startsWith("bcp-"))
       .forEach((k) => localStorage.removeItem(k));
   } catch (e) {}
+  /* ================================================================
+   * Sonidos
+   * Sintetizados con WebAudio (sin archivos). `snd.flip()`, `snd.deploy()`, etc.
+   * ============================================================== */
   let ac = null;
   const au = () => {
     try {
@@ -41,6 +74,7 @@
     return ac;
   };
   document.addEventListener("pointerdown", au);
+  /** Toca un tono: frecuencia, duración, onda, volumen, retraso y frecuencia final. */
   function tone(f, d, type, v, t0, f2) {
     const a = au();
     if (!a) return;
@@ -79,6 +113,11 @@
       [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.32, "triangle", 0.15, i * 0.12)),
     roll: () => tone(200 + Math.random() * 120, 0.04, "square", 0.05),
   };
+  /* ================================================================
+   * Portada: cartas en abanico
+   * `sc()` dibuja una carta de servicio. `fan(true)` abre el abanico y
+   * `liftLoop` levanta una carta al azar cada pocos segundos.
+   * ============================================================== */
   let tcoN = 0;
   const CS = {
     compute: "Cómputo",
@@ -156,6 +195,13 @@
     });
   }
   fan(false);
+  /* ================================================================
+   * Animaciones de explicación (niveles 1, 2 y 3)
+   * Cada demo es una lista de cuadros (DEM.d1, d2, d3). Cada cuadro dice qué
+   * cartas hay en cada zona (z), qué paso se resalta (s), el texto (m) y, si
+   * hace falta, un letrero (ban), puntos (pts) o una carta de caos (ch).
+   * `prime()` mide el cuadro más alto para que la diapositiva no cambie de tamaño.
+   * ============================================================== */
   $("flowx").innerHTML =
     `<div class="user rv" style="--i:2">Usuario</div><span class="arrow"></span>${sc("Route 53", "El dominio", "net")}<span class="arrow"></span>${sc("CloudFront", "Entrega rápido", "net")}<span class="arrow"></span>${sc("S3", "Guarda la página", "storage")}`;
   const K = {
@@ -451,6 +497,13 @@
       },
     };
   });
+  /* ================================================================
+   * Participantes, equipos y puntos
+   * Estado: `people` (personas con su equipo t), `names` (nombres de equipos),
+   * `ptsT` (puntos por equipo) y `ptsP` (puntos por persona). `derive()` arma
+   * `game.teams`. Con Firebase, cada cambio se escribe en Firestore y llega a
+   * los demás dispositivos por onSnapshot (más abajo, en «Conexión»).
+   * ============================================================== */
   const TC = ["#ffa31a", "#2bd4a8", "#ff5bd0", "#8f6bff", "#4fc3ff", "#ff6b6b", "#c6f432", "#ffd84d"];
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const PANEL = `<div class="salaHost"></div><p class="note ptot"></p><form class="pform"><input placeholder="Nombre del participante" aria-label="Nombre del participante" autocomplete="off" enterkeyhint="done"><button class="pri">Agregar</button></form><div class="tcount"><span>Equipos</span><button data-tc="-1" aria-label="Menos equipos">−</button><b class="tcn">2</b><button data-tc="1" aria-label="Más equipos">+</button><button class="pri" data-shuffle="1">Armar equipos al azar</button></div><div class="groups"></div>`;
@@ -514,6 +567,7 @@
     nDirty = false,
     nameT = null;
   let game = { teams: [], pts: {} };
+  /** Recalcula `game.teams` (nombre, puntos y miembros de cada equipo). */
   function derive() {
     game.teams = names.map((n, i) => ({
       n,
@@ -543,6 +597,7 @@
       })
       .join("");
   let teamCount = -1;
+  /** Dibuja los marcadores de puntos (presentación y panel). `bump` anima un equipo. */
   function renderBoards(bump) {
     if (game.teams.length !== teamCount) {
       teamCount = game.teams.length;
@@ -568,6 +623,7 @@
     const h = teamHTML(bump);
     boards.forEach((el) => (el.innerHTML = h));
   }
+  /** Dibuja las personas agrupadas por equipo. */
   function renderGroups() {
     const free = people.filter((p) => !(p.t >= 0 && p.t < names.length));
     const chip = (id) => {
@@ -631,6 +687,7 @@
         }
       });
   }
+  /** Suma `d` puntos al equipo `i` y a cada una de sus personas. */
   function addPts(i, d) {
     const t = game.teams[i];
     if (!t) return;
@@ -646,6 +703,7 @@
         .catch(() => {});
     }
   }
+  /** Reparte a todas las personas al azar entre los equipos. */
   function shuffle() {
     const ids = people.map((p) => p.id);
     for (let i = ids.length - 1; i > 0; i--) {
@@ -678,6 +736,7 @@
       el.style.animation = `pop .45s ${i * 90}ms both`;
     });
   }
+  /** Agrega una persona (si el nombre se repite, le pone un número). */
   function addPerson(v) {
     v = v.trim().replace(/\s+/g, " ").slice(0, 60);
     if (!v) return;
@@ -787,6 +846,10 @@
     i.value = "";
     i.focus();
   });
+  /* ================================================================
+   * Campeones
+   * `champs()` devuelve el equipo o los equipos con más puntos.
+   * ============================================================== */
   function champs() {
     const mx = Math.max(...game.teams.map((t) => t.p));
     return mx > 0 ? game.teams.filter((t) => t.p === mx) : [];
@@ -815,6 +878,12 @@
       ),
     );
   }
+  /* ================================================================
+   * Rondas de juego (diapositivas .play)
+   * Cada diapositiva de juego tiene: sacar reto, iniciar/pausar el reloj, pista,
+   * «¡Deploy!» (que pide confirmar «Está bien» o «Tiene errores») y ver solución.
+   * Al sacar un reto se publica en `live` para que el panel muestre la solución.
+   * ============================================================== */
   const catsHTML = (r) => {
     const n = {};
     r.r.forEach((k) => {
@@ -1040,6 +1109,11 @@
     });
     show();
   });
+  /* ================================================================
+   * Carta de caos (nivel 3)
+   * `openChaos()` saca un problema al azar con 30 segundos. `czState()` cambia
+   * entre: en juego, sobrevivió, robo y respuesta.
+   * ============================================================== */
   boards.push($("cscore"));
   let czT = null;
   const CZP = "30 segundos: tomen de la pila de rescate la carta que lo arregla y expliquen por qué.";
@@ -1129,6 +1203,12 @@
   $("pp").onclick = (e) => {
     if (e.target.id === "pp") $("pp").classList.remove("on");
   };
+  /* ================================================================
+   * Panel admin: soluciones y «Preparar la mesa»
+   * `setupOf(reto)` reparte las cartas físicas para 2 o 3 equipos sin pasarse de
+   * las copias de INV: nivel 1 = solución + trampas; niveles 2 y 3 = manos de 5,
+   * mercado y (nivel 3) pila de rescate.
+   * ============================================================== */
   const SLN = [
     "Portada",
     "Así se juega",
@@ -1191,6 +1271,7 @@
     "eks",
     "ecs",
   ];
+  /** Qué cartas físicas recibe cada equipo, el mercado y el rescate para un reto. */
   function setupOf(r) {
     const sol = r.r,
       n = sol.length,
@@ -1303,6 +1384,9 @@
     ).join("");
   }
   drawAll();
+  /* ================================================================
+   * Panel admin: reglas, preguntas frecuentes, paso a paso y tus cartas
+   * ============================================================== */
   const RULES = {
     1: {
       name: "Todos a la vez",
@@ -1608,6 +1692,11 @@
       }),
     );
   }
+  /* ================================================================
+   * Panel admin: «En vivo»
+   * `live` = {slide, t (reto), l (nivel), round, chaos}. Lo escribe la
+   * presentación y lo leen los paneles.
+   * ============================================================== */
   let live = store.get("live", {}),
     lBusy = false,
     lDirty = false,
@@ -1636,6 +1725,7 @@
     saveLive();
     drawLive();
   };
+  /** Pinta la pestaña «En vivo» con el reto, la carta de caos y cómo dar puntos. */
   function drawLive() {
     $("lvSlide").textContent = live.slide != null && SLN[live.slide] ? SLN[live.slide] : "—";
     const r = GR.find((x) => x.t === live.t),
@@ -1672,6 +1762,12 @@
       document.querySelectorAll(".tabp").forEach((p) => (p.hidden = p.dataset.p !== b.dataset.tab));
     }
   });
+  /* ================================================================
+   * Reiniciar
+   * `resetGame(false)` borra equipos, puntos, rifa y reto en vivo.
+   * `resetGame(true)` además borra a las personas y elimina la sala (deja una
+   * marca deleted en state/meta para que los otros dispositivos salgan).
+   * ============================================================== */
   async function resetGame(all) {
     names = ["Equipo 1", "Equipo 2"];
     want = 2;
@@ -1731,6 +1827,11 @@
       }, 3000);
     }
   });
+  /* ================================================================
+   * Rifa
+   * Pad mouse entre todos (con un poco más de peso para quien tiene más puntos)
+   * y diadema entre el equipo campeón. Nadie gana dos premios.
+   * ============================================================== */
   function saveRaffle() {
     store.set("wins", wins);
     if (DB)
@@ -1790,11 +1891,15 @@
         spin();
       }),
   );
+  /* ================================================================
+   * Confeti
+   * ============================================================== */
   const cv = $("cf"),
     cx = cv.getContext("2d");
   let parts = [],
     raf = 0,
     t0 = 0;
+  /** Lanza `n` papelitos de confeti. */
   function burst(n) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     cv.width = innerWidth;
@@ -1838,6 +1943,11 @@
     snd.win();
     burst(180);
   };
+  /* ================================================================
+   * Navegación entre diapositivas y portada animada
+   * El mazo es un carrusel horizontal con scroll-snap. `mark()` detecta la
+   * diapositiva visible y arranca o detiene sus animaciones.
+   * ============================================================== */
   const deck = $("deck"),
     slides = [...deck.children];
   let idx = -1;
@@ -1907,6 +2017,7 @@
     i = Math.max(0, Math.min(slides.length - 1, i));
     deck.scrollTo({ left: slides[i].offsetLeft });
   };
+  /** Se llama al hacer scroll: activa la diapositiva visible y avisa al panel. */
   function mark() {
     if (!deck.clientWidth) return;
     const i = Math.round(deck.scrollLeft / deck.clientWidth);
@@ -1936,7 +2047,14 @@
     }
     if (i > 0) snd.card();
   }
+  /* ================================================================
+   * Ajuste de tamaño de cada diapositiva
+   * `fit(i)` usa CSS zoom para que el contenido quepa sin scroll vertical:
+   * agranda en pantallas grandes y achica hasta un mínimo en pantallas pequeñas.
+   * `zMemo` recuerda el zoom de cada diapositiva para que no salte.
+   * ============================================================== */
   const zMemo = {};
+  /** Ajusta el zoom de la diapositiva `i` para que quepa sin scroll. */
   function fit(i) {
     const sl = slides[i];
     if (!sl || !deck.clientWidth) return;
@@ -2019,6 +2137,11 @@
   ro.observe(deck);
   renderAll();
   drawWins();
+  /* ================================================================
+   * Vista: presentación o panel admin
+   * Con #control (o #control/<pestaña>) se muestra el panel admin en vez del mazo.
+   * ============================================================== */
+  /** Muestra la presentación o el panel admin según la URL. */
   function view() {
     const c = location.hash.startsWith("#control");
     const tb = c && document.querySelector(`[data-tab="${location.hash.split("/")[1] || ""}"]`);
@@ -2034,6 +2157,12 @@
   }
   addEventListener("hashchange", view);
   view();
+  /* ================================================================
+   * Conexión con Firebase
+   * Si js/firebase-config.js tiene datos, `bcConnect()` (js/sync.js) conecta con
+   * la sala y aquí se escuchan los cambios de people/ y state/. Sin Firebase,
+   * todo funciona en un solo dispositivo.
+   * ============================================================== */
   const setSync = (t, ok) => {
     const e = $("sync");
     e.textContent = t;

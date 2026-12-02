@@ -1,8 +1,22 @@
-// Sincronización en vivo con Cloud Firestore.
-// Cada evento usa una "sala": un código aleatorio que va en el enlace (?sala=...).
-// El panel y la presentación que abren el mismo código ven los mismos nombres, equipos y puntos.
+/*
+ * Builder Cards · Salas y sincronización en vivo (Cloud Firestore)
+ * ------------------------------------------------------------------
+ * Cada evento usa una «sala»: un código aleatorio que va en el enlace
+ * (?sala=...). La presentación y los paneles que abren el mismo código ven
+ * los mismos nombres, equipos y puntos.
+ *
+ * Expone dos cosas en window:
+ *   BC         → la sala actual y funciones para crear, abrir u olvidar salas.
+ *   bcConnect  → conecta con Firestore y devuelve un adaptador pequeño
+ *                (doc/collection/batch) para que la página no dependa del SDK.
+ *
+ * Los datos de una sala viven en salas/<código>/people/<id> y
+ * salas/<código>/state/<game|points|raffle|live|meta>.
+ */
 (function () {
+  // Letras sin caracteres que se confunden (sin l, o, 0, 1) para los códigos de sala
   var ALPHA = "abcdefghijkmnpqrstuvwxyz23456789";
+  /** Un código de sala válido tiene entre 12 y 40 letras, números, _ o -. */
   var valid = function (s) {
     return /^[A-Za-z0-9_-]{12,40}$/.test(s || "");
   };
@@ -11,6 +25,7 @@
   var cfg = window.FIREBASE_CONFIG || {};
   var configured = !!(cfg.apiKey && cfg.projectId);
 
+  // Si el enlace no trae sala, se reabre la última sala usada en este navegador
   if (!valid(sala)) {
     var saved = null;
     try {
@@ -31,12 +46,14 @@
   window.BC = {
     configured: configured,
     sala: sala,
+    /** Abre la sala `code` recargando la página con ?sala=code. */
     go: function (code) {
       if (!valid(code)) return false;
       q.set("sala", code);
       location.href = location.pathname + "?" + q.toString() + location.hash;
       return true;
     },
+    /** Crea un código aleatorio de 14 caracteres y abre esa sala. */
     newSala: function () {
       var a = new Uint8Array(14);
       crypto.getRandomValues(a);
@@ -48,6 +65,7 @@
           .join(""),
       );
     },
+    /** Sale de la sala: borra el recuerdo local y quita ?sala del enlace. */
     forget: function () {
       try {
         localStorage.removeItem("bc-sala");
@@ -56,13 +74,21 @@
       var rest = q.toString();
       location.href = location.pathname + (rest ? "?" + rest : "") + location.hash;
     },
+    /** Enlaces para compartir: la presentación y el panel admin de esta sala. */
     links: function () {
       var base = location.origin + location.pathname.replace(/index\.html$/, "") + "?sala=" + sala;
       return { presentacion: base, panel: base + "#control" };
     },
   };
 
-  // Devuelve un objeto con la misma forma que usa la página: doc(ruta) y collection(ruta).
+  /*
+   * Conecta con Firestore (el SDK está en js/vendor, sin CDNs) y devuelve:
+   *   doc(ruta).set / update / delete / inc / onSnapshot
+   *   collection(ruta).onSnapshot
+   *   batch([{p: ruta, d: datos} | {p: ruta, del: true}])
+   * Las rutas son relativas a la sala, por ejemplo "state/points".
+   * Devuelve null si no hay configuración de Firebase o no hay sala.
+   */
   window.bcConnect = async function () {
     if (!configured || !sala) return null;
     var appMod = await import("./vendor/firebase-app.js");
@@ -104,6 +130,7 @@
           delete: function () {
             return fs.deleteDoc(ref(p));
           },
+          // Suma valores con increment(), así dos admins pueden dar puntos a la vez
           inc: function (o) {
             var d = {};
             Object.keys(o).forEach(function (k) {

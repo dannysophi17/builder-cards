@@ -27,7 +27,7 @@
 - [El día del evento](#-el-día-del-evento)
 - [Sincronizar varios dispositivos](#-sincronizar-varios-dispositivos)
 - [Cambiar los retos o usar tus propias cartas](#%EF%B8%8F-cambiar-los-retos-o-usar-tus-propias-cartas)
-- [Estructura del proyecto](#%EF%B8%8F-estructura-del-proyecto) · [Contribuir](#-contribuir)
+- [Estructura del proyecto](#%EF%B8%8F-estructura-del-proyecto) · [Contribuir](#-contribuir) · [Arquitectura del código](docs/ARQUITECTURA.md)
 
 ## ✨ Qué es
 
@@ -133,10 +133,11 @@ El Pad mouse se sortea entre todos los que jugaron. La diadema se sortea entre l
 
 **[practica.html](https://dannysophi17.github.io/builder-cards/practica.html)** es una versión del juego sin panel admin ni cartas físicas, para quien quiera probar después del evento:
 
-- Eliges el nivel, lees el reto y tocas las cartas para armar tu arquitectura.
+- Eliges el nivel, lees el reto y tocas las cartas para armar tu arquitectura en un **tablero tipo diagrama**, con flechas entre los servicios.
 - **«¡Deploy!»** marca en rojo las cartas que no van (y quita 15 segundos).
 - Hay pistas: las categorías que se necesitan y la primera carta.
-- En el nivel 3, después del Deploy llega una carta de caos y eliges la carta de rescate.
+- En los niveles 3 y 4, después del Deploy llega una carta de caos y eliges la carta de rescate.
+- **Nivel 4 · Experto**: solo en la práctica, con servicios que no vienen en el mazo físico (Bedrock, Cognito, WAF, Transit Gateway, CodePipeline…).
 - Al terminar ves la solución recomendada y por qué funciona. Los puntos y la racha se guardan en el dispositivo.
 
 <div align="center"><img src="docs/practica.png" alt="Modo práctica con el reto, la arquitectura y las cartas" width="860"></div>
@@ -235,25 +236,35 @@ Consejos para escribir retos: cuenta lo que pasa en el evento y describe requisi
 ## 🗂️ Estructura del proyecto
 
 ```
-├── index.html            Presentación + panel admin (#control)
-├── practica.html         Modo práctica para jugar solo
-├── panel/                Atajo al panel admin
-├── guia.html             Redirige a la pestaña de reglas del panel
+├── index.html              Presentación + panel admin (#control)
+├── practica.html           Modo práctica para jugar solo
+├── css/
+│   ├── presentacion.css      Estilos de la presentación y del panel
+│   └── practica.css          Estilos del modo práctica
 ├── js/
-│   ├── data.js             Cartas, inventario, retos y caos (edita aquí)
-│   ├── firebase-config.js  Tus datos de Firebase
-│   ├── sync.js             Salas y sincronización en vivo
-│   └── vendor/             Firebase SDK incluido, sin depender de CDNs
-├── firestore.rules       Reglas de seguridad de Firestore
-└── docs/                 Capturas del README
+│   ├── data.js               Cartas, inventario, retos y caos (edita aquí)
+│   ├── presentacion.js       Diapositivas, rondas, panel admin y rifa
+│   ├── practica.js           Modo práctica
+│   ├── sync.js               Salas y sincronización en vivo
+│   ├── firebase-config.js    Tus datos de Firebase
+│   └── vendor/               Firebase SDK incluido, sin depender de CDNs
+├── favicon.svg             Ícono de la página
+├── panel/ · guia.html      Atajos que redirigen al panel admin
+├── firestore.rules         Reglas de seguridad de Firestore
+├── CONTRIBUTING.md         Cómo contribuir
+└── docs/
+    ├── ARQUITECTURA.md       Cómo está armado el código
+    └── *.png                 Capturas del README
 ```
 
-HTML, CSS y JavaScript sin frameworks ni build. Para probarlo en tu computador:
+HTML, CSS y JavaScript sin frameworks ni build, con comentarios en español. Para probarlo en tu computador:
 
 ```bash
 python3 -m http.server 8000
-# abre http://localhost:8000
+# Presentación: http://localhost:8000 · Panel: /#control · Práctica: /practica.html
 ```
+
+¿Quieres entender o cambiar el código? Empieza por **[docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)**.
 
 ## 🤝 Contribuir
 
@@ -263,7 +274,7 @@ python3 -m http.server 8000
 - Traducciones (el juego está en español).
 - Mejoras de accesibilidad o de diseño en celular.
 
-Abre un *issue* para proponer algo o un *pull request* con el cambio. Prueba la presentación, el panel (`#control`) y `practica.html` en computador y celular antes de enviarlo.
+Abre un *issue* para proponer algo o un *pull request* con el cambio. La guía completa, con la lista de pruebas antes de enviar, está en **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
 ## 💜 Créditos
 

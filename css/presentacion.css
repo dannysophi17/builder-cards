@@ -1,9 +1,23 @@
-/* VOICE the Bogotá Watch & Build Party look: deep purple night, magenta calls to action, wide heavy lettering, playful and loud enough for a party
-   IDEA the slides are the game itself: each level is explained by an animated demo on a card mat, then the next slide runs the round
-   PICTURE white service cards with category bands that deal, fly between zones, flip and shake; a ring timer that drains
-   COLOUR fixed purple night from the event site: #3a10a8 to #1e0757, magenta #e5009a, orange spark, category colours from the AWS icon set
-   TYPE Unbounded 800 display + DM Sans text, as on the event site
-   LAYOUT top bar with brand, participants and sound; one slide per screen (text left, demo right on landscape, stacked on portrait); nav at the bottom */
+/*
+ * Builder Cards · Estilos de la presentación y del panel admin (index.html)
+ * ------------------------------------------------------------------
+ * Estilo: el look de la Watch & Build Party de Bogotá. Noche morada
+ * (#3a10a8 → #1e0757), botones magenta (#e5009a), letras anchas y pesadas
+ * (Unbounded 800 para títulos y DM Sans para texto) y los colores de
+ * categoría de los íconos de AWS.
+ *
+ * Idea: las diapositivas son el juego. Cada nivel se explica con una
+ * animación sobre una mesa de cartas y la siguiente diapositiva es la ronda.
+ *
+ * Orden aproximado del archivo (busca «Sección:»):
+ *   variables · barra superior y mazo · portada · así se juega · equipos ·
+ *   animaciones de explicación · rondas (carta del reto y reloj) · caos ·
+ *   campeones · rifa · panel admin · adaptaciones a celular · extras.
+ *
+ * Nota para quien contribuya: este archivo creció por capas, así que algunas
+ * reglas de más abajo ajustan a otras de más arriba (por ejemplo, tamaños en
+ * celular). Si cambias algo y no se ve, busca el mismo selector más abajo.
+ */
 :root {
   --e: cubic-bezier(0.22, 1, 0.36, 1);
   --e2: cubic-bezier(0.34, 1.32, 0.64, 1);
@@ -70,6 +84,8 @@ h3 {
 p {
   margin: 0;
 }
+
+/* Sección: Barra superior y mazo de diapositivas ----------------------- */
 .top {
   flex: none;
   display: flex;
@@ -146,6 +162,8 @@ p {
   color: var(--mut);
   max-width: 36ch;
 }
+
+/* Sección: Así se juega y listas de pasos ------------------------------ */
 .steps {
   list-style: none;
   padding: 0;
@@ -376,6 +394,8 @@ p {
     transform: translateX(-50%) scale(1.08);
   }
 }
+
+/* Sección: Portada (abanico de cartas) --------------------------------- */
 .cover {
   overflow: hidden;
 }
@@ -495,6 +515,8 @@ p {
   background: var(--l3);
   margin-left: 18%;
 }
+
+/* Sección: Animaciones de explicación (mesa de cartas) ----------------- */
 .demo {
   display: grid;
   gap: 12px;
@@ -696,6 +718,8 @@ p {
 .rep {
   justify-self: start;
 }
+
+/* Sección: Rondas: carta del reto, reloj y botones --------------------- */
 .play {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -1019,6 +1043,8 @@ button:disabled {
   color: #fff;
   font-weight: 800;
 }
+
+/* Sección: Ventanas: carta de caos y participantes --------------------- */
 .modal {
   position: fixed;
   inset: 0;
@@ -1143,6 +1169,8 @@ button:disabled {
   max-width: 980px;
   margin: 0 auto;
 }
+
+/* Sección: Campeones --------------------------------------------------- */
 .rank {
   display: grid;
   gap: 8px;
@@ -1192,6 +1220,8 @@ button:disabled {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+/* Sección: Rifa -------------------------------------------------------- */
 .prizes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1354,6 +1384,8 @@ canvas#cf {
   width: clamp(14px, 2.4vw, 34px);
   flex: none;
 }
+
+/* Sección: Fondo animado ----------------------------------------------- */
 .bgfx {
   position: fixed;
   inset: -10%;
@@ -1518,6 +1550,8 @@ button:not(:disabled):active {
   font-family: Unbounded, sans-serif;
   font-size: 16px;
 }
+
+/* Sección: Panel admin: soluciones y preparar la mesa ------------------ */
 .gsol {
   background: #fff;
   color: var(--ink);
@@ -1728,6 +1762,8 @@ button:not(:disabled):active {
   margin-top: -6px;
 }
 
+
+/* Sección: Armar equipos ----------------------------------------------- */
 .tslide {
   max-width: 1280px;
   margin: 0 auto;
@@ -1946,6 +1982,8 @@ body.cm .addt,
 body.cm #cz {
   display: none !important;
 }
+
+/* Sección: Panel admin (#control) -------------------------------------- */
 .ctrl {
   padding: clamp(20px, 4vw, 40px) max(4vw, 16px);
 }
@@ -3030,6 +3068,8 @@ body.cm #cz {
 .chips.pts span b {
   color: var(--or);
 }
+
+/* Sección: Panel admin: reglas, tus cartas y paso a paso --------------- */
 .rintro {
   background: linear-gradient(120deg, rgba(255, 153, 0, 0.18), rgba(229, 0, 154, 0.16));
   border: 1px solid var(--line);
@@ -3322,6 +3362,8 @@ body.cm #cz {
   position: relative;
   z-index: 1;
 }
+
+/* Sección: Portada: cartas flotando, brillo y rebotes ------------------ */
 .drift {
   position: absolute;
   inset: 0;
