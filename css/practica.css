@@ -65,7 +65,7 @@ a {
 }
 main {
   flex: 1;
-  width: min(1320px, 100%);
+  width: min(1680px, 100%);
   margin: 0 auto;
   padding: clamp(12px, 2.4vw, 28px) max(3vw, 14px);
 }
@@ -256,8 +256,11 @@ a.pill:hover {
   animation: flotar 3.6s ease-in-out infinite;
   animation-delay: calc(var(--k) * -0.7s);
 }
+.abanico .carta {
+  transition: translate 0.5s var(--suave);
+}
 .abanico .carta:hover {
-  translate: 0 -12px;
+  translate: 0 -10px;
 }
 .pasos {
   display: grid;
@@ -368,11 +371,12 @@ a.pill:hover {
   transition: transform 0.4s var(--suave);
 }
 .nivel:hover:not(:disabled) {
-  transform: translateX(6px);
-  box-shadow: 0 24px 44px -18px var(--color);
+  transform: none;
+  background: #faf8ff;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
 }
 .nivel:hover .ir {
-  transform: translateX(4px) scale(1.08);
+  transform: translateX(4px);
 }
 
 /* 5. Ronda: diseño general ------------------------------------------
@@ -388,6 +392,24 @@ a.pill:hover {
   grid-template-columns: minmax(230px, 300px) auto minmax(0, 1fr);
   grid-template-areas: "reto tablero mano";
   align-items: stretch;
+}
+.ronda.ancho {
+  grid-template-columns: minmax(230px, 300px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "reto tablero" "reto mano";
+  align-items: stretch;
+}
+/* En tri y ancho la tarjeta del reto no empuja la altura: si una pista no cabe, hace scroll dentro */
+.ronda.tri .reto,
+.ronda.ancho .reto {
+  height: 0;
+  min-height: 100%;
+}
+.ronda.tri .reto .texto,
+.ronda.ancho .reto .texto {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 .ronda.duo {
   grid-template-columns: auto minmax(0, 1fr);
@@ -639,7 +661,7 @@ a.pill:hover {
   grid-template-columns: repeat(var(--ac, 3), var(--aw));
   justify-content: center;
   align-content: center;
-  gap: 40px 52px;
+  gap: 36px 44px;
   flex: 1;
   padding: 6px 4px;
   --cw: var(--aw);

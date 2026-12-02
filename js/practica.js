@@ -316,11 +316,16 @@
       </section>`;
     app.querySelectorAll(".abanico .carta").forEach((carta) => {
       carta.tabIndex = -1;
+      // Al tocarla, la carta crece un poco y vuelve, con un brillo suave
       carta.onclick = () => {
         sonido.carta();
         carta.animate(
-          [{ translate: "0 0" }, { translate: "0 -26px", rotate: "8deg" }, { translate: "0 0" }],
-          { duration: 520, easing: "cubic-bezier(.22,1,.36,1)", composite: "add" },
+          [
+            { scale: "1", filter: "brightness(1)" },
+            { scale: "1.1", filter: "brightness(1.08)", offset: 0.4 },
+            { scale: "1", filter: "brightness(1)" },
+          ],
+          { duration: 700, easing: "cubic-bezier(.22,1,.36,1)" },
         );
       };
     });
@@ -390,9 +395,14 @@
     return mezclar([...reto.r, ...trampas, ...onPrem, ...extras]).map((clave, id) => ({ clave, id }));
   }
 
-  /** Diseño según la pantalla. Se decide al empezar y no cambia con las pistas. */
+  /**
+   * Diseño según la pantalla. Se decide al empezar y no cambia con las pistas.
+   * En pantallas anchas se prueban "ancho" y "tri" y se queda el que deja
+   * las cartas más grandes (ver ajustarTamanos).
+   */
+  const pantallaAncha = () => innerWidth >= 1000 && innerWidth / innerHeight >= 1.2;
   function elegirDiseno() {
-    if (innerWidth >= 1000 && innerWidth / innerHeight >= 1.2) return "tri";
+    if (pantallaAncha()) return "ancho";
     if (innerWidth >= 700 && innerHeight >= 560) return "duo";
     return "mono";
   }
@@ -416,8 +426,26 @@
     reloj = setInterval(tic, 1000);
   }
 
-  /** Columnas del diagrama: 2 para arquitecturas cortas, 3 para las largas. */
-  const columnasDiagrama = (cantidad) => (cantidad <= 4 ? 2 : 3);
+  /**
+   * Columnas del diagrama: 2 para arquitecturas cortas y 3 para las largas.
+   * En el diseño "ancho" el tablero tiene todo el ancho, así que usa 2 filas.
+   */
+  function columnasDiagrama(cantidad, diseno) {
+    if (cantidad <= 4) return 2;
+    if (diseno === "ancho") return Math.min(4, Math.ceil(cantidad / 2));
+    return 3;
+  }
+
+  /** Ubica las casillas del tablero en zigzag según las columnas. */
+  function posicionarCasillas(columnas) {
+    const diagrama = $("diagrama");
+    diagrama.style.setProperty("--ac", columnas);
+    diagrama.querySelectorAll(".casilla").forEach((c) => {
+      const p = posicionZigzag(+c.dataset.casilla, columnas);
+      c.style.gridRow = p.fila;
+      c.style.gridColumn = p.columna;
+    });
+  }
 
   /** Posición en zigzag de la casilla i: las filas pares van a la derecha y las impares vuelven. */
   function posicionZigzag(i, columnas) {
@@ -432,7 +460,7 @@
   /** Dibuja la ronda completa. Solo se llama una vez por reto. */
   function dibujarRonda() {
     const { reto, nivel, diseno } = ronda;
-    const columnas = columnasDiagrama(reto.r.length);
+    const columnas = columnasDiagrama(reto.r.length, diseno);
     const casillas = reto.r
       .map((_, i) => {
         const p = posicionZigzag(i, columnas);
@@ -479,7 +507,7 @@
           <p class="mensaje" id="mensaje"></p>
         </section>
         <section class="zona mano">
-          <div class="cabeza"><b>Tus cartas</b><span>Toca una carta para ponerla en el tablero; tócala otra vez para devolverla.</span></div>
+          <div class="cabeza"><b>Tus cartas</b><span>Toca una para usarla; otra vez para devolverla</span></div>
           <div class="cartas" id="mano">${mano}</div>
         </section>
       </div>`;
@@ -510,14 +538,22 @@
     const mano = $("mano");
     const diagrama = $("diagrama");
     const total = ronda.cartas.length;
-    const columnasTablero = columnasDiagrama(ronda.reto.r.length);
     const fijar = (variable, valor) => ronda$.style.setProperty(variable, valor);
-    const separacionTablero = parseFloat(getComputedStyle(diagrama).columnGap) || 40;
+    const usarDiseno = (d) => {
+      ronda.diseno = d;
+      ronda$.className = "ronda " + d;
+      posicionarCasillas(columnasDiagrama(ronda.reto.r.length, d));
+    };
+    if (pantallaAncha() && ronda.diseno !== "ancho" && ronda.diseno !== "tri") usarDiseno("ancho");
+    if (!pantallaAncha() && (ronda.diseno === "ancho" || ronda.diseno === "tri")) usarDiseno(elegirDiseno());
 
     if (ronda.diseno === "mono") {
+      usarDiseno("mono");
+      const columnasTablero = columnasDiagrama(ronda.reto.r.length, "mono");
+      const separacion = parseFloat(getComputedStyle(diagrama).columnGap) || 26;
       const columnasMano = innerWidth >= 700 ? 7 : 4;
       const ancho = Math.min(100, Math.floor((mano.clientWidth - (columnasMano - 1) * 7) / columnasMano));
-      const anchoTablero = Math.min(120, Math.floor((diagrama.clientWidth - 8 - (columnasTablero - 1) * separacionTablero) / columnasTablero));
+      const anchoTablero = Math.min(120, Math.floor((diagrama.clientWidth - 8 - (columnasTablero - 1) * separacion) / columnasTablero));
       fijar("--hc", columnasMano);
       fijar("--cw", ancho + "px");
       fijar("--aw", anchoTablero + "px");
@@ -525,12 +561,20 @@
       return;
     }
 
+    // Se mide con todas las pistas puestas, así pedir una pista nunca mueve nada
+    const pistas = $("pistas");
+    const pistasAntes = pistas.innerHTML;
+    pistas.innerHTML = pistasHTML(ronda.nivel === 1 ? 1 : 2);
+
+    // ¿Caben la mano y el tablero sin scroll con los tamaños actuales?
     let columnasMano = total;
     const cabe = () => {
       const cw = parseFloat(ronda$.style.getPropertyValue("--cw"));
       const aw = parseFloat(ronda$.style.getPropertyValue("--aw"));
+      const columnasTablero = columnasDiagrama(ronda.reto.r.length, ronda.diseno);
+      const separacion = parseFloat(getComputedStyle(diagrama).columnGap) || 40;
       const anchoMano = columnasMano * cw + (columnasMano - 1) * 10;
-      const anchoTablero = columnasTablero * aw + (columnasTablero - 1) * separacionTablero;
+      const anchoTablero = columnasTablero * aw + (columnasTablero - 1) * separacion;
       const doc = document.documentElement;
       return (
         anchoMano <= mano.clientWidth + 1 &&
@@ -539,28 +583,36 @@
         doc.scrollWidth <= innerWidth
       );
     };
-    let mejor = { cw: 0, columnas: total };
-    for (let filas = 2; filas <= 5; filas++) {
-      columnasMano = Math.ceil(total / filas);
-      fijar("--hc", columnasMano);
-      let min = 56;
-      let max = 170;
-      while (max - min > 2) {
-        const medio = (min + max) >> 1;
-        fijar("--cw", medio + "px");
-        fijar("--aw", Math.round(medio * 1.1) + "px");
-        if (cabe()) min = medio;
-        else max = medio;
+
+    // Prueba cada diseño posible y varias filas para la mano; gana la carta más grande
+    const candidatos = pantallaAncha() ? ["ancho", "tri"] : [ronda.diseno];
+    let mejor = { cw: 0, columnas: total, diseno: candidatos[0] };
+    for (const d of candidatos) {
+      usarDiseno(d);
+      for (let filas = 1; filas <= 5; filas++) {
+        columnasMano = Math.ceil(total / filas);
+        fijar("--hc", columnasMano);
+        let min = 56;
+        let max = 180;
+        while (max - min > 2) {
+          const medio = (min + max) >> 1;
+          fijar("--cw", medio + "px");
+          fijar("--aw", medio + "px");
+          if (cabe()) min = medio;
+          else max = medio;
+        }
+        if (min > mejor.cw + 2) mejor = { cw: min, columnas: columnasMano, diseno: d };
       }
-      if (min > mejor.cw + 2) mejor = { cw: min, columnas: columnasMano };
     }
+    usarDiseno(mejor.diseno);
     columnasMano = mejor.columnas;
     fijar("--hc", mejor.columnas);
     fijar("--cw", mejor.cw + "px");
-    // El tablero puede crecer un poco más si sobra espacio (hasta 1.45 veces la mano)
-    let anchoTablero = Math.round(mejor.cw * 1.1);
+
+    // El tablero puede crecer si sobra espacio (hasta 1.35 veces la mano)
+    let anchoTablero = mejor.cw;
     fijar("--aw", anchoTablero + "px");
-    while (anchoTablero + 4 <= mejor.cw * 1.45) {
+    while (anchoTablero + 4 <= mejor.cw * 1.35) {
       fijar("--aw", anchoTablero + 4 + "px");
       if (!cabe()) {
         fijar("--aw", anchoTablero + "px");
@@ -568,6 +620,7 @@
       }
       anchoTablero += 4;
     }
+    pistas.innerHTML = pistasAntes;
     dibujarConectores();
   }
 
@@ -619,10 +672,10 @@
     clearTimeout(window.__ajuste);
     window.__ajuste = setTimeout(() => {
       if (!ronda || ronda.terminada) return;
-      const nuevo = elegirDiseno();
-      if (nuevo !== ronda.diseno) {
-        ronda.diseno = nuevo;
-        app.querySelector(".ronda").className = "ronda " + nuevo;
+      if (!pantallaAncha()) {
+        ronda.diseno = elegirDiseno();
+        app.querySelector(".ronda").className = "ronda " + ronda.diseno;
+        posicionarCasillas(columnasDiagrama(ronda.reto.r.length, ronda.diseno));
       }
       ajustarTamanos();
     }, 150);
@@ -703,21 +756,26 @@
 
   /* ----- Pistas, reloj y rendirse --------------------------------- */
 
-  /** Primera pista: categorías que se necesitan. Segunda: la primera carta. */
-  function pedirPista() {
-    const maximo = ronda.nivel === 1 ? 1 : 2;
-    if (ronda.pistas >= maximo || ronda.terminada) return;
-    ronda.pistas += 1;
+  /** HTML de las pistas: con 1, las categorías que se necesitan; con 2, también la primera carta. */
+  function pistasHTML(cuantas) {
     const conteo = {};
     ronda.reto.r.forEach((k) => (conteo[categoriaDe(k)] = (conteo[categoriaDe(k)] || 0) + 1));
     let html = Object.entries(conteo)
       .map(([c, n]) => `<span><i style="background:${CATEGORIES[c][1]}"></i>${CATEGORIES[c][0]} × ${n}</span>`)
       .join("");
-    if (ronda.pistas > 1) {
+    if (cuantas > 1) {
       const primera = ronda.reto.r[0];
       html = `<span><i style="background:${colorDe(primera)}"></i>Empieza con ${nombreDe(primera)}</span>` + html;
     }
-    $("pistas").innerHTML = html;
+    return html;
+  }
+
+  /** Primera pista: categorías que se necesitan. Segunda: la primera carta. */
+  function pedirPista() {
+    const maximo = ronda.nivel === 1 ? 1 : 2;
+    if (ronda.pistas >= maximo || ronda.terminada) return;
+    ronda.pistas += 1;
+    $("pistas").innerHTML = pistasHTML(ronda.pistas);
     $("pista").textContent = "Otra pista";
     $("pista").disabled = ronda.pistas >= maximo;
     sonido.voltear();
