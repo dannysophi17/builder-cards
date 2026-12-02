@@ -52,15 +52,18 @@ Si un equipo termina antes del tiempo, toca **«¡Deploy!»**. Al final de cada 
 
 ## 🏗️ Los retos
 
-13 retos con temas de re:Invent, del más sencillo al más arquitecto:
+16 retos con temas de re:Invent, pensados para **un solo juego de BuilderCards**. Cada reto sabe para cuántos equipos alcanzan las cartas: con 2 equipos salen todos y con 3 equipos la presentación solo saca los que alcanzan.
 
 | 🟢 Despegue | 🟠 Constructor | 🟣 Arquitecto |
 |---|---|---|
-| Photobooth con IA | Primer día de re:Invent | El keynote en vivo para todo el mundo |
-| Subtítulos en español del keynote | Generador de stickers con IA | Agente de IA que arma tu re:Invent |
-| Check-in con el QR del badge | ¿A qué charla voy? | Fábrica de videos del evento |
-| Votación: ¿el mejor lanzamiento? | Leaderboard del GameDay | Las Vegas se queda sin luz |
-| | Pedidos de comida en la Expo | |
+| Álbum del photobooth · *2–3 equipos* | Pedidos de la Expo con recibo · *2–3* | El backend de re:Invent, todo en código · *2–3* |
+| Avisos del keynote · *2–3* | La app de registro se despliega sola · *2–3* | Una sala, un servidor · *2–3* |
+| Pedidos de comida sin perder ninguno · *2–3* | Primer día de re:Invent · *2* | Las Vegas se queda sin luz · *2* |
+| Servidor del evento con un clic · *2–3* | App en contenedores · *2* | Microservicios con Kubernetes · *2* |
+| | Contador de asistentes en vivo · *2* | Los datos de todo re:Invent · *2* |
+| | Migrar el datacenter del evento · *2* | Flujo de aprobación de patrocinios · *2* |
+
+Las cartas **on-premises** son las trampas, las **Well-Architected** son el premio del primer «¡Deploy!» y una **pila de rescate** asegura que siempre esté la carta que arregla el caos.
 
 <table>
 <tr>
